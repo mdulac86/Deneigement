@@ -23,6 +23,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/
 .info .muted{color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:5px;margin-right:10px;white-space:nowrap}
 .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend{display:block;margin-top:4px}.legend .lg-t{display:block;color:var(--text);font-weight:600;margin-bottom:2px}
 .leaflet-popup-content{font-size:14px}
 .leaflet-popup-content button{margin:6px 6px 0 0;padding:6px 10px;border-radius:8px;border:1px solid #ccc;background:#f5f5f5;font:600 13px system-ui,sans-serif;cursor:pointer}
 .me{width:16px;height:16px;border-radius:50%;background:#1E88FF;border:3px solid #fff;box-shadow:0 0 0 2px #1E88FF66}
@@ -48,8 +49,11 @@ const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Worl
 // Terres publiques du Québec (PATP, MRNF) : le WMS ne dessine pas les zones, on passe par l'export ArcGIS tuile par tuile.
 const Export=L.TileLayer.extend({getTileUrl(c){const s=this.getTileSize(),nw=L.CRS.EPSG3857.project(this._map.unproject([c.x*s.x,c.y*s.y],c.z)),se=L.CRS.EPSG3857.project(this._map.unproject([(c.x+1)*s.x,(c.y+1)*s.y],c.z));
  return 'https://servicescarto.mrnf.gouv.qc.ca/pes/rest/services/Territoire/PATP_prov_WMS/MapServer/export?'+new URLSearchParams({bbox:[nw.x,se.y,se.x,nw.y].join(','),bboxSR:3857,imageSR:3857,size:s.x+','+s.y,layers:'show:1',format:'png32',transparent:'true',f:'image'})}});
+// Couleurs officielles de la légende PATP (MapServer/legend, couche 1), affichées à 42 % sur le fond.
+const PATP_LEG=[['251,221,122','Utilisation multiple'],['207,183,166','Utilisation multiple modulée'],['192,133,219','Utilisation prioritaire'],['237,98,98','Utilisation spécifique'],['124,189,222','Affectation différée'],['255,170,0','Protection'],['179,199,126','Protection stricte (interdit)'],['252,212,240','Protection projetée']];
 const patp=new Export('',{opacity:.42,maxZoom:18,attribution:'Terres publiques © MRNF Québec'}).addTo(map);
 const parcs=L.tileLayer.wms('https://geo.environnement.gouv.qc.ca/donnees/services/Biodiversite/Aires_protegees/MapServer/WMSServer',{layers:'AP_-_Parcs_nationaux_du_Québec_-_MELCCFP_Parcs5969',format:'image/png',transparent:true,version:'1.3.0',opacity:.6,maxZoom:18,attribution:'Parcs nationaux © MELCCFP'}).addTo(map);
+parcs.on('add load',()=>{const c=parcs.getContainer();if(c)c.style.filter='hue-rotate(95deg) saturate(3)'});
 const maine=L.layerGroup().addTo(map);
 fetch('terres-maine.geojson').then(r=>r.ok?r.json():null).then(g=>{if(g)L.geoJSON(g,{style:{color:'#5FCB8E',weight:1,fillColor:'#5FCB8E',fillOpacity:.35},onEachFeature:(f,l)=>l.bindPopup('<b>'+esc(f.properties.nom)+'</b><br>Terre publique de l’État du Maine · '+f.properties.ha+' ha')}).addTo(maine)}).catch(()=>{});
 // Stationnements (OpenStreetMap, Overpass) : chargés pour la zone affichée à partir du zoom 11.
@@ -99,7 +103,8 @@ let spots=[],cur=null;
 function info(){const s=cur,r=pts.find(p=>p.t==='remorque'),bits=[];
  if(s){const best=Math.max(0,...(s.fin_de_semaine||[]).map(d=>d.note));bits.push('<b>'+esc(s.nom)+'</b> · '+esc(s.terre||'')+(s.route_min?' · '+Math.floor(s.route_min/60)+' h '+String(s.route_min%60).padStart(2,'0')+' de route':'')+(s.fin_de_semaine?' · fin de semaine '+best+'/10':''))}
  if(mePos){if(s)bits.push('📍 À '+fmtKm(km(mePos,[s.lat,s.lon]))+' du centre du secteur');if(r)bits.push('🚚 Remorque à '+fmtKm(km(mePos,[r.lat,r.lon])))}
- bits.push('<span class="legend"><span><i style="background:#9C6ADE88"></i>Terre publique (Qc)</span><span><i style="background:#E3322B99"></i>Parc national : interdit</span><span><i style="background:#5FCB8E88"></i>Terre de l’État (Maine)</span><span><i style="background:#2F6FDE"></i>Stationnement</span></span>');
+ bits.push('<span class="legend"><b class="lg-t">Terres publiques du Québec (plan d’affectation, MRNF)</b>'+PATP_LEG.map(([c,l])=>'<span><i style="background:rgba('+c+',.75)"></i>'+l+'</span>').join('')+'</span>');
+ bits.push('<span class="legend"><span><i style="background:rgba(235,70,70,.35);outline:2px solid #E3322B;outline-offset:-2px"></i>Parc national : hors-piste interdit</span><span><i style="background:#5FCB8E88"></i>Terre de l’État (Maine)</span><span><i style="background:#2F6FDE"></i>Stationnement</span><span><i style="background:#E3322B;border-radius:50%"></i>Départ de sentier</span></span>');
  bits.push('<span class="muted">Stationnements : fond « Routes et stationnements (P) » (bouton des couches, en haut à droite). Appui long sur la carte : placer la remorque ou la destination. Couleurs des terres publiques : zones du plan d’affectation (toute la zone colorée est publique).</span>');
  $('info').innerHTML='<div class="first">'+bits[0]+'</div><div class="more">'+bits.slice(1).join('<br>')+'</div>'}
 $('info').onclick=e=>{if(!e.target.closest('a'))$('info').classList.toggle('mini')};
