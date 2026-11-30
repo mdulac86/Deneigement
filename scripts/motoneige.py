@@ -205,6 +205,35 @@ def in_season(cfg, today):
     return md >= a or md <= b
 
 
+AVALANCHE_API = 'https://api.avalanche.ca/forecasts/fr/products'
+NIVEAUX = {'low': 1, 'moderate': 2, 'considerable': 3, 'high': 4, 'extreme': 5}
+
+
+def avalanche(products, area):
+    """Bulletin d'avalanche (Avalanche Canada / Avalanche Québec) pour une région, ex. « Chic-Chocs ».
+    -> {titre, emis, valide, url, jours: [{date, alpin, limite, sous}], max} ou None.
+    Hors saison, le bulletin existe mais dit « Aucune prévision » (max = None)."""
+    p = next((p for p in products or [] if (p.get('area') or {}).get('name') == area
+              or (p.get('report') or {}).get('title') == area), None)
+    if not p:
+        return None
+    r = p.get('report') or {}
+    jours, top = [], None
+    for d in r.get('dangerRatings') or []:
+        rt = d.get('ratings') or {}
+        row = {'date': (d.get('date') or {}).get('value', '')[:10], 'jour': (d.get('date') or {}).get('display')}
+        for k, name in (('alp', 'alpin'), ('tln', 'limite'), ('btl', 'sous')):
+            v = ((rt.get(k) or {}).get('rating') or {})
+            row[name] = v.get('display')
+            n = NIVEAUX.get(v.get('value'))
+            if n and (top is None or n > top):
+                top = n
+        jours.append(row)
+    return {'titre': r.get('title') or area, 'emis': r.get('dateIssued'), 'valide': r.get('validUntil'),
+            'url': p.get('url'), 'jours': jours, 'max': top,
+            'faits_saillants': (r.get('highlights') or '')[:400] or None}
+
+
 def collect(cfg, fetch_json, nwp, now, tz, history):
     spots = cfg['endroits']
     pts = [(s['lat'], s['lon']) for s in spots]
@@ -221,8 +250,19 @@ def collect(cfg, fetch_json, nwp, now, tz, history):
         out.append({**s, 'neige_sol': d, 'variation_72h_cm': change_72h(history[:-1], s['id'], d['cm'], now),
                     'jours': days, 'fin_de_semaine': we,
                     'vaut_la_route': worth(best['note'], s['route_min']) if best else None})
+    zones = {s['avalanche'] for s in spots if s.get('avalanche')}
+    if zones:
+        try:
+            prods = fetch_json(AVALANCHE_API, True)
+            bulletins = {z: avalanche(prods, z) for z in zones}
+            for o in out:
+                if o.get('avalanche'):
+                    o['bulletin_avalanche'] = bulletins.get(o['avalanche'])
+        except Exception as e:
+            print('motoneige avalanche :', str(e)[:100])
     ranked = sorted([o for o in out if o['vaut_la_route'] is not None], key=lambda o: -o['vaut_la_route'])
     return {'status': 'ok', 'run_nbm': run.isoformat(), 'mis_a_jour': now.isoformat(), 'endroits': out,
+            'base': {k: v for k, v in {**BASE, **(cfg.get('base') or {})}.items() if k != 'note'},
             'classement': [o['id'] for o in ranked],
             'note': 'Neige au sol : HRDPS (Environnement Canada) et HRRR (NOAA). Prévisions : NBM (NOAA), tranches de 6 h sur 7 jours. '
                     'Valeurs au point de grille de 2,5 km, pas sous le couvert forestier : à confirmer sur place.'}, history

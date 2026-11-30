@@ -67,6 +67,21 @@ class MotoneigeTests(unittest.TestCase):
         self.assertTrue(mo.in_season({'saison': {'debut': '11-15', 'fin': '04-30'}}, dt.date(2027, 2, 1)))
         self.assertFalse(mo.in_season({'saison': {'debut': '11-15', 'fin': '04-30'}}, dt.date(2027, 7, 1)))
 
+    def test_avalanche_bulletin_for_the_chic_chocs(self):
+        prods = [{'area': {'name': 'Glacier'}, 'report': {'dangerRatings': []}},
+                 {'area': {'name': 'Chic-Chocs'}, 'url': 'https://avalanche.ca/forecasts/x', 'report': {
+                     'title': 'Chic-Chocs', 'dateIssued': '2027-01-20T13:00:00Z', 'validUntil': '2027-01-21T23:00:00Z',
+                     'dangerRatings': [{'date': {'value': '2027-01-20T23:00:00Z', 'display': 'mercredi'}, 'ratings': {
+                         'alp': {'rating': {'value': 'considerable', 'display': '3 - Considérable'}},
+                         'tln': {'rating': {'value': 'moderate', 'display': '2 - Modéré'}},
+                         'btl': {'rating': {'value': 'low', 'display': '1 - Faible'}}}}]}}]
+        b = mo.avalanche(prods, 'Chic-Chocs')
+        self.assertEqual((b['max'], b['jours'][0]['alpin'], b['jours'][0]['sous']), (3, '3 - Considérable', '1 - Faible'))
+        off = [{'area': {'name': 'Chic-Chocs'}, 'report': {'dangerRatings': [{'date': {'value': '2026-11-05'}, 'ratings': {
+            'alp': {'rating': {'value': 'noforecast', 'display': 'Aucune prévision'}}}}]}}]
+        self.assertIsNone(mo.avalanche(off, 'Chic-Chocs')['max'])  # hors saison
+        self.assertIsNone(mo.avalanche(prods, 'Gaspésie'))
+
     def test_change_over_72h_from_history(self):
         now = dt.datetime(2027, 1, 20, 12, tzinfo=dt.timezone.utc)
         hist = [{'time': (now - dt.timedelta(hours=72)).isoformat(), 'cm': {'jackman': 40}},
