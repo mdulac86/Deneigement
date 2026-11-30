@@ -664,8 +664,10 @@ function initMini(){
  const layer=curLayer()==='Radar_1km_SfcPrecipType'?autoLayer():curLayer();
  if(!mini){mini=L.map('mini-map',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false}).setView([46.214,-70.486],8);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:12}).addTo(mini);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,opacity:.6}).addTo(mini);
-  L.circleMarker([46.214,-70.486],{radius:6,color:'#fff',weight:2,fillColor:'#FFB81C',fillOpacity:1}).addTo(mini);
+  mini.createPane('labelPane').style.zIndex=440;mini.getPane('labelPane').style.pointerEvents='none';mini.createPane('pointPane').style.zIndex=450;
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,opacity:.7,pane:'labelPane'}).addTo(mini);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,pane:'labelPane'}).addTo(mini);
+  L.circleMarker([46.214,-70.486],{radius:6,color:'#fff',weight:2,fillColor:'#FFB81C',fillOpacity:1,pane:'pointPane'}).addTo(mini);
   mini.on('click',()=>tab('radar'))}
  setTimeout(async()=>{mini.invalidateSize();
   try{const last=(await layerTimes(layer)).times.at(-1),r=await smoothFrame({layer,time:last},mini),lay=L.imageOverlay(r.url,r.bounds,{interactive:false}).addTo(mini);if(miniLayer)mini.removeLayer(miniLayer);miniLayer=lay;
