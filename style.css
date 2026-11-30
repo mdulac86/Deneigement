@@ -471,3 +471,10 @@ html[data-mode="equipe"] .owner-only{display:none!important}
 .ops-add{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}
 .ops-add input,.ops-add select{font:inherit;padding:.35rem .5rem;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:inherit}
 .ops-add select option{color:#0F0F10}
+
+/* Radar lissé : légende en dégradé */
+.smooth-legend{margin:.6rem 0;display:grid;gap:.25rem}
+.smooth-legend .bar{display:block;height:12px;border-radius:6px}
+.smooth-legend .ticks{display:flex;justify-content:space-between;font-size:.75rem;color:var(--soft)}
+.smooth-legend .ticks i{font-style:normal}
+.smooth-legend small{color:var(--muted)}
