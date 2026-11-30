@@ -356,8 +356,8 @@ async function smoothFrame(f,m=map){
  const px=cx.getImageData(0,0,gw,gh).data,snow=/SNO|Snow/.test(f.layer),vals=snow?RADAR_LUT_SNOW:RADAR_LUT_RAIN,memo=snow?lutMemo.snow:lutMemo.rain;
  let g=new Float32Array(gw*gh);
  for(let i=0,p=0;i<g.length;i++,p+=4)if(px[p+3]>40)g[i]=lutValue(px[p],px[p+1],px[p+2],vals,memo)*(snow?2:1); // neige : cm/h ×2 ≈ intensité radar de la pluie
- // Lissage 3×3 (1-2-1), trois passes (≈ 1,5 km) : bords fondus, pas de blocs de 1 km.
- for(let pass=0;pass<3;pass++){const o=new Float32Array(g.length);
+ // Lissage léger 3×3 (1-2-1), une passe : on garde le détail du radar, sans blocs de 1 km.
+ for(let pass=0;pass<1;pass++){const o=new Float32Array(g.length);
   for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let s=0,w=0;for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=gh)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx<0||xx>=gw)continue;const k=(2-Math.abs(dx))*(2-Math.abs(dy));s+=g[yy*gw+xx]*k;w+=k}}o[y*gw+x]=s/w}
   g=o}
  // Rendu à la taille de l'écran : interpolation bilinéaire, puis dégradé continu.
