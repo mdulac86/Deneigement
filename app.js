@@ -340,20 +340,20 @@ function lutValue(r,g,b,vals,memo){const k=(r<<16)|(g<<8)|b;let v=memo.get(k);if
  for(let i=0;i<RADAR_LUT.length;i++){const c=RADAR_LUT[i],d=(c[0]-r)**2+(c[1]-g)**2+(c[2]-b)**2;if(d<best){best=d;v=vals[i]}}
  if(best>900)v=0;memo.set(k,v);return v}
 const lutMemo={rain:new Map(),snow:new Map()};
-async function smoothFrame(f){
- const size=map.getSize(),b=map.getBounds(),crs=map.options.crs,sw=crs.project(b.getSouthWest()),ne=crs.project(b.getNorthEast());
- const key=f.layer+'|'+f.time+'|'+map.getZoom()+'|'+b.toBBoxString();if(smoothCache.has(key))return smoothCache.get(key);
+async function smoothFrame(f,m=map){
+ const size=m.getSize(),b=m.getBounds(),crs=m.options.crs,sw=crs.project(b.getSouthWest()),ne=crs.project(b.getNorthEast());
+ const key=m.getContainer().id+'|'+f.layer+'|'+(f.time||f.stamp)+'|'+m.getZoom()+'|'+b.toBBoxString()+'|'+size.x;if(smoothCache.has(key))return smoothCache.get(key);
  // Grille d'environ 1 km (résolution du radar), jamais plus fine que l'écran.
- const cosLat=Math.cos(map.getCenter().lat*Math.PI/180),kmW=(ne.x-sw.x)*cosLat/1000,kmH=(ne.y-sw.y)*cosLat/1000;
+ const cosLat=Math.cos(m.getCenter().lat*Math.PI/180),kmW=(ne.x-sw.x)*cosLat/1000,kmH=(ne.y-sw.y)*cosLat/1000;
  const gw=Math.max(32,Math.min(size.x,Math.round(kmW))),gh=Math.max(32,Math.min(size.y,Math.round(kmH)));
- const url=GEOMET+'?service=WMS&version=1.3.0&request=GetMap&format=image/png&transparent=true&styles=&crs=EPSG:3857&layers='+f.layer+'&time='+isoZ(f.time)+'&bbox='+[sw.x,sw.y,ne.x,ne.y].map(v=>v.toFixed(0)).join(',')+'&width='+gw+'&height='+gh;
+ const url=GEOMET+'?service=WMS&version=1.3.0&request=GetMap&format=image/png&transparent=true&styles=&crs=EPSG:3857&layers='+f.layer+(f.time?'&time='+isoZ(f.time):'')+'&bbox='+[sw.x,sw.y,ne.x,ne.y].map(v=>v.toFixed(0)).join(',')+'&width='+gw+'&height='+gh;
  const r=await fetch(url);if(!r.ok)throw Error('Image radar non disponible');const bmp=await createImageBitmap(await r.blob());
  const cv=document.createElement('canvas');cv.width=gw;cv.height=gh;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(bmp,0,0);
  const px=cx.getImageData(0,0,gw,gh).data,snow=/SNO|Snow/.test(f.layer),vals=snow?RADAR_LUT_SNOW:RADAR_LUT_RAIN,memo=snow?lutMemo.snow:lutMemo.rain;
  let g=new Float32Array(gw*gh);
  for(let i=0,p=0;i<g.length;i++,p+=4)if(px[p+3]>40)g[i]=lutValue(px[p],px[p+1],px[p+2],vals,memo)*(snow?2:1); // neige : cm/h ×2 ≈ intensité radar de la pluie
- // Lissage 3×3 (1-2-1), deux passes : bords fondus, pas de blocs de 1 km.
- for(let pass=0;pass<2;pass++){const o=new Float32Array(g.length);
+ // Lissage 3×3 (1-2-1), trois passes (≈ 1,5 km) : bords fondus, pas de blocs de 1 km.
+ for(let pass=0;pass<3;pass++){const o=new Float32Array(g.length);
   for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let s=0,w=0;for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=gh)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx<0||xx>=gw)continue;const k=(2-Math.abs(dx))*(2-Math.abs(dy));s+=g[yy*gw+xx]*k;w+=k}}o[y*gw+x]=s/w}
   g=o}
  // Rendu à la taille de l'écran : interpolation bilinéaire, puis dégradé continu.
@@ -643,12 +643,13 @@ function initMini(){
  if(typeof L==='undefined'||$('operations').hidden)return;
  const m=new Date().getMonth()+1,layer=m>=11||m<=4?'RADAR_1KM_RSNO':'RADAR_1KM_RRAI';
  if(!mini){mini=L.map('mini-map',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false}).setView([46.214,-70.486],8);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:12}).addTo(mini);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12}).addTo(mini);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,opacity:.55}).addTo(mini);
   L.circleMarker([46.214,-70.486],{radius:6,color:'#fff',weight:2,fillColor:'#FFB81C',fillOpacity:1}).addTo(mini);
   mini.on('click',()=>tab('radar'))}
- if(miniLayer)mini.removeLayer(miniLayer);
- miniLayer=L.tileLayer.wms(GEOMET,{layers:layer,format:'image/png',transparent:true,version:'1.3.0',opacity:.8,t:Date.now()}).addTo(mini);
- setTimeout(()=>mini.invalidateSize(),50);
+ setTimeout(async()=>{mini.invalidateSize();
+  try{const r=await smoothFrame({layer,time:null,stamp:Date.now()},mini),lay=L.imageOverlay(r.url,r.bounds,{interactive:false}).addTo(mini);if(miniLayer)mini.removeLayer(miniLayer);miniLayer=lay}
+  catch(_){if(!miniLayer)miniLayer=L.tileLayer.wms(GEOMET,{layers:layer,format:'image/png',transparent:true,version:'1.3.0',opacity:.8}).addTo(mini)}},80);
 }
 function openGroup(name,toggle=true){
  const groups=[...document.querySelectorAll('[data-group]')],cur=groups.find(g=>!g.hidden)?.dataset.group,show=toggle&&cur===name?null:name;
