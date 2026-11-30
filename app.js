@@ -25,7 +25,7 @@ async function load(){
     try{const s=await fetch('data/verification/scores.json',{cache:'no-store'});if(s.ok)j.scores=await s.json()}catch{}
     // Onglet Mon hiver : hiver dernier (relevés Climat Québec) et normale à pareille date (15 hivers récents).
     const yPrev=+(j.climate.start||'').slice(0,4)-1,get=u=>fetch(u,{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null);
-    [j.precedent,j.normale_date]=await Promise.all([yPrev?get('data/season-'+yPrev+'.json'):null,get('data/normale-par-date.json')]);
+    [j.precedent,j.normale_date,j.operations]=await Promise.all([yPrev?get('data/season-'+yPrev+'.json'):null,get('data/normale-par-date.json'),get('data/operations.json')]);
     localStorage.setItem('deneigement-last-data',JSON.stringify(j));render();
   }catch(e){
     if(!state){try{state=JSON.parse(localStorage.getItem('deneigement-last-data'))}catch{}}
@@ -203,7 +203,7 @@ function erabliere(){
  $('sap-note').textContent=E.regle+' Dégel : heures au-dessus de 0 °C entre 8 h et 20 h selon la médiane des modèles heure par heure; une « bonne » journée avec moins de 4 h de dégel devient « possible ». « Incertain » : les modèles diffèrent de plus de 4 °C l’après-midi. Les max et min viennent des sites, pondérés par leur fiabilité mesurée. Normale : environ '+E.jours_coulee_normale_mars_avril+' bonnes journées en mars et avril. Les jours éloignés (en pâle) sont une tendance.';
 }
 function homeTab(){const md=mmdd(new Date());return md>=1101||md<=415?'operations':'chantier'}
-function observedSeason(records){
+function observedSeason(records,verglasConfirmes=[]){
  // Mêmes règles que l'analyse historique : épisodes de 5 cm+ (pause d'un jour max) et sorties (5 cm accumulés).
  const rows=records.filter(r=>r.snow_cm!=null).slice().sort((a,b)=>a.date.localeCompare(b.date));
  const eps=[];let cur=null,last=null;
@@ -228,9 +228,10 @@ function observedSeason(records){
  for(const [day,g] of Object.entries(vent)){const r=byDate[day];if(!r||g<50||(r.depth_cm??0)<5||(r.snow_cm??0)>=5||r.tmax==null)continue;
   if(r.tmax<=0)poudrerie++;else if(r.tmax<=3)glaceVent++}
  for(const e of eps.filter(e=>e.total>=5)){const m=e.start.slice(5,7);byMonth[m]=(byMonth[m]||0)+1}
- let verglas=0,pluie=0;
+ let pluie=0;const vd=new Set(verglasConfirmes); // verglas : pluie + gel à la station, ou confirmé par l'équipe
  for(const r of records){const rain=r.rain_mm;if(rain==null||r.tmax==null||r.tmin==null)continue;
-  if(rain>=1&&r.tmin<=-1&&r.tmax<=2)verglas++;else if(rain>=2&&['12','01','02','03'].includes(r.date.slice(5,7)))pluie++}
+  if(rain>=1&&r.tmin<=-1&&r.tmax<=2)vd.add(r.date);else if(rain>=2&&['12','01','02','03'].includes(r.date.slice(5,7)))pluie++}
+ const verglas=vd.size;
  return {heures,poudrerie,glaceVent,t5:eps.filter(e=>e.total>=5).length,t15:eps.filter(e=>e.total>=15).length,t25:eps.filter(e=>e.total>=25).length,jours,fonte,verglas,pluie,byMonth};
 }
 // Version équipe ou clients : les statistiques d'opérations (heures, sorties, jours de déneigement, poudrerie, fontes, glace) restent privées.
@@ -242,25 +243,26 @@ function seasonBar(label,done,exp,norm,unit=''){
 }
 function renderSeason(){
  const e=state.saison_estimation;if(!e){$('season-panel').hidden=true;return}$('season-panel').hidden=false;
- const o=observedSeason(state.climate.records),a=e.attendu_total,no=e.normale;
+ const vc=Object.values(opsMerged()).filter(v=>v.type==='verglas'&&v.etat==='confirme'&&v.date>=(state.climate.start||'')).map(v=>v.date);
+ const o=observedSeason(state.climate.records,vc),a=e.attendu_total,no=e.normale;
  // À pareille date : cet hiver, hiver dernier (mêmes règles) et normale des 15 hivers récents.
  const cut=state.climate.last_date;
  if(cut){const md=cut.slice(5),prevCut=(+cut.slice(0,4)-1)+cut.slice(4),P=state.precedent?.records?.filter(r=>r.date<=prevCut),N=state.normale_date?.par_date?.[md];
   const sum=rs=>rs.reduce((t,r)=>t+(r.snow_cm||0),0),cur=state.climate.records.filter(r=>r.date<=cut),p=P?.length?observedSeason(P):null;
-  const lines=[['Neige tombée',sum(cur),P?.length?sum(P):null,N?.neige_cm,' cm'],['Tempêtes de 5 cm et plus',o.t5,p?.t5,N?.tempetes_5cm,''],['Grosses tempêtes (15 cm et plus)',o.t15,p?.t15,N?.tempetes_15cm,''],['Heures de déneigement (machine)',o.heures,p?.heures,N?.heures,' h'],['Jours de déneigement',o.jours,p?.jours,N?.jours_deneigement,''],['Fontes à nettoyer (slush, pluie sur la neige)',o.fonte,p?.fonte,N?.sorties_fonte,''],['Jours de verglas probable',o.verglas,p?.verglas,N?.jours_verglas,''],['Jours de pluie en hiver (déc. à mars)',o.pluie,p?.pluie,N?.jours_pluie,'']];
+  const lines=[['Neige tombée',sum(cur),P?.length?sum(P):null,N?.neige_cm,' cm'],['Tempêtes de 5 cm et plus',o.t5,p?.t5,N?.tempetes_5cm,''],['Grosses tempêtes (15 cm et plus)',o.t15,p?.t15,N?.tempetes_15cm,''],['Heures de déneigement (machine)',o.heures,p?.heures,N?.heures,' h'],['Jours de déneigement',o.jours,p?.jours,N?.jours_deneigement,''],['Fontes à nettoyer (slush, pluie sur la neige)',o.fonte,p?.fonte,N?.sorties_fonte,''],['Jours de verglas (probables + confirmés)',o.verglas,p?.verglas,N?.jours_verglas,''],['Jours de pluie en hiver (déc. à mars)',o.pluie,p?.pluie,N?.jours_pluie,'']];
   const f=(v,u)=>v==null?'—':n(Math.round(v*10)/10)+u,cls=(v,nv)=>v==null||nv==null?'':v>nv*1.15+0.4?'up':v<nv*0.85-0.4?'down':'';
   const shown=lines.filter(l=>!(EQ&&OPS.test(l[0])));
   $('season-compare').innerHTML='<div class="section-heading"><h3>À pareille date · '+esc(new Intl.DateTimeFormat('fr-CA',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(cut+'T12:00:00Z')))+'</h3></div><div class="table-scroll"><table class="cmp"><thead><tr><th></th><th>Cet hiver</th><th>Hiver dernier</th><th>Normale</th></tr></thead><tbody>'+shown.map(([l,a,b,c,u])=>'<tr><td>'+l+'</td><td class="'+cls(a,c)+'"><b>'+f(a,u)+'</b></td><td>'+f(b,u)+'</td><td class="muted">'+f(c,u)+'</td></tr>').join('')+'</tbody></table></div><p class="footnote">Cumuls du 1er octobre au '+esc(dateOnly(cut))+' (dernier relevé publié), mêmes règles pour les trois colonnes. Hiver dernier : '+esc(state.precedent?.season||'—')+(P?.length&&P[0].date>prevCut.slice(0,4)+'-10-15'?' (octobre manquant)':'')+'. Normale : moyenne des '+esc(state.normale_date?.periode||'15 hivers récents')+'. En vert : sous la normale; en orange : au-dessus.</p>';
  }
  $('season-updated').textContent='Estimation du '+dateOnly(e.mis_a_jour);
- $('season-progress').innerHTML='<p class="muted">Ce qui est tombé depuis le 1er octobre (relevés publiés) comparé à ce qu’on attend pour tout l’hiver '+esc(e.saison)+'. Le trait blanc marque la normale.</p>'+(a.heures?seasonBar('Heures de déneigement (machine)',o.heures,a.heures,no.heures,' h'):'')+seasonBar('Tempêtes de 5 cm et plus',o.t5,a.tempetes_5cm,no.tempetes_5cm)+seasonBar('Grosses tempêtes (15 cm et plus)',o.t15,a.tempetes_15cm,no.tempetes_15cm)+seasonBar('Sorties de déneigement au total (neige + poudrerie)',o.jours+o.poudrerie,a.sorties_total,no.sorties_total)+seasonBar('Jours de déneigement (neige)',o.jours,a.jours_deneigement,no.jours_deneigement)+seasonBar('Sorties de poudrerie (vent, sans tempête)',o.poudrerie,a.sorties_poudrerie,no.sorties_poudrerie)+seasonBar('Fontes à nettoyer (slush, pluie sur la neige)',o.fonte,a.sorties_fonte,no.sorties_fonte)+seasonBar('Glace au sol par grand vent (abrasif)',o.glaceVent,a.jours_glace_vent,no.jours_glace_vent)+seasonBar('Jours de verglas probable (pluie qui gèle)',o.verglas,a.jours_verglas,no.jours_verglas)+seasonBar('Jours de pluie en hiver (déc. à mars)',o.pluie,a.jours_pluie,no.jours_pluie)+seasonBar('Neige totale',state.climate.total_cm||0,a.neige_cm,no.neige_cm,' cm');
+ $('season-progress').innerHTML='<p class="muted">Ce qui est tombé depuis le 1er octobre (relevés publiés) comparé à ce qu’on attend pour tout l’hiver '+esc(e.saison)+'. Le trait blanc marque la normale.</p>'+(a.heures?seasonBar('Heures de déneigement (machine)',o.heures,a.heures,no.heures,' h'):'')+seasonBar('Tempêtes de 5 cm et plus',o.t5,a.tempetes_5cm,no.tempetes_5cm)+seasonBar('Grosses tempêtes (15 cm et plus)',o.t15,a.tempetes_15cm,no.tempetes_15cm)+seasonBar('Sorties de déneigement au total (neige + poudrerie)',o.jours+o.poudrerie,a.sorties_total,no.sorties_total)+seasonBar('Jours de déneigement (neige)',o.jours,a.jours_deneigement,no.jours_deneigement)+seasonBar('Sorties de poudrerie (vent, sans tempête)',o.poudrerie,a.sorties_poudrerie,no.sorties_poudrerie)+seasonBar('Fontes à nettoyer (slush, pluie sur la neige)',o.fonte,a.sorties_fonte,no.sorties_fonte)+seasonBar('Glace au sol par grand vent (abrasif)',o.glaceVent,a.jours_glace_vent,no.jours_glace_vent)+seasonBar('Jours de verglas (pluie qui gèle, probables + confirmés)',o.verglas,a.jours_verglas,no.jours_verglas)+seasonBar('Jours de pluie en hiver (déc. à mars)',o.pluie,a.jours_pluie,no.jours_pluie)+seasonBar('Neige totale',state.climate.total_cm||0,a.neige_cm,no.neige_cm,' cm');
  const nx=state.consensus||[],cnt=k=>nx.filter(d=>(d.risks||[]).includes(k)).length;
  $('season-progress').innerHTML+='<div class="season-next"><b>Dans les 14 prochains jours</b><span>❄ '+cnt('Neige')+' jour(s) de neige</span><span>🌧 '+(cnt('Pluie')+cnt('Pluie / neige'))+' jour(s) de pluie ou pluie et neige</span><span class="'+(cnt('Verglas / grésil')?'ice':'')+'">⚠ '+cnt('Verglas / grésil')+' jour(s) de verglas ou grésil</span><span class="'+(cnt('Poudrerie')+cnt('Glace (vent)')?'ice':'')+'">💨 '+cnt('Poudrerie')+' jour(s) de poudrerie · '+cnt('Glace (vent)')+' de glace par grand vent</span></div>';
  const names={'11':'nov.','12':'déc.','01':'janv.','02':'févr.','03':'mars','04':'avr.'};
  $('season-months').innerHTML=Object.entries(e.par_mois).map(([m,v])=>'<div><small>'+names[m]+'</small><strong>'+n(o.byMonth[m]||0)+'<span> / '+n(v)+'</span></strong></div>').join('');
  $('season-why').innerHTML='<ul>'+e.raisons.filter(r=>!EQ||!/déneigement|sorties|heures|abrasif|poudrerie|fonte/i.test(r)).map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul><p class="footnote">'+(EQ?'':esc(e.regle_sorties)+' ')+esc(e.regle_verglas||'')+' '+(EQ?'':esc(e.regle_vent||''))+' Normale : '+esc(no.periode)+'. Prochaine révision : '+esc(e.prochaine_revision)+'.</p><p class="footnote">Sources : '+e.sources.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.nom)+' ↗</a>').join(' · ')+'</p>';
 }
-function renderWinter(){renderSeason();
+function renderWinter(){renderSeason();renderOpsLog();
  const rows=state.climate.records,months={};
  for(const r of rows){const m=r.date.slice(0,7);if(!months[m])months[m]={total:0,count:0};if(r.snow_cm!=null){months[m].total+=r.snow_cm;months[m].count++}}
  const max=Math.max(1,...Object.values(months).map(m=>m.total));
@@ -552,7 +554,7 @@ function renderQuick(){
  if(p&&EQ){const go=p.statut==='sortie',d=new Intl.DateTimeFormat('fr-CA',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Toronto'}).format(new Date(p.depart));
   $('q-plan').innerHTML='<div class="section-heading"><h2>Sortie de déneigement</h2><span class="tag '+(go?'amber':'')+'">'+(go?'Sortie prévue':'Sortie possible')+'</span></div><div class="q-big q-day-only">'+esc(d)+'</div><div class="q-big-sub">L’heure de départ est confirmée par le responsable.</div><div class="q-figs"><div><strong>'+n(p.fourchette_cm[0])+'–'+n(p.fourchette_cm[1])+' cm</strong><span>Neige prévue</span></div>'+(p.probabilite!=null?'<div><strong>'+p.probabilite+' %</strong><span>Probabilité de sortie</span></div>':'')+'</div>';
  }else if(p){const go=p.statut==='sortie';
-  $('q-plan').innerHTML='<div class="section-heading"><h2>Plan de sortie</h2><span class="tag '+(go?'amber':'')+'">'+(go?'Sortie prévue':'Sortie possible')+'</span></div><div class="q-big">'+hhmm(p.depart)+'</div><div class="q-big-sub">'+(p.mode==='soir'?'Passage rapide en fin de journée':'Départ estimé')+' · '+esc(dayOf(p.depart))+(p.final?.type==='reprise_matin'?' · reprise le lendemain '+hhmm(p.final.heure):'')+'</div><div class="q-figs"><div><strong>'+n(p.fourchette_cm[0])+'–'+n(p.fourchette_cm[1])+' cm</strong><span>Neige prévue</span></div>'+(p.probabilite!=null?'<div><strong>'+p.probabilite+' %</strong><span>Probabilité de sortie</span></div>':'<div><strong>'+n(state.plan_config?.seuil_cm||2)+' cm</strong><span>Seuil au sol</span></div>')+'<div><strong>'+(p.echeance?hhmm(p.echeance):'≈ '+hhmm(p.fin_tournee))+'</strong><span>'+(p.echeance?'Commercial prêt':'Fin de tournée')+'</span></div></div><button class="linkish" data-open="plan">Plan détaillé ↗</button>';
+  $('q-plan').innerHTML='<div class="section-heading"><h2>Plan de sortie</h2><span class="tag '+(go?'amber':'')+'">'+(go?'Sortie prévue':'Sortie possible')+'</span></div><div class="q-big">'+hhmm(p.depart)+'</div><div class="q-big-sub">'+(p.mode==='soir'?'Passage rapide en fin de journée':'Départ estimé')+' · '+esc(dayOf(p.depart))+(p.final?.type==='reprise_matin'?' · reprise le lendemain '+hhmm(p.final.heure):'')+'</div><div class="q-figs"><div><strong>'+n(p.fourchette_cm[0])+'–'+n(p.fourchette_cm[1])+' cm</strong><span>Neige prévue</span></div>'+(p.probabilite!=null?'<div><strong>'+p.probabilite+' %</strong><span>Probabilité de sortie</span></div>':'<div><strong>'+n(state.plan_config?.seuil_cm||2)+' cm</strong><span>Seuil au sol</span></div>')+'<div><strong>'+(p.echeance?hhmm(p.echeance):'≈ '+hhmm(p.fin_tournee))+'</strong><span>'+(p.echeance?'Commercial prêt':'Fin de tournée')+'</span></div></div><div class="q-actions"><button class="linkish" data-open="plan">Plan détaillé ↗</button>'+opButton(localDay(p.depart),'sortie')+'</div>';
  }else $('q-plan').innerHTML='<div class="section-heading"><h2>Plan de sortie</h2><span class="tag green">Aucune sortie</span></div><div class="q-big q-calm">—</div><div class="q-big-sub">Aucune sortie prévue dans les 72 prochaines heures</div>'+(EQ?'':'<button class="linkish" data-open="plan">Plan détaillé ↗</button>');
  // Neige heure par heure, 12 prochaines heures
  const hs=(state.hourly_snow||[]).filter(h=>Date.parse(h.time)+3600000>Date.now()).slice(0,12),max=Math.max(0.5,...hs.map(h=>h.snow_cm));
@@ -571,7 +573,7 @@ function renderQuick(){
  // Épandage : verglas confirmé, ou pluie / fonte puis regel (scripts/epandage.py)
  const ep=state.epandage,epBox=$('q-epand'),mo=new Date().getMonth()+1,hiver=mo>=11||mo<=4;
  epBox.hidden=!(ep?.length||(hiver&&ep));
- if(!epBox.hidden)epBox.innerHTML='<div class="section-heading"><h2>Épandage</h2><span class="tag '+(ep.length?'amber':'green')+'">'+(ep.length?ep.length+' sortie'+(ep.length>1?'s':'')+' prévue'+(ep.length>1?'s':''):'Rien de prévu')+'</span></div>'+(ep.length?'<ul class="ep-list">'+ep.map(it=>'<li><div class="ep-when">'+(EQ?'<strong class="ep-day">'+esc(dayOf(it.depart))+'</strong>':'<strong>'+hhmm(it.depart)+'</strong><span>'+esc(dayOf(it.depart))+'</span>')+'</div><div class="ep-what"><b>'+esc(it.produit)+(it.probabilite!=null?' · '+it.probabilite+' %':'')+'</b><span>'+(it.probabilite_detail?'Probabilité '+it.probabilite+' % ('+[['modeles','modèles'],['sites','sites'],['precipitation','précipitation NBM']].filter(([k])=>it.probabilite_detail[k]!=null).map(([k,l])=>l+' '+it.probabilite_detail[k]+' %').join(' · ')+') · ':'')+esc(it.raison)+(it.echeance&&!EQ?' · prêt pour '+hhmm(it.echeance):'')+(it.temp_min_c!=null?' · min. ≈ '+n(r0(it.temp_min_c))+' °C':'')+(it.avec_deneigement?' · avec la tournée de déneigement':'')+'</span></div></li>').join('')+'</ul>':'<p class="muted">Pas de verglas confirmé ni de regel après pluie ou fonte dans les 72 prochaines heures.</p>')+'<p class="ep-rule muted">'+esc(state.epandage_config?.produit||'Sel + calcium')+' jusqu’à '+n(state.epandage_config?.limite_sel_calcium_c??-18)+' °C, abrasif plus froid. Sous '+(state.epandage_config?.min_pct??30)+' % de probabilité, l’épandage n’est pas annoncé.</p>';
+ if(!epBox.hidden)epBox.innerHTML='<div class="section-heading"><h2>Épandage</h2><span class="tag '+(ep.length?'amber':'green')+'">'+(ep.length?ep.length+' sortie'+(ep.length>1?'s':'')+' prévue'+(ep.length>1?'s':''):'Rien de prévu')+'</span></div>'+(ep.length?'<ul class="ep-list">'+ep.map(it=>'<li><div class="ep-when">'+(EQ?'<strong class="ep-day">'+esc(dayOf(it.depart))+'</strong>':'<strong>'+hhmm(it.depart)+'</strong><span>'+esc(dayOf(it.depart))+'</span>')+'</div><div class="ep-what"><b>'+esc(it.produit)+(it.probabilite!=null?' · '+it.probabilite+' %':'')+'</b><span>'+(it.probabilite_detail?'Probabilité '+it.probabilite+' % ('+[['modeles','modèles'],['sites','sites'],['precipitation','précipitation NBM']].filter(([k])=>it.probabilite_detail[k]!=null).map(([k,l])=>l+' '+it.probabilite_detail[k]+' %').join(' · ')+') · ':'')+esc(it.raison)+(it.echeance&&!EQ?' · prêt pour '+hhmm(it.echeance):'')+(it.temp_min_c!=null?' · min. ≈ '+n(r0(it.temp_min_c))+' °C':'')+(it.avec_deneigement?' · avec la tournée de déneigement':'')+'</span></div>'+(EQ?'':'<div class="ep-op">'+opButton(localDay(it.depart),'epandage',(it.type==='verglas'?' data-verglas="1"':'')+' data-produit="'+esc(it.produit)+'"')+'</div>')+'</li>').join('')+'</ul>':'<p class="muted">Pas de verglas confirmé ni de regel après pluie ou fonte dans les 72 prochaines heures.</p>')+'<p class="ep-rule muted">'+esc(state.epandage_config?.produit||'Sel + calcium')+' jusqu’à '+n(state.epandage_config?.limite_sel_calcium_c??-18)+' °C, abrasif plus froid. Sous '+(state.epandage_config?.min_pct??30)+' % de probabilité, l’épandage n’est pas annoncé.</p>';
  bindOpeners();initMini();
 }
 let mini=null,miniLayer=null;
@@ -604,3 +606,39 @@ let installEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=$('install-btn');if(b)b.hidden=false});
 window.addEventListener('appinstalled',()=>{const b=$('install-btn');if(b)b.hidden=true});
 document.addEventListener('click',async e=>{if(e.target.id!=='install-btn'||!installEvt)return;installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;e.target.hidden=true});
+
+// Journal des opérations : bouton « ✓ Fait » (version complète) -> boîte aux lettres ntfy -> robot -> data/operations.json.
+// La confirmation s'affiche tout de suite sur ce téléphone (mémoire locale) en attendant le prochain passage du robot.
+const OPS_TOPIC='https://ntfy.sh/dulac-deneigement-operations-6ba217',OP_LBL={epandage:'Épandage',sortie:'Sortie de déneigement',verglas:'Verglas observé'};
+const localDay=v=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto'}).format(v?new Date(v):new Date());
+function opsLocal(){try{return JSON.parse(localStorage.getItem('ops-local')||'{}')}catch(_){return{}}}
+function opsMerged(){const o=state?.operations||{},m={};
+ for(const [k,v] of Object.entries(o.confirmes||{}))m[k]={...v,etat:'confirme'};
+ for(const [k,v] of Object.entries(o.refuses||{}))m[k]={...v,etat:'refuse'};
+ const up=Date.parse(o.mis_a_jour||0)||0;
+ for(const [k,v] of Object.entries(opsLocal())){if(v.t<=up)continue;const [date,type]=k.split(':');if(v.action==='annule')delete m[k];else m[k]={date,type,produit:v.produit||null,etat:v.action}}
+ return m}
+const opState=(date,type)=>opsMerged()[date+':'+type]?.etat||null;
+function opButton(date,type,extra=''){const s=opState(date,type);
+ return s==='confirme'?'<span class="tag green op-done">Fait ✓</span>':s==='refuse'?'<span class="tag op-done">Pas fait</span>':'<button class="op-btn" data-op="confirme" data-type="'+type+'" data-date="'+date+'"'+extra+'>✓ Fait</button>'}
+async function sendOp(action,type,date,extra={}){
+ try{const r=await fetch(OPS_TOPIC,{method:'POST',body:JSON.stringify({action,type,date,...extra})});if(!r.ok)throw 0}
+ catch(_){alert('Pas de réseau : la confirmation n’a pas été envoyée. Réessaie plus tard.');return false}
+ const l=opsLocal();l[date+':'+type]={action,t:Date.now(),produit:extra.produit||null};try{localStorage.setItem('ops-local',JSON.stringify(l))}catch(_){}
+ return true}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-op]');if(!b||EQ)return;
+ const {op,type,date,produit,verglas}=b.dataset;b.disabled=true;
+ if(await sendOp(op,type,date,produit?{produit}:{})&&op==='confirme'&&verglas==='1')await sendOp('confirme','verglas',date);
+ renderQuick();renderSeason();renderOpsLog()});
+document.addEventListener('click',async e=>{if(e.target.id!=='op-add'||EQ)return;const d=$('op-date').value,t=$('op-type').value;if(!d)return;
+ e.target.disabled=true;await sendOp('confirme',t,d,t==='epandage'?{produit:state?.epandage_config?.produit||''}:{});e.target.disabled=false;renderSeason();renderOpsLog()});
+function renderOpsLog(){const box=$('ops-log');if(!box||EQ||!state)return;
+ const today=localDay(),from=localDay(Date.now()-14*86400e3),m=opsMerged(),start=state.climate?.start||'0000';
+ const todo=Object.values(state.operations?.prevus||{}).filter(p=>p.date<=today&&p.date>=from&&!m[p.date+':'+p.type]).sort((a,b)=>b.date.localeCompare(a.date));
+ const done=Object.values(m).filter(v=>v.etat==='confirme'&&v.date>=start).sort((a,b)=>b.date.localeCompare(a.date));
+ const cnt=t=>done.filter(v=>v.type===t).length,dl=d=>esc(dayOf(d+'T12:00:00'));
+ box.innerHTML='<div class="section-heading"><h3>Journal des opérations</h3><span class="tag">'+cnt('epandage')+' épandage'+(cnt('epandage')>1?'s':'')+' · '+cnt('sortie')+' sortie'+(cnt('sortie')>1?'s':'')+' · '+cnt('verglas')+' verglas</span></div>'
+  +(todo.length?'<p class="muted">Annoncé par l’app, à confirmer :</p><ul class="ops-list">'+todo.map(p=>'<li><span><b>'+dl(p.date)+'</b> · '+OP_LBL[p.type]+(p.probabilite!=null?' ('+p.probabilite+' %)':'')+(p.produit?' · '+esc(p.produit):'')+'</span><span>'+opButton(p.date,p.type,(p.verglas?' data-verglas="1"':'')+(p.produit?' data-produit="'+esc(p.produit)+'"':''))+' <button class="op-btn op-no" data-op="refuse" data-type="'+p.type+'" data-date="'+p.date+'">✗ Pas fait</button></span></li>').join('')+'</ul>':'')
+  +'<div class="ops-add"><input type="date" id="op-date" max="'+today+'" value="'+today+'" aria-label="Date"><select id="op-type" aria-label="Opération"><option value="epandage">Épandage</option><option value="verglas">Verglas observé</option><option value="sortie">Sortie de déneigement</option></select><button class="op-btn" id="op-add">+ Ajouter</button></div>'
+  +(done.length?'<ul class="ops-list">'+done.slice(0,12).map(v=>'<li><span><b>'+dl(v.date)+'</b> · '+OP_LBL[v.type]+(v.produit?' · '+esc(v.produit):'')+'</span><button class="linkish op-no" data-op="annule" data-type="'+v.type+'" data-date="'+v.date+'">annuler</button></li>').join('')+'</ul>':'<p class="muted">Aucune opération confirmée cet hiver.</p>')
+  +'<p class="footnote">« ✓ Fait » sur une sortie ou un épandage annoncé, ou + Ajouter pour une opération que l’app n’avait pas vue. Le verglas confirmé s’ajoute aux jours de verglas de Mon hiver (la station ne mesure pas la pluie verglaçante). Enregistré par le robot à son prochain passage; visible tout de suite sur ce téléphone.</p>'}

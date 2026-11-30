@@ -21,6 +21,7 @@ import plan as planner  # noqa: E402
 import ecmwf  # noqa: E402
 import snowdepth  # noqa: E402
 import epandage  # noqa: E402
+import operations  # noqa: E402
 import frost  # noqa: E402
 import noaa  # noqa: E402
 import routes  # noqa: E402
@@ -869,6 +870,10 @@ def main():
         result['epandage_config'] = cfg_ep
     except Exception as e:
         print('épandage :', e)
+    try:  # journal des opérations : flags archivés + confirmations « ✓ Fait » de l'app (data/operations.json)
+        operations.run(DATA / 'operations.json', result, NOW, TZ)
+    except Exception as e:
+        print('opérations :', e)
     try:
         sap_hours(result)
     except Exception as e:

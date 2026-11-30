@@ -76,6 +76,7 @@ jobs:
           cp data/weather.json dist/data/
           cp data/season-*.json dist/data/
           cp data/normale-par-date.json dist/data/
+          cp data/operations.json dist/data/ 2>/dev/null || true
           mkdir -p dist/data/verification && cp data/verification/scores.json dist/data/verification/ 2>/dev/null || true
           python scripts/build_equipe.py dist
           touch dist/.nojekyll

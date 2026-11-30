@@ -457,3 +457,17 @@ table.cmp td.up b{color:var(--orange)}table.cmp td.down b{color:var(--green)}
 html[data-mode="equipe"] .owner-only{display:none!important}
 .q-day-only{font-size:34px!important;text-transform:capitalize}
 .ep-when strong.ep-day{font-size:16px;text-transform:capitalize}
+
+/* Journal des opérations (bouton « ✓ Fait ») */
+.op-btn{font:inherit;font-size:.85rem;font-weight:600;padding:.35rem .7rem;border-radius:999px;border:1px solid #FFB81C;background:transparent;color:#FFB81C;cursor:pointer;white-space:nowrap}
+.op-btn:disabled{opacity:.5}
+.op-btn.op-no{border-color:currentColor;color:inherit;opacity:.7}
+.op-done{white-space:nowrap}
+.ep-op{margin-left:auto;align-self:center}
+.q-actions{display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ops-log{margin:1.25rem 0}
+.ops-list{list-style:none;padding:0;margin:.5rem 0}
+.ops-list li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.45rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ops-add{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}
+.ops-add input,.ops-add select{font:inherit;padding:.35rem .5rem;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:inherit}
+.ops-add select option{color:#0F0F10}
