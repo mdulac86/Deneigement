@@ -10,7 +10,11 @@ const EQ=document.documentElement.dataset.mode==='equipe';
 if(EQ)document.addEventListener('DOMContentLoaded',()=>{const q=s=>document.querySelector(s),set=(s,h)=>{const e=q(s);if(e)e.innerHTML=h};
  set('#chantier .page-title h1','Météo<br>du sol.');set('#chantier .page-title p','Pluie, gel dans le sol et humidité du sol.');set('#chantier-panel .section-heading h2','Pluie et sol');
  const b=q('[data-tab="chantier"] span');if(b)b.textContent='Sol';document.title='Météo · Équipe Dulac'});
-let state=null,selected=0,map=null,timer=null,radarLayer='RADAR_1KM_RRAI';
+let state=null,selected=0,map=null,timer=null,radarLayer=null,radarPicked=false,nowWx={temp:null,cond:''};
+// Couche radar selon le temps qu'il fait : pluie si ECCC annonce de la pluie ou s'il fait +1 °C et plus, neige sinon.
+function autoLayer(){const c=(nowWx.cond||'').toLowerCase(),t=nowWx.temp;
+ return /pluie|averse|bruine|verglaç/.test(c)||(!/neige|flocon/.test(c)&&t!=null&&t>=1)?'RADAR_1KM_RRAI':/neige|flocon/.test(c)||(t!=null&&t<1)?'RADAR_1KM_RSNO':'RADAR_1KM_RRAI'}
+const curLayer=()=>radarPicked&&radarLayer?radarLayer:autoLayer();
 function working(s){return s.status==='ok'||(s.status==='stale'&&Date.now()-Date.parse(s.fetched_at)<24*3600000)}
 function stale(s){return s.status!=='ok'||(s.issued_at?Date.now()-Date.parse(s.issued_at)>18*3600000:Date.now()-Date.parse(s.fetched_at)>(s.relay?7:3)*3600000)}
 const ICONS={"ice": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M14 30h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 7 7 0 0 0-1 16z\" fill=\"#D4D4D8\"/><path d=\"M14 36l4 6M22 36l4 6M30 36l4 6\" stroke=\"#FF6B35\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>", "mix": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M14 30h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 7 7 0 0 0-1 16z\" fill=\"#D4D4D8\"/><g stroke=\"#7CC4F0\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M17 36v8M13.5 38l7 4M13.5 42l7-4\"/></g><path d=\"M30 37l-2.5 5a2.6 2.6 0 0 0 5 0z\" fill=\"#7CC4F0\"/></svg>", "snow": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M14 30h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 7 7 0 0 0-1 16z\" fill=\"#D4D4D8\"/><g stroke=\"#7CC4F0\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M16 36v8M12.5 38l7 4M12.5 42l7-4\"/></g><g stroke=\"#7CC4F0\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M31 36v8M27.5 38l7 4M27.5 42l7-4\"/></g></svg>", "rain": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M14 30h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 7 7 0 0 0-1 16z\" fill=\"#D4D4D8\"/><path d=\"M16 37l-2.5 5a2.6 2.6 0 0 0 5 0z\" fill=\"#7CC4F0\"/><path d=\"M24 39l-2.5 5a2.6 2.6 0 0 0 5 0z\" fill=\"#7CC4F0\"/><path d=\"M32 37l-2.5 5a2.6 2.6 0 0 0 5 0z\" fill=\"#7CC4F0\"/></svg>", "cloud": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"17\" r=\"7\" fill=\"#FFB81C\"/><path d=\"M14 30h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 7 7 0 0 0-1 16z\" fill=\"#D4D4D8\"/></svg>", "sun": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"#FFB81C\"/><g stroke=\"#FFB81C\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4\"/></g></svg>"};
@@ -296,7 +300,7 @@ async function loadNexrad(){
  nexradScans=((await r.json()).scans||[]).map(s=>Date.parse(s.ts));
 }
 async function radarCapabilities(){
- const set=RADAR_SETS[radarLayer],obs=await layerTimes(set.obs);
+ radarLayer=curLayer();$('radar-layer').value=radarLayer;const set=RADAR_SETS[radarLayer],obs=await layerTimes(set.obs);
  const last=obs.times.at(-1);frames=obs.times.filter(t=>t>=last-3*3600000).map(t=>({time:t,kind:'obs',layer:set.obs}));
  if(set.extrap){try{const ex=await layerTimes(set.extrap);ex.times.filter(t=>t>last).forEach(t=>frames.push({time:t,kind:'extrap',layer:set.extrap}))}catch{}}
  if(set.model){try{const md=await layerTimes(set.model),after=frames.at(-1).time;md.times.filter(t=>t>after&&t<=after+6*3600000).forEach(t=>frames.push({time:t,kind:'model',layer:set.model,ref:md.ref}))}catch{}}
@@ -387,7 +391,7 @@ async function initRadar(){if(map)return;if(typeof L==='undefined'){$('radar-err
 function stopRadar(){clearInterval(timer);timer=null;$('radar-play').textContent='▶ Animer'}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{stopRadar();tab(b.dataset.tab)}));
 $('refresh').addEventListener('click',load);$('month-filter').addEventListener('change',renderWinterRows);$('csv').addEventListener('click',csv);
-$('radar-layer').addEventListener('change',async e=>{stopRadar();radarLayer=e.target.value;try{await radarCapabilities()}catch(err){$('radar-error').textContent=err.message}});
+$('radar-layer').addEventListener('change',async e=>{stopRadar();radarLayer=e.target.value;radarPicked=true;initMini();try{await radarCapabilities()}catch(err){$('radar-error').textContent=err.message}});
 $('radar-time').addEventListener('input',()=>{stopRadar();showRadar()});$('radar-mix').addEventListener('input',showRadar);$('radar-cover').addEventListener('change',showRadar);$('radar-smooth').addEventListener('change',showRadar);$('radar-compare').addEventListener('change',async()=>{$('radar-mix-wrap').hidden=!$('radar-compare').checked;if($('radar-compare').checked){try{await loadNexrad()}catch(e){$('radar-error').textContent=e.message}}showRadar()});$('radar-home').addEventListener('click',()=>map?.setView([46.214,-70.486],8));
 $('radar-play').addEventListener('click',()=>{if(timer){stopRadar();return}if(!frames.length)return;$('radar-play').textContent='Ⅱ Pause';timer=setInterval(()=>{$('radar-time').value=(+$('radar-time').value+1)%frames.length;showRadar()},1100)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRadar();else load()});setInterval(()=>{if(!document.hidden){load();if(map&&!$('radar').hidden)radarCapabilities().catch(()=>{})}},300000);
@@ -595,7 +599,7 @@ const ECCC_NOW='https://api.weather.gc.ca/collections/citypageweather-realtime/i
 function paintNow(cur,h0,obs){
  const v=x=>x?.value?.fr??x?.value?.en??x?.value??null,temp=v(cur.temperature),chill=v(cur.windChill),wind=v(cur.wind?.speed);
  const c=x=>typeof x==='string'?x:x?.fr||x?.en||'',cond=c(cur.condition)||c(h0?.condition);
- $('now-temp').textContent=temp==null?'—':(Math.round(temp)+0)+' °C';$('now-cond').textContent=cond||'—';
+ nowWx={temp,cond};$('now-temp').textContent=temp==null?'—':(Math.round(temp)+0)+' °C';$('now-cond').textContent=cond||'—';
  $('now-extra').textContent=[chill!=null&&chill<temp-1?'ressenti '+Math.round(chill)+' °C':'',wind!=null?'vent '+Math.round(wind)+' km/h':'',obs?'observé à '+hhmm(obs):''].filter(Boolean).join(' · ');
  $('now-icon').innerHTML=cond?symbol([riskOf(cond)]):'';
 }
@@ -603,7 +607,7 @@ async function liveNow(){
  try{const r=await fetch(ECCC_NOW,{cache:'no-store'});if(!r.ok)throw 0;const p=(await r.json()).properties||{},cur=p.currentConditions||{};
   const now=Date.now(),hs=p.hourlyForecastGroup?.hourlyForecasts||[],h0=hs.find(h=>Date.parse(h.timestamp)+3600e3>now)||hs[0];
   const obs=cur.timestamp?.fr||cur.timestamp?.en||cur.timestamp;
-  if(cur.temperature==null)throw 0;liveNow.ok=true;paintNow(cur,h0,obs);
+  if(cur.temperature==null)throw 0;liveNow.ok=true;paintNow(cur,h0,obs);try{initMini()}catch(_){}
  }catch(_){/* hors ligne : on garde les données du robot */}
 }
 liveNow();setInterval(liveNow,15*60e3);
@@ -641,14 +645,15 @@ function renderQuick(){
 let mini=null,miniLayer=null;
 function initMini(){
  if(typeof L==='undefined'||$('operations').hidden)return;
- const m=new Date().getMonth()+1,layer=m>=11||m<=4?'RADAR_1KM_RSNO':'RADAR_1KM_RRAI';
+ const layer=curLayer()==='Radar_1km_SfcPrecipType'?autoLayer():curLayer();
  if(!mini){mini=L.map('mini-map',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false}).setView([46.214,-70.486],8);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12}).addTo(mini);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,opacity:.55}).addTo(mini);
   L.circleMarker([46.214,-70.486],{radius:6,color:'#fff',weight:2,fillColor:'#FFB81C',fillOpacity:1}).addTo(mini);
   mini.on('click',()=>tab('radar'))}
  setTimeout(async()=>{mini.invalidateSize();
-  try{const r=await smoothFrame({layer,time:null,stamp:Date.now()},mini),lay=L.imageOverlay(r.url,r.bounds,{interactive:false}).addTo(mini);if(miniLayer)mini.removeLayer(miniLayer);miniLayer=lay}
+  try{const last=(await layerTimes(layer)).times.at(-1),r=await smoothFrame({layer,time:last},mini),lay=L.imageOverlay(r.url,r.bounds,{interactive:false}).addTo(mini);if(miniLayer)mini.removeLayer(miniLayer);miniLayer=lay;
+   $('mini-cap').textContent=(layer==='RADAR_1KM_RSNO'?'Neige':'Pluie')+' · observé à '+hhmm(last)}
   catch(_){if(!miniLayer)miniLayer=L.tileLayer.wms(GEOMET,{layers:layer,format:'image/png',transparent:true,version:'1.3.0',opacity:.8}).addTo(mini)}},80);
 }
 function openGroup(name,toggle=true){
