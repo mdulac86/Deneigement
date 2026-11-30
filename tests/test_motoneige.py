@@ -24,9 +24,9 @@ def day(days, iso):
 class MotoneigeTests(unittest.TestCase):
     def test_powder_after_fresh_snow_on_a_good_base(self):
         spec = [(0, 0, -12, 10)] * 4 + [(8, 8, -10, 20), (8, 8, -10, 20)] + [(0, 0, -12, 10)] * 8
-        d = day(mo.days_for(60, windows(spec), TZ), '2027-01-19')
+        d = day(mo.days_for(130, windows(spec), TZ), '2027-01-19')
         self.assertEqual(d['surface'], 'Poudreuse')
-        self.assertGreaterEqual(d['base_cm'], 70)  # 60 + 16 cm tassés à 80 %
+        self.assertGreaterEqual(d['base_cm'], 140)  # 130 + 16 cm tassés à 80 %
         self.assertEqual(d['note'], 9)  # base 5 + poudreuse 4
 
     def test_thaw_then_freeze_makes_crust(self):
@@ -42,6 +42,16 @@ class MotoneigeTests(unittest.TestCase):
         self.assertLessEqual(d['note'], 2)  # 2 cm + neige fraîche : roches et souches
         none = mo.days_for(0, windows([(0, 0, -5, 10)] * 8), TZ)
         self.assertTrue(all(x['surface'] == 'Pas de neige' and x['note'] == 0 for x in none))
+
+    def test_backcountry_needs_a_deep_base(self):
+        spec = [(0, 0, -12, 10)] * 4 + [(8, 8, -10, 20), (8, 8, -10, 20)] + [(0, 0, -12, 10)] * 8
+        thin = day(mo.days_for(30, windows(spec), TZ), '2027-01-19')  # ≈ 43 cm : correct sur un sentier, pas en forêt
+        self.assertLessEqual(thin['note'], 2)
+        mid = day(mo.days_for(50, windows(spec), TZ), '2027-01-19')   # ≈ 63 cm : 1 palier
+        self.assertEqual(mid['note'], 5)  # 1 + poudreuse 4
+        self.assertEqual(day(mo.days_for(55, windows([(0, 0, -12, 10)] * 12), TZ), '2027-01-19')['surface'], 'Base mince')
+        self.assertEqual(mo.base_points(100), 3)
+        self.assertLessEqual(day(mo.days_for(30, windows(spec), TZ, {'min_cm': 60}), '2027-01-19')['note'], 2)
 
     def test_rain_and_warm_day(self):
         spec = [(0, 0, -5, 10)] * 6 + [(0, 3, 4, 10), (0, 3, 5, 10)] + [(0, 0, 2, 10)] * 4

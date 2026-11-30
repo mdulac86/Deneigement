@@ -10,7 +10,8 @@ Projection de la base : + neige fraîche (tassée de 20 %), - fonte (0,4 cm par 
 par tranche de 6 h), - pluie sur la neige (0,3 cm par mm).
 Surface du jour : poudreuse, neige fraîche, bonne base, ventée/tapée, lourde (redoux), croûte/glacée
 (dégel ou pluie puis regel sans neige fraîche par-dessus).
-Note de 0 à 10 : base (0 à 5) + surface (-2 à +4) - pluie dans la journée.
+Note de 0 à 10 : base (0 à 5 : 50, 70, 90, 110, 140 cm) + surface (-2 à +4) - pluie dans la journée;
+moins de 50 cm de base : 2/10 au plus (hors-piste : roches, souches, chablis). Réglable : config « base ».
 « Vaut la route » : note moins 1 point par heure de route au-delà de la première.
 Valeurs au point de grille (2,5 km) : pas sous le couvert forestier ni au sommet exact.
 Fonctions de calcul pures (testées dans tests/test_motoneige.py); lecture réseau dans collect().
@@ -100,11 +101,14 @@ def depth_now(fetch_json, nwp, pts, now):
     return out
 
 
-def base_points(cm):
-    for lim, pts in ((70, 5), (50, 4), (35, 3), (25, 2), (15, 1)):
-        if cm >= lim:
-            return pts
-    return 0
+# Hors-piste (forêt, chemins non damés) : il faut beaucoup plus de neige que sur un sentier damé
+# pour couvrir roches, souches et chablis. Réglable dans config/motoneige.json (« base »).
+BASE = {'min_cm': 50, 'mince_cm': 70, 'paliers_cm': [50, 70, 90, 110, 140]}
+
+
+def base_points(cm, base=None):
+    paliers = (base or BASE)['paliers_cm']
+    return sum(1 for lim in paliers if cm >= lim)
 
 
 SURFACE = {'Poudreuse': 4, 'Neige fraîche': 2, 'Bonne base': 1, 'Ventée / tapée': 0, 'Lourde (redoux)': -1,
@@ -115,7 +119,8 @@ def local_date(iso, tz):
     return dt.datetime.fromisoformat(iso).astimezone(tz).date()
 
 
-def days_for(depth_cm, windows, tz):
+def days_for(depth_cm, windows, tz, base_cfg=None):
+    B = {**BASE, **(base_cfg or {})}
     """Projection jour par jour (jours locaux) : base, neige fraîche 48 h, surface, note."""
     depth = depth_cm or 0.0
     hist, out = [], {}
@@ -162,13 +167,13 @@ def days_for(depth_cm, windows, tz):
             surf = 'Neige fraîche'
         elif gust >= 50:
             surf = 'Ventée / tapée'
-        elif base < 25:
+        elif base < B['mince_cm']:
             surf = 'Base mince'
         else:
             surf = 'Bonne base'
-        score = base_points(base) + SURFACE[surf] - (2 if rain_day >= 2 else 1 if rain_day >= 0.5 else 0)
-        if base < 15:
-            score = min(score, 2)  # roches et souches : pas de hors-piste
+        score = base_points(base, B) + SURFACE[surf] - (2 if rain_day >= 2 else 1 if rain_day >= 0.5 else 0)
+        if base < B['min_cm']:
+            score = min(score, 2)  # roches, souches et chablis : pas de hors-piste
         result.append({'date': str(d), 'base_cm': round(base), 'fraiche_48h_cm': round(fresh, 1), 'surface': surf,
                        'note': max(0, min(10, score)), 'tmax': tmax, 'pluie_mm': round(rain_day, 1), 'rafales_kmh': gust or None})
     return result
@@ -210,7 +215,7 @@ def collect(cfg, fetch_json, nwp, now, tz, history):
     history.append({'time': now.isoformat(), 'cm': {s['id']: d['cm'] for s, d in zip(spots, depths) if d['cm'] is not None}})
     out = []
     for s, d, w in zip(spots, depths, wins):
-        days = days_for(d['cm'], w, tz)
+        days = days_for(d['cm'], w, tz, cfg.get('base'))
         we = weekend(days, today)
         best = max(we, key=lambda x: x['note']) if we else None
         out.append({**s, 'neige_sol': d, 'variation_72h_cm': change_72h(history[:-1], s['id'], d['cm'], now),
