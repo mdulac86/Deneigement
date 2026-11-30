@@ -315,12 +315,12 @@ function showRadar(){
  if(!map||!frames.length)return;const f=frames[+$('radar-time').value],compare=$('radar-compare').checked,mix=+$('radar-mix').value/100;
  const lastObs=frames.filter(x=>x.kind==='obs').at(-1).time,eccOpacity=compare?1-mix:.75;
  const opts={layers:f.layer,format:'image/png',transparent:true,version:'1.3.0',time:isoZ(f.time),opacity:eccOpacity,attribution:'Radar © Environnement et Changement climatique Canada'};if(f.ref)opts.dim_reference_time=f.ref;
- const smooth=smoothOk(f)&&!compare;
+ const smooth=smoothOk(f);smoothOpacity=compare?1-mix:1;if(smoothLayer)smoothLayer.setOpacity(smoothOpacity);
  if(smooth){setLayer('main',null);showSmooth(f)}else{clearSmooth();const main=L.tileLayer.wms(GEOMET,{...opts,pane:'radarPane'});main.on('tileerror',()=>{$('radar-error').textContent='Une image n’a pas chargé. Vérifie la carte officielle.'});setLayer('main',main)}
  const set=RADAR_SETS[radarLayer];
  setLayer('cover',$('radar-cover').checked&&set.cover?L.tileLayer.wms(GEOMET,{layers:set.cover,format:'image/png',transparent:true,version:'1.3.0',time:isoZ(f.kind==='obs'?f.time:lastObs),opacity:.55}):null);
  let noaa='';
- if(compare&&f.kind==='obs'){const s=nearestScan(f.time);if(s){const d=new Date(s),ts=d.toISOString().slice(0,16).replace(/[-T:]/g,'');setLayer('nexrad',L.tileLayer(IEM+'/cache/tile.py/1.0.0/ridge::CBW-N0B-'+ts+'/{z}/{x}/{y}.png',{opacity:mix,maxNativeZoom:10,attribution:'NEXRAD KCBW © NOAA/NWS · IEM'}));noaa=' · NOAA '+local(s,{month:undefined,day:undefined})}else{setLayer('nexrad',null);noaa=' · NOAA : pas d’image à cette heure'}}
+ if(compare&&f.kind==='obs'){const s=nearestScan(f.time);if(s){const d=new Date(s),ts=d.toISOString().slice(0,16).replace(/[-T:]/g,'');setLayer('nexrad',($('radar-smooth').checked?nexradSmooth:L.tileLayer)(IEM+'/cache/tile.py/1.0.0/ridge::CBW-N0B-'+ts+'/{z}/{x}/{y}.png',{opacity:mix,maxNativeZoom:10,pane:'radarPane',attribution:'NEXRAD KCBW © NOAA/NWS · IEM'}));noaa=' · NOAA '+local(s,{month:undefined,day:undefined})}else{setLayer('nexrad',null);noaa=' · NOAA : pas d’image à cette heure'}}
  else{setLayer('nexrad',null);if(compare)noaa=' · NOAA : pas de prévision'}
  const label=f.kind==='obs'?'Observé':f.kind==='extrap'?'Prévision radar (extrapolation)':'Modèle HRDPS';
  $('radar-date').textContent=label+' · '+local(f.time)+noaa;$('radar-date').className=f.kind==='obs'?'':'forecast';
@@ -330,7 +330,12 @@ const RADAR_LUT_HEX="3500503700533900563b00593d005c40006042006344006646006948006
 // Radar lissé (style « Flightradar24 ») : l'image d'Environnement Canada est relue couleur par couleur pour
 // retrouver l'intensité (mm/h ou cm/h, d'après la légende officielle), lissée, puis recolorée en dégradé continu
 // bleu -> vert -> jaune -> orange -> rouge. Mêmes données, seulement l'apparence change.
-const RADAR_LUT=(()=>{const c=[];for(let i=0;i<RADAR_LUT_HEX.length;i+=6)c.push([parseInt(RADAR_LUT_HEX.slice(i,i+2),16),parseInt(RADAR_LUT_HEX.slice(i+2,i+4),16),parseInt(RADAR_LUT_HEX.slice(i+4,i+6),16)]);return c})();
+const HRDPS_LUT_HEX="7f00008300008700008c00009000009400009900009d0000a10000a60000aa0000ae0000b30000b70000bc0000c00000c40000c90000cd0000d10000d60000da0000de0000e30000e70000e80400e90800ea0d00eb1100ec1500ed1900ed1d00ee2200ef2600f02a00f12e00f23200f33600f43b00f53f00f64300f74700f84b00f85000f95400fa5800fb5c00fc6000fd6500fd6a00fd6f00fd7500fd7a00fd7f00fd8400fd8a00fd8f00fd9400fd9a00fd9f00fda400fdaa00fdaf00fdb400fdba00fdbf00fdc400fdca00fdcf00fdd400fdd900fddf00fde400f9e504f5e608f0e70dece811e8e915e4ea19e0eb1ddbec22d7ed26d3ee2acff02ecbf132c7f236c2f33bbef43fbaf543b6f647b2f74badf850a9f954a5fa58a1fb5c9dfc6098fd6593fd6a8efd6f88fd7583fd7a7efd7f79fd8473fd8a6efd8f69fd9463fd9a5efd9f59fda453fcaa4efcaf49fcb443fcba3efcbf39fcc433fcca2efccf29fcd424fcd91efcdf19fce418f7e517f1e616ece715e7e814e2e913dcea12d7eb11d2ec10cded0fc7ee0dc2f00cbdf10bb7f20ab2f309adf408a8f507a2f6069df70598f80493f9038dfa0288fb0183fc007efd0078fc0073fb006efa0069f90063f8005ef80059f70054f6004ef50049f40044f3003ff2003af10034f0002fef002aee0025ed001fed001aec0015eb0010ea000ae90005e80000e70000e30000de0000da0000d60000d10000cd0000c90000c40000c00000bc0000b70000b30000ae0000aa0000a60000a100009d00009900009400009000008c00008700008300007f000078",HRDPS_LUT_VAL=[49.5045,48.5281,47.102,45.2624,43.4946,41.7959,40.1635,38.9793,37.8337,36.3561,34.9362,33.5718,32.2606,31.3094,30.3892,29.2024,28.0619,26.9659,26.1708,25.4017,24.4096,23.4562,22.5401,21.6598,20.6093,19.7015,19.1166,18.549,17.9984,17.5956,17.2029,16.6922,16.1966,15.7158,15.2492,14.908,14.5752,14.1425,13.7227,13.3153,13.0173,12.7268,12.349,11.9823,11.6266,11.2815,11.029,10.7828,10.3074,9.8474,9.5487,9.3303,9.1175,8.8409,8.5727,8.3126,8.1225,7.9372,7.6964,7.463,7.2366,7.017,6.8566,6.7001,6.4969,6.2998,6.1087,5.9234,5.7879,5.6559,5.4843,5.3179,5.1173,4.8288,4.5025,4.1982,3.9145,3.6499,3.4628,3.2862,3.0641,2.857,2.664,2.4839,2.3566,2.2364,2.0853,1.9443,1.8129,1.72,1.6323,1.522,1.4191,1.3232,1.2338,1.1705,1.0733,0.9851,0.9558,0.9275,0.9067,0.8865,0.8601,0.8346,0.8098,0.7917,0.774,0.7511,0.7288,0.7071,0.6861,0.6708,0.6558,0.6363,0.6174,0.5991,0.5813,0.5683,0.5556,0.5391,0.5154,0.4829,0.4581,0.4348,0.4054,0.378,0.3524,0.3344,0.3173,0.2959,0.2759,0.2572,0.2399,0.2276,0.216,0.2014,0.1877,0.1751,0.1632,0.1549,0.147,0.137,0.1278,0.1191,0.1092,0.1005,0.097,0.0942,0.0914,0.0893,0.0873,0.0847,0.0822,0.0798,0.0774,0.0757,0.074,0.0718,0.0697,0.0676,0.0661,0.0646,0.0627,0.0608,0.059,0.0573,0.056,0.0547,0.0523,0.0497,0.0466,0.0441,0.0418,0.0389,0.0362,0.0337,0.032,0.0303,0.0282,0.0263,0.0245,0.0228,0.0216,0.0205,0.019,0.0177,0.0165,0.0154,0.0146,0.0138,0.0128,0.012,0.0111,0.0106];
+const NEXRAD_LUT_HEX="3a67b5012020013030023f40024f50025f60036f70037e80038e90049ea004aeb004bdc005cdd005dde005ecf06300d66900db7200dd7900e28300e88800ea9300ef9b00f4a400f7ac00fcb200ffe10be3e416e6e720e9ea2beced36eff040f1f34bf4f656f7f960fafc6bfdff75ffff92ffff9dffffa8ffffb3ffffbeffffc9ffffd4ffffdfffffeafffff5ff7100007800007f00008600008d00009400009b0000a30000aa0000b10000b80000bf0000c60000cd0000d50000dc0000e30000ea0000f10000f80000ff0000ff8000ff8500ff8a00ff8f00ff9400ff9900ff9e00ffa200ffa700ffac00ffb100ffb600ffbb00ffc000ffc400ffc900ffce00ffd300ffd800ffdd00ffe200ead204d6c704c1bd05adb20598a806849d066f92075b8807467d083273081d6809095e0908620a08660b096b0b096f0c09730c0a770d0a7c0d0a800e0b840e0b880f0b8d0f0c91100c95100c99110d9e110da2120da6120eab130eaf130eb3140fb7140fbc150fc01510c41610c81610cd1711d11711d51835d65b3cd66d43d67e4bd69052d6a259d6b361d6c568d6d76fd6e86ad0e467c9e065c2dc62bbd860b4d45eadcf5ba6cb599fc75699c35492bf518bbb4f84b64d7db24a76ae486faa4568a64361a2415b9e435e9f4761a04b64a14f67a2536aa3576da45b70a65f73a76376a86779a96c7daa7080ab7483ac7886ae7c89af808cb0848fb18892b28c95b39098b4949bb5919ab4949db497a0b49aa2b49da5b4a0a8b4a4abb4a7aeb4aab0b4adb3b4b0b6b4b3b9b4b6bbb4b9beb4bdc1b4c0c4b4c3c7b4c6c9b4c9ccb4cccfb4cfd2b4d2d4b4ccd0afcacdaac7caa6c4c7a2c2c49dbfc199bdbe94babb90b7b88cb5b587b2b283b0af7eadac7aaaa976a8a671a5a36da3a068a09d649d9a609b975b989457969153938d75928b7791897990877b8f857c8e837e8d81808c7f828b7d848a7b8589798788778987758b86738d85718f846e90836c92",NEXRAD_LUT_DBZ=[81.5,81,80.5,80.1,79.6,79.1,78.6,78.3,77.8,77.3,76.9,76.4,75.9,75.4,75.1,74.6,74.1,73.7,73.2,72.7,72.2,71.8,71.3,71,70.5,70,69.5,69,68.6,68.1,67.8,67.3,66.8,66.3,65.9,65.4,64.9,64.4,63.9,63.6,63.1,62.7,62.2,61.7,61.2,60.7,60.4,59.5,59,58.5,58,57.6,57.1,56.6,56.3,55.8,55.3,54.8,54.4,53.9,53.4,53.1,52.6,52.1,51.6,51.2,50.7,50.2,49.7,49.3,48.9,48.5,48,47.5,47,46.5,46.1,45.7,45.3,44.8,44.3,43.8,43.4,42.9,42.4,41.9,41.6,41.1,40.6,40.2,39.7,39.2,38.7,38.4,37.9,37.4,37,36.5,36,35.5,35.1,34.6,34.3,33.8,33.3,32.8,32.3,31.9,31.4,31.1,30.6,30.1,29.6,29.1,28.7,28.2,27.7,27.2,26.9,26.4,26,25.5,25,24.5,24,23.7,23.2,22.8,22.3,21.8,21.3,20.9,20.4,19.9,19.6,19.1,18.6,18.1,17.7,17.2,16.7,16.4,15.9,15.4,14.9,14.5,14,13.5,13,12.6,12.2,11.8,11.3,10.8,10.3,9.8,9.4,9,8.6,8.1,7.6,7.1,6.6,6.2,5.7,5.2,4.9,4.4,3.9,3.5,3,2.5,2,1.7,1.2,0.7,0.3,-0.2,-0.7,-1.2,-1.6,-2.1,-2.4,-2.9,-3.4,-3.9,-4.4,-4.8,-5.3,-5.6,-6.1,-6.6,-7.1,-7.6,-8,-8.5,-9,-9.5,-9.8,-10.3,-10.7,-11.2,-11.7,-12.2,-12.7,-13,-13.5,-13.9,-14.4,-14.9,-15.4,-15.9,-16.3,-16.8,-17.1,-17.6,-18.1,-18.6,-19,-19.5,-20,-20.3,-20.8,-21.3,-21.8,-22.2,-22.7,-23.2,-23.7,-24.1,-24.5,-24.9,-25.4,-25.9,-26.4,-26.9,-27.3,-27.7];
+const hexCols=h=>{const c=[];for(let i=0;i<h.length;i+=6)c.push([parseInt(h.slice(i,i+2),16),parseInt(h.slice(i+2,i+4),16),parseInt(h.slice(i+4,i+6),16)]);return c};
+const LUTS={rain:{cols:hexCols(RADAR_LUT_HEX),vals:RADAR_LUT_RAIN,memo:new Map()},snow:{cols:hexCols(RADAR_LUT_HEX),vals:RADAR_LUT_SNOW,memo:new Map()},
+ hrdps:{cols:hexCols(HRDPS_LUT_HEX),vals:HRDPS_LUT_VAL,memo:new Map()},
+ nexrad:{cols:hexCols(NEXRAD_LUT_HEX),vals:NEXRAD_LUT_DBZ.map(z=>z<5?0:Math.pow(Math.pow(10,z/10)/200,1/1.6)),memo:new Map()}}; // Marshall-Palmer : Z = 200 R^1,6
 const SMOOTH_STOPS=[[0.1,[95,150,230,.45]],[0.3,[50,110,215,.62]],[0.6,[35,165,95,.72]],[1.2,[60,180,60,.76]],[2.5,[165,200,40,.8]],[4,[255,215,40,.85]],[7,[255,150,30,.88]],[14,[230,50,35,.9]],[28,[170,15,50,.92]],[50,[215,60,215,.92]]];
 const SMOOTH_RAMP=(()=>{ // 256 teintes sur une échelle logarithmique de 0,05 à 80 mm/h
  const out=new Uint8ClampedArray(256*4),lo=Math.log(0.05),hi=Math.log(80);
@@ -340,22 +345,21 @@ const SMOOTH_RAMP=(()=>{ // 256 teintes sur une échelle logarithmique de 0,05 �
   out.set([c[0],c[1],c[2],Math.round(c[3]*255)],i*4)}
  return out})();
 const smoothCache=new Map();let smoothLayer=null,smoothToken=0;
-function lutValue(r,g,b,vals,memo){const k=(r<<16)|(g<<8)|b;let v=memo.get(k);if(v!==undefined)return v;let best=1e9;v=0;
- for(let i=0;i<RADAR_LUT.length;i++){const c=RADAR_LUT[i],d=(c[0]-r)**2+(c[1]-g)**2+(c[2]-b)**2;if(d<best){best=d;v=vals[i]}}
+function lutValue(r,g,b,T){const k=(r<<16)|(g<<8)|b;let v=T.memo.get(k);if(v!==undefined)return v;let best=1e9;v=0;const memo=T.memo,vals=T.vals;
+ for(let i=0;i<T.cols.length;i++){const c=T.cols[i],d=(c[0]-r)**2+(c[1]-g)**2+(c[2]-b)**2;if(d<best){best=d;v=vals[i]}}
  if(best>900)v=0;memo.set(k,v);return v}
-const lutMemo={rain:new Map(),snow:new Map()};
 async function smoothFrame(f,m=map){
  const size=m.getSize(),b=m.getBounds(),crs=m.options.crs,sw=crs.project(b.getSouthWest()),ne=crs.project(b.getNorthEast());
  const key=m.getContainer().id+'|'+f.layer+'|'+(f.time||f.stamp)+'|'+m.getZoom()+'|'+b.toBBoxString()+'|'+size.x;if(smoothCache.has(key))return smoothCache.get(key);
  // Grille d'environ 1 km (résolution du radar), jamais plus fine que l'écran.
  const cosLat=Math.cos(m.getCenter().lat*Math.PI/180),kmW=(ne.x-sw.x)*cosLat/1000,kmH=(ne.y-sw.y)*cosLat/1000;
  const gw=Math.max(32,Math.min(size.x,Math.round(kmW))),gh=Math.max(32,Math.min(size.y,Math.round(kmH)));
- const url=GEOMET+'?service=WMS&version=1.3.0&request=GetMap&format=image/png&transparent=true&styles=&crs=EPSG:3857&layers='+f.layer+(f.time?'&time='+isoZ(f.time):'')+'&bbox='+[sw.x,sw.y,ne.x,ne.y].map(v=>v.toFixed(0)).join(',')+'&width='+gw+'&height='+gh;
+ const url=GEOMET+'?service=WMS&version=1.3.0&request=GetMap&format=image/png&transparent=true&styles='+(f.kind==='model'?'PRECIPPRTMMH-LINEAR':'')+'&crs=EPSG:3857&layers='+f.layer+(f.time?'&time='+isoZ(f.time):'')+(f.ref?'&dim_reference_time='+f.ref:'')+'&bbox='+[sw.x,sw.y,ne.x,ne.y].map(v=>v.toFixed(0)).join(',')+'&width='+gw+'&height='+gh;
  const r=await fetch(url);if(!r.ok)throw Error('Image radar non disponible');const bmp=await createImageBitmap(await r.blob());
  const cv=document.createElement('canvas');cv.width=gw;cv.height=gh;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(bmp,0,0);
- const px=cx.getImageData(0,0,gw,gh).data,snow=/SNO|Snow/.test(f.layer),vals=snow?RADAR_LUT_SNOW:RADAR_LUT_RAIN,memo=snow?lutMemo.snow:lutMemo.rain;
+ const px=cx.getImageData(0,0,gw,gh).data,model=f.kind==='model',snow=model?radarLayer==='RADAR_1KM_RSNO':/SNO|Snow/.test(f.layer),T=model?LUTS.hrdps:snow?LUTS.snow:LUTS.rain;
  let g=new Float32Array(gw*gh);
- for(let i=0,p=0;i<g.length;i++,p+=4)if(px[p+3]>40)g[i]=lutValue(px[p],px[p+1],px[p+2],vals,memo)*(snow?2:1); // neige : cm/h ×2 ≈ intensité radar de la pluie
+ for(let i=0,p=0;i<g.length;i++,p+=4)if(px[p+3]>40)g[i]=lutValue(px[p],px[p+1],px[p+2],T)*(snow&&!model?2:snow?2:1); // neige : cm/h ×2 ≈ intensité radar de la pluie
  // Lissage léger 3×3 (1-2-1), une passe : on garde le détail du radar, sans blocs de 1 km.
  for(let pass=0;pass<1;pass++){const o=new Float32Array(g.length);
   for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let s=0,w=0;for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=gh)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx<0||xx>=gw)continue;const k=(2-Math.abs(dx))*(2-Math.abs(dy));s+=g[yy*gw+xx]*k;w+=k}}o[y*gw+x]=s/w}
@@ -373,20 +377,32 @@ async function smoothFrame(f,m=map){
  return res}
 async function showSmooth(f){const tok=++smoothToken;
  try{const r=await smoothFrame(f);if(tok!==smoothToken)return;
-  const lay=L.imageOverlay(r.url,r.bounds,{pane:'radarPane',interactive:false,attribution:'Radar © Environnement et Changement climatique Canada'});
+  const lay=L.imageOverlay(r.url,r.bounds,{pane:'radarPane',interactive:false,opacity:smoothOpacity,attribution:'Radar © Environnement et Changement climatique Canada'});
   lay.addTo(map);if(smoothLayer)map.removeLayer(smoothLayer);smoothLayer=lay;
   // Images suivantes préparées d'avance pour une animation fluide.
   const i=frames.indexOf(f);for(const n of [1,2])if(frames[i+n]&&smoothOk(frames[i+n]))smoothFrame(frames[i+n]).catch(()=>{});
  }catch(e){if(tok===smoothToken)$('radar-error').textContent=e.message}}
+let smoothOpacity=1;
+// Tuiles NEXRAD recolorées au même dégradé (réflectivité dBZ -> mm/h, Marshall-Palmer), sans lissage.
+function nexradSmooth(url,opts){const lay=L.gridLayer({...opts,tileSize:256});
+ lay.createTile=function(c,done){const cv=document.createElement('canvas');cv.width=cv.height=256;const img=new Image();img.crossOrigin='anonymous';
+  const z=Math.min(c.z,10),k=2**(c.z-z),x0=Math.floor(c.x/k),y0=Math.floor(c.y/k);
+  img.onload=()=>{const cx=cv.getContext('2d',{willReadFrequently:true});cx.imageSmoothingEnabled=false;const sw=256/k;cx.drawImage(img,(c.x-x0*k)*sw,(c.y-y0*k)*sw,sw,sw,0,0,256,256);
+   const im=cx.getImageData(0,0,256,256),d=im.data,lo=Math.log(0.05),sc=255/(Math.log(80)-lo);
+   for(let p=0;p<d.length;p+=4){if(d[p+3]<40){d[p+3]=0;continue}const v=lutValue(d[p],d[p+1],d[p+2],LUTS.nexrad);if(v<0.05){d[p+3]=0;continue}
+    const q=Math.min(255,Math.max(0,Math.round((Math.log(v)-lo)*sc)))*4;d[p]=SMOOTH_RAMP[q];d[p+1]=SMOOTH_RAMP[q+1];d[p+2]=SMOOTH_RAMP[q+2];d[p+3]=SMOOTH_RAMP[q+3]}
+   cx.putImageData(im,0,0);done(null,cv)};
+  img.onerror=()=>done(null,cv);img.src=url.replace('{z}',z).replace('{x}',x0).replace('{y}',y0);return cv};
+ return lay}
 function clearSmooth(){smoothToken++;if(smoothLayer){map.removeLayer(smoothLayer);smoothLayer=null}}
-const smoothOk=f=>$('radar-smooth')?.checked&&f.kind!=='model'&&/RRAI|RSNO|RainPrecipRate|SnowPrecipRate/.test(f.layer);
+const smoothOk=f=>$('radar-smooth')?.checked&&(f.kind==='model'?radarLayer!=='Radar_1km_SfcPrecipType':/RRAI|RSNO|RainPrecipRate|SnowPrecipRate/.test(f.layer));
 function smoothLegend(snow){const u=snow?' cm/h':' mm/h',k=snow?.5:1,stops=SMOOTH_STOPS.map(s=>s[0]);
  return '<div class="smooth-legend"><span class="bar" style="background:linear-gradient(90deg,'+SMOOTH_STOPS.map((s,i)=>'rgba('+s[1].slice(0,3).join(',')+','+Math.max(.55,s[1][3])+') '+Math.round(i/(SMOOTH_STOPS.length-1)*100)+'%').join(',')+')"></span><span class="ticks">'+stops.map(v=>'<i>'+n(Math.round(v*k*10)/10)+'</i>').join('')+'</span><small>Intensité'+u+' · dégradé lissé à partir du radar d’Environnement Canada</small></div>'}
 async function initRadar(){if(map)return;if(typeof L==='undefined'){$('radar-error').textContent='Carte non disponible. Ouvre le radar officiel avec le lien ci-dessous.';return}map=L.map('map').setView([46.214,-70.486],8);map.createPane('radarPane').style.zIndex=420;map.createPane('labelPane').style.zIndex=440;map.getPane('labelPane').style.pointerEvents='none';
  const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
- L.tileLayer(ESRI+'World_Terrain_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:14,maxNativeZoom:13,attribution:'Fond © Esri, USGS, NOAA'}).addTo(map);
- L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:14,opacity:.55}).addTo(map);
- L.tileLayer(ESRI+'Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:14,maxNativeZoom:16,pane:'labelPane'}).addTo(map);map.createPane('pointPane').style.zIndex=450;
+ L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Satellite © Esri, Maxar, Earthstar Geographics'}).addTo(map);
+ L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,opacity:.7,pane:'labelPane'}).addTo(map);
+ L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,pane:'labelPane'}).addTo(map);map.createPane('pointPane').style.zIndex=450;
  map.on('moveend',()=>{const f=frames[+$('radar-time').value];if(f&&smoothLayer&&smoothOk(f)&&!$('radar-compare').checked)showSmooth(f)});L.circleMarker([46.214,-70.486],{radius:7,color:'#fff',weight:2,fillColor:'#ffc766',fillOpacity:1,pane:'pointPane'}).addTo(map).bindPopup('Saint-Prosper · seuil de '+(state.plan_config?.seuil_cm||2)+' cm');L.circleMarker([46.039,-67.806],{radius:5,color:'#fff',weight:1,fillColor:'#8ac7eb',fillOpacity:1,pane:'pointPane'}).addTo(map).bindPopup('Radar NOAA KCBW · Caribou (Maine)');try{await radarCapabilities()}catch(e){$('radar-error').textContent=e.message+' · consulter le lien officiel.'}}
 function stopRadar(){clearInterval(timer);timer=null;$('radar-play').textContent='▶ Animer'}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{stopRadar();tab(b.dataset.tab)}));
@@ -647,8 +663,8 @@ function initMini(){
  if(typeof L==='undefined'||$('operations').hidden)return;
  const layer=curLayer()==='Radar_1km_SfcPrecipType'?autoLayer():curLayer();
  if(!mini){mini=L.map('mini-map',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false}).setView([46.214,-70.486],8);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12}).addTo(mini);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,opacity:.55}).addTo(mini);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:12}).addTo(mini);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,opacity:.6}).addTo(mini);
   L.circleMarker([46.214,-70.486],{radius:6,color:'#fff',weight:2,fillColor:'#FFB81C',fillOpacity:1}).addTo(mini);
   mini.on('click',()=>tab('radar'))}
  setTimeout(async()=>{mini.invalidateSize();
