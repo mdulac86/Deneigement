@@ -1,17 +1,17 @@
 {
  "saison": "2026-2027",
- "mis_a_jour": "2026-11-13",
- "prochaine_revision": "1er décembre (MétéoMédia et Environnement Canada), puis après chaque mise à jour ENSO de la NOAA (2e jeudi : 10 déc., 14 janv., 11 févr., 11 mars, 8 avril)",
+ "mis_a_jour": "2026-12-01",
+ "prochaine_revision": "Après chaque mise à jour ENSO de la NOAA (2e jeudi : 10 déc., 14 janv., 11 févr., 11 mars, 8 avril) et la prévision saisonnière d'Environnement Canada (1er du mois)",
  "attendu_total": {
   "tempetes_5cm": {
-   "central": 10,
-   "min": 8,
-   "max": 12
+   "central": 9,
+   "min": 7,
+   "max": 11
   },
   "tempetes_15cm": {
-   "central": 4,
-   "min": 3,
-   "max": 6
+   "central": 3.5,
+   "min": 2,
+   "max": 5
   },
   "tempetes_25cm": {
    "central": 1.5,
@@ -19,49 +19,49 @@
    "max": 3
   },
   "neige_cm": {
-   "central": 185,
-   "min": 150,
-   "max": 210
+   "central": 165,
+   "min": 130,
+   "max": 195
   },
   "jours_deneigement": {
-   "central": 24,
-   "min": 21,
-   "max": 30
+   "central": 22,
+   "min": 18,
+   "max": 27
   },
   "sorties_fonte": {
-   "central": 16,
-   "min": 12,
-   "max": 20
+   "central": 17,
+   "min": 13,
+   "max": 21
   },
   "jours_verglas": {
-   "central": 5,
+   "central": 5.5,
+   "min": 3,
+   "max": 9
+  },
+  "jours_pluie": {
+   "central": 12,
+   "min": 9,
+   "max": 15
+  },
+  "sorties_poudrerie": {
+   "central": 4,
    "min": 2,
    "max": 8
   },
-  "jours_pluie": {
-   "central": 11,
-   "min": 8,
-   "max": 14
-  },
-  "sorties_poudrerie": {
-   "central": 5,
-   "min": 2,
-   "max": 9
-  },
   "jours_glace_vent": {
-   "central": 3,
+   "central": 3.5,
    "min": 1,
    "max": 6
   },
   "sorties_total": {
-   "central": 29,
-   "min": 23,
-   "max": 39
+   "central": 26,
+   "min": 20,
+   "max": 35
   },
   "heures": {
-   "central": 205,
-   "min": 175,
-   "max": 240
+   "central": 190,
+   "min": 160,
+   "max": 225
   }
  },
  "normale": {
@@ -80,15 +80,16 @@
   "heures": 225
  },
  "par_mois": {
-  "11": 1,
-  "12": 2.5,
+  "11": 0,
+  "12": 2,
   "01": 2.5,
   "02": 2,
-  "03": 2,
+  "03": 1.5,
   "04": 1
  },
  "regle_sorties": "Jour de déneigement : 2 cm accumulés à la station de Saint-Prosper (≈ 5 cm dans les stationnements, la station mesure moins que ce qui s'accumule); environ 31 jours dans un hiver normal récent, comme le constate l'équipe. Les petites chutes s'additionnent jusqu'à un redoux (maximum de 4 °C et plus) ou de la pluie. Fonte à nettoyer : début d'un redoux (4 °C et plus ou 5 mm de pluie) avec 5 cm et plus de neige au sol : la neige devient de la slush qu'il faut retirer des stationnements. Heures-machine : 4 h par tournée jusqu'à 10 cm, +1,5 h par tranche de 10 cm, 4 h par fonte; un hiver normal fait environ 225 h. ",
  "raisons": [
+  "Révision du 1er déc. 2026 : novembre très doux à Saint-Prosper (0,8 cm de neige, environ 58 mm de pluie, aucune sortie). Environnement Canada (CanSIPS, émis le 1er déc.) : décembre-février plus doux que la normale à 98 %, précipitations au-dessus de la normale à 50 %; janvier-mars et février-avril plus secs que la normale (50 à 60 %). MétéoMédia (aperçu du 25 nov.) : hiver doux, précipitations au-dessus de la normale dans le sud, mais pas plus de neige que d'habitude, avec plus de pluie et de précipitations mixtes; le sud du Québec reste le plus exposé aux tempêtes de la côte Est. Résultat : un peu moins de neige et de jours de déneigement, un peu plus de fontes, de pluie et de verglas.",
   "El Niño se renforce encore (NOAA, 12 nov. 2026) : Niño-3.4 à +2,5 °C, fort à très fort probable jusqu'en mars (plus de 79 %), environ 60 % de chances d'un épisode historique; affaiblissement attendu au début de 2027. Hiver plus doux, tempêtes plus au sud.",
   "À Saint-Prosper, les El Niño très forts (1982-83, 1997-98, 2015-16) ont donné 8 à 12 tempêtes, 14 à 20 jours de déneigement, 3 à 5 sorties d'abrasif après une fonte et 6 à 8 jours de verglas probable : l'estimation se rapproche maintenant de ces hivers.",
   "Dix dernières années : un peu moins de neige au total et moins de très grosses tempêtes, nombre de tempêtes stable.",
@@ -107,8 +108,12 @@
    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
   },
   {
-   "nom": "MétéoMédia, aperçu de l'hiver",
-   "url": "https://www.meteomedia.com/fr/nouvelles/meteo/saisons/super-el-nino-lhiver-sera-t-il-annule"
+   "nom": "Environnement Canada, prévisions saisonnières (CanSIPS, 1er déc. 2026)",
+   "url": "https://meteo.gc.ca/saisons/index_f.html"
+  },
+  {
+   "nom": "MétéoMédia, aperçu de l'hiver 2026-2027 (25 nov. 2026)",
+   "url": "https://www.pelmorex.com/fr/le-quebec-devra-se-mefier-du-piege-el-nino-apercu-de-lhiver-2026-27-de-meteomedia/"
   }
  ],
  "regle_verglas": "Verglas probable : jour avec 1 mm de pluie et plus pendant que le maximum reste à 2 °C ou moins et le minimum à -1 °C ou moins (pluie qui gèle au sol). Jour de pluie : 2 mm de pluie et plus de décembre à mars, au-dessus de ces températures. Les deux demandent souvent de l'abrasif.",
