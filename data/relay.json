@@ -1,23 +1,13 @@
 {
-  "fetched_at": "2026-11-30T22:45:06.066230+00:00",
+  "fetched_at": "2026-12-01T04:45:03.739091+00:00",
   "host": "poste du bureau",
   "sources": {
     "mm": {
       "status": "ok",
-      "fetched_at": "2026-11-30T22:45:06.066230+00:00",
+      "fetched_at": "2026-12-01T04:45:03.739091+00:00",
       "result": {
         "issued_at": null,
         "days": [
-          {
-            "date": "2026-11-30",
-            "high": 1.0,
-            "low": 1.0,
-            "snow_cm": null,
-            "rain_mm": null,
-            "ice_mm": null,
-            "condition": "Nuageux avec averses",
-            "risk": "Pluie"
-          },
           {
             "date": "2026-12-01",
             "high": -2.0,
@@ -144,31 +134,18 @@
             "date": "2026-12-10",
             "high": 1.0,
             "low": -3.0,
-            "snow_cm": null,
+            "snow_cm": [
+              0.0,
+              0.0
+            ],
             "rain_mm": null,
             "ice_mm": null,
-            "condition": "Dégagé · Ensoleillé · Ensoleillé",
-            "risk": "Sans risque hivernal identifié"
+            "condition": "Dégagé · Ensoleillé · Ensoleillé · Dégagé",
+            "risk": "Sans risque hivernal identifié",
+            "snow_period": "00-24-local"
           }
         ],
         "periods": [
-          {
-            "date": "2026-11-30",
-            "label": "Soir",
-            "start_h": 18,
-            "text": "Nuageux avec averses",
-            "snow_cm": [
-              0.0,
-              1.0
-            ],
-            "rain_mm": [
-              0.0,
-              1.0
-            ],
-            "temp": 1.0,
-            "pop": "40%",
-            "risk": "Pluie"
-          },
           {
             "date": "2026-12-01",
             "label": "Nuit",
@@ -816,39 +793,26 @@
             "temp": 1.0,
             "pop": "10%",
             "risk": "Sans risque hivernal identifié"
+          },
+          {
+            "date": "2026-12-10",
+            "label": "Soir",
+            "start_h": 18,
+            "text": "Dégagé",
+            "snow_cm": [
+              0.0,
+              0.0
+            ],
+            "rain_mm": [
+              0.0,
+              0.0
+            ],
+            "temp": -3.0,
+            "pop": "10%",
+            "risk": "Sans risque hivernal identifié"
           }
         ],
         "hours": [
-          {
-            "time": "2026-11-30T23:00:00Z",
-            "snow_cm": 0.08,
-            "temp": 1.0
-          },
-          {
-            "time": "2026-12-01T00:00:00Z",
-            "snow_cm": 0.08,
-            "temp": 1.0
-          },
-          {
-            "time": "2026-12-01T01:00:00Z",
-            "snow_cm": 0.08,
-            "temp": 1.0
-          },
-          {
-            "time": "2026-12-01T02:00:00Z",
-            "snow_cm": 0.08,
-            "temp": 1.0
-          },
-          {
-            "time": "2026-12-01T03:00:00Z",
-            "snow_cm": 0.08,
-            "temp": 1.0
-          },
-          {
-            "time": "2026-12-01T04:00:00Z",
-            "snow_cm": 0.08,
-            "temp": 1.0
-          },
           {
             "time": "2026-12-01T05:00:00Z",
             "snow_cm": 0.0,
@@ -2018,6 +1982,36 @@
             "time": "2026-12-10T22:00:00Z",
             "snow_cm": 0.0,
             "temp": 1.0
+          },
+          {
+            "time": "2026-12-10T23:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -3.0
+          },
+          {
+            "time": "2026-12-11T00:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -3.0
+          },
+          {
+            "time": "2026-12-11T01:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -3.0
+          },
+          {
+            "time": "2026-12-11T02:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -3.0
+          },
+          {
+            "time": "2026-12-11T03:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -3.0
+          },
+          {
+            "time": "2026-12-11T04:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -3.0
           }
         ],
         "note": "Tableau de données structurées publié par MétéoMédia (périodes nuit, matin, après-midi, soir). Quantités en fourchette; heure d’émission non publiée. Découpage horaire des périodes supposé 0-6-12-18 h."
