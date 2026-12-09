@@ -499,3 +499,5 @@ html[data-mode="equipe"] .owner-only{display:none!important}
   .page-title h1{font-size:clamp(28px,7vw,36px)}
   .panel{border-radius:14px}
 }
+
+.precip-hours{display:grid;gap:4px;max-height:340px;overflow:auto;margin-top:10px}.precip-hour{display:grid;grid-template-columns:minmax(80px,1.2fr) minmax(70px,1.2fr) minmax(55px,.8fr) minmax(55px,.8fr);gap:6px;align-items:center;padding:8px;border-bottom:1px solid var(--line);font-size:12px}.precip-hour span:nth-child(3){color:var(--soft)}.precip-hour span:nth-child(4){color:var(--blue)}.precip-hour b{font-size:11px}@media(max-width:360px){.precip-hour{gap:3px;padding:6px 2px;font-size:11px}}
