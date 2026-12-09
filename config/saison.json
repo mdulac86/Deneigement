@@ -1,121 +1,164 @@
 {
- "saison": "2026-2027",
- "mis_a_jour": "2026-12-01",
- "prochaine_revision": "Après chaque mise à jour ENSO de la NOAA (2e jeudi : 10 déc., 14 janv., 11 févr., 11 mars, 8 avril) et la prévision saisonnière d'Environnement Canada (1er du mois)",
- "attendu_total": {
-  "tempetes_5cm": {
-   "central": 9,
-   "min": 7,
-   "max": 11
+  "saison": "2026-2027",
+  "mis_a_jour": "2026-12-08",
+  "prochaine_revision": "Après chaque mise à jour ENSO de la NOAA (2e jeudi : 10 déc., 14 janv., 11 févr., 11 mars, 8 avril) et la prévision saisonnière d'Environnement Canada (1er du mois)",
+  "attendu_total": {
+    "tempetes_5cm": {
+      "central": 9,
+      "min": 7,
+      "max": 11
+    },
+    "tempetes_15cm": {
+      "central": 3.5,
+      "min": 2,
+      "max": 5
+    },
+    "tempetes_25cm": {
+      "central": 1.5,
+      "min": 0,
+      "max": 3
+    },
+    "neige_cm": {
+      "central": 165,
+      "min": 130,
+      "max": 195
+    },
+    "jours_deneigement": {
+      "central": 22,
+      "min": 18,
+      "max": 27
+    },
+    "sorties_fonte": {
+      "central": 17,
+      "min": 13,
+      "max": 21
+    },
+    "jours_verglas": {
+      "central": 5.5,
+      "min": 3,
+      "max": 9
+    },
+    "jours_pluie": {
+      "central": 12,
+      "min": 9,
+      "max": 15
+    },
+    "sorties_poudrerie": {
+      "central": 4,
+      "min": 2,
+      "max": 8
+    },
+    "jours_glace_vent": {
+      "central": 3.5,
+      "min": 1,
+      "max": 6
+    },
+    "sorties_total": {
+      "central": 26,
+      "min": 20,
+      "max": 35
+    },
+    "heures": {
+      "central": 190,
+      "min": 160,
+      "max": 225
+    }
   },
-  "tempetes_15cm": {
-   "central": 3.5,
-   "min": 2,
-   "max": 5
+  "normale": {
+    "tempetes_5cm": 11.8,
+    "tempetes_15cm": 4.8,
+    "tempetes_25cm": 2,
+    "neige_cm": 210.1,
+    "periode": "15 hivers récents aux relevés complets (2006-2007 à 2025-2026), station ST PROSPER 7027660 (scripts/normales.py); grosses tempêtes de 25 cm, poudrerie et glace par grand vent : normale 1964-2023",
+    "jours_deneigement": 31.2,
+    "sorties_fonte": 12.1,
+    "jours_verglas": 2,
+    "jours_pluie": 8.3,
+    "sorties_poudrerie": 5,
+    "jours_glace_vent": 3,
+    "sorties_total": 36.2,
+    "heures": 225
   },
-  "tempetes_25cm": {
-   "central": 1.5,
-   "min": 0,
-   "max": 3
+  "par_mois": {
+    "11": 0,
+    "12": 2,
+    "01": 2.5,
+    "02": 2,
+    "03": 1.5,
+    "04": 1
   },
-  "neige_cm": {
-   "central": 165,
-   "min": 130,
-   "max": 195
-  },
-  "jours_deneigement": {
-   "central": 22,
-   "min": 18,
-   "max": 27
-  },
-  "sorties_fonte": {
-   "central": 17,
-   "min": 13,
-   "max": 21
-  },
-  "jours_verglas": {
-   "central": 5.5,
-   "min": 3,
-   "max": 9
-  },
-  "jours_pluie": {
-   "central": 12,
-   "min": 9,
-   "max": 15
-  },
-  "sorties_poudrerie": {
-   "central": 4,
-   "min": 2,
-   "max": 8
-  },
-  "jours_glace_vent": {
-   "central": 3.5,
-   "min": 1,
-   "max": 6
-  },
-  "sorties_total": {
-   "central": 26,
-   "min": 20,
-   "max": 35
-  },
-  "heures": {
-   "central": 190,
-   "min": 160,
-   "max": 225
+  "regle_sorties": "Jour de déneigement : 2 cm accumulés à la station de Saint-Prosper (≈ 5 cm dans les stationnements, la station mesure moins que ce qui s'accumule); environ 31 jours dans un hiver normal récent, comme le constate l'équipe. Les petites chutes s'additionnent jusqu'à un redoux (maximum de 4 °C et plus) ou de la pluie. Fonte à nettoyer : début d'un redoux (4 °C et plus ou 5 mm de pluie) avec 5 cm et plus de neige au sol : la neige devient de la slush qu'il faut retirer des stationnements. Heures-machine : 4 h par tournée jusqu'à 10 cm, +1,5 h par tranche de 10 cm, 4 h par fonte; un hiver normal fait environ 225 h. ",
+  "raisons": [
+    "Révision du 8 décembre : ECCC confirme un hiver plus doux que la normale au Québec et un risque accru de certains extrêmes. L’OMM (3 décembre) prévoit une probabilité proche de 100 % de maintien d’El Niño jusqu’à janvier-mars. Ces publications renforcent le scénario doux; elles ne fournissent pas de nouveaux cumuls de neige ni d’heures-machine pour Saint-Prosper. Les estimations chiffrées du 1er décembre restent donc inchangées, à revoir avec les données locales et la prochaine mise à jour ENSO.",
+    "Révision du 1er déc. 2026 : novembre très doux à Saint-Prosper (0,8 cm de neige, environ 58 mm de pluie, aucune sortie). Environnement Canada (CanSIPS, émis le 1er déc.) : décembre-février plus doux que la normale à 98 %, précipitations au-dessus de la normale à 50 %; janvier-mars et février-avril plus secs que la normale (50 à 60 %). MétéoMédia (aperçu du 25 nov.) : hiver doux, précipitations au-dessus de la normale dans le sud, mais pas plus de neige que d'habitude, avec plus de pluie et de précipitations mixtes; le sud du Québec reste le plus exposé aux tempêtes de la côte Est. Résultat : un peu moins de neige et de jours de déneigement, un peu plus de fontes, de pluie et de verglas.",
+    "El Niño se renforce encore (NOAA, 12 nov. 2026) : Niño-3.4 à +2,5 °C, fort à très fort probable jusqu'en mars (plus de 79 %), environ 60 % de chances d'un épisode historique; affaiblissement attendu au début de 2027. Hiver plus doux, tempêtes plus au sud.",
+    "À Saint-Prosper, les El Niño très forts (1982-83, 1997-98, 2015-16) ont donné 8 à 12 tempêtes, 14 à 20 jours de déneigement, 3 à 5 sorties d'abrasif après une fonte et 6 à 8 jours de verglas probable : l'estimation se rapproche maintenant de ces hivers.",
+    "Dix dernières années : un peu moins de neige au total et moins de très grosses tempêtes, nombre de tempêtes stable.",
+    "Verglas et pluie : les El Niño forts ont donné en moyenne 3 jours de verglas probable (jusqu'à 8) et 10 à 11 jours de pluie de décembre à mars, contre 2,6 et 8 en temps normal.",
+    "Plus de verglas et de redoux possibles : non comptés ici.",
+    "Vent : la poudrerie ajoute environ 5 sorties par hiver (2 à 9) aux jours de neige, et les grands vents autour du point de congélation environ 3 jours d'abrasif (1 à 6). Total attendu : ≈ 21 sorties de déneigement (16 jours de neige + 5 poudreries). Un hiver El Niño fort donne un peu moins de poudrerie (≈ 6 au lieu de 9 à Thetford) mais un peu plus de glace par vent (≈ 7 au lieu de 6).",
+    "Recalibrage du 24 nov. 2026 : jours de déneigement comptés à 2 cm à la station (environ 31 jours par hiver normal, comme constaté sur le terrain), fontes sur la neige au sol (slush) et heures-machine (225 h dans un hiver normal). L'attendu de cet hiver garde les mêmes écarts El Niño qu'avant : environ 24 jours de déneigement, plus de fontes (16) et ≈ 205 h."
+  ],
+  "sources": [
+    {
+      "nom": "Environnement Canada, données climatiques quotidiennes ST PROSPER",
+      "url": "https://api.weather.gc.ca/collections/climate-daily"
+    },
+    {
+      "nom": "NOAA CPC, discussion ENSO du 12 nov. 2026",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
+    },
+    {
+      "nom": "Environnement Canada, prévisions saisonnières (CanSIPS, 1er déc. 2026)",
+      "url": "https://meteo.gc.ca/saisons/index_f.html"
+    },
+    {
+      "nom": "MétéoMédia, aperçu de l'hiver 2026-2027 (25 nov. 2026)",
+      "url": "https://www.pelmorex.com/fr/le-quebec-devra-se-mefier-du-piege-el-nino-apercu-de-lhiver-2026-27-de-meteomedia/"
+    },
+    {
+      "nom": "ECCC — aperçu hivernal du 8 décembre 2026",
+      "url": "https://www.canada.ca/fr/environnement-changement-climatique/nouvelles/2026/12/environnement-et-changement-climatique-canada-presente-un-survol-de-la-meteo-attendue-cet-hiver--un-episode-el-nino-de-tres-forte-intensite-risque-.html"
+    },
+    {
+      "nom": "OMM — ENSO du 3 décembre 2026",
+      "url": "https://public.wmo.int/resources/publication-series/el-ninola-nina-updates/november-2026"
+    }
+  ],
+  "regle_verglas": "Verglas probable : jour avec 1 mm de pluie et plus pendant que le maximum reste à 2 °C ou moins et le minimum à -1 °C ou moins (pluie qui gèle au sol). Jour de pluie : 2 mm de pluie et plus de décembre à mars, au-dessus de ces températures. Les deux demandent souvent de l'abrasif.",
+  "regle_vent": "Poudrerie : jour sans nouvelle tempête de 5 cm, rafales de 50 km/h et plus, neige au sol de 5 cm et plus et maximum de 0 °C ou moins : la neige revient dans les entrées et les stationnements, sortie de déneigement. Glace par grand vent : mêmes rafales avec un maximum entre 0 et 3 °C (neige soufflée qui fond et regèle, sol glacé) : sortie d'abrasif. Moyennes 1994-2026 des stations Thetford Mines (exposée : ≈ 9 poudreries et 6 jours de glace par hiver) et Beauceville (vallée abritée : ≈ 2 et 1,5) ; Saint-Prosper, sur le plateau, est placé entre les deux.",
+  "perspectives": {
+    "hiver": {
+      "titre": "Hiver 2026–2027",
+      "date": "2026-12-08",
+      "resume": "Hiver plus doux que la normale; El Niño exceptionnel. Risques de pluie, redoux et précipitations mixtes à surveiller. Les épisodes de neige demeurent possibles.",
+      "impact": "Planification : conserver le scénario de 165 cm et 190 h-machine comme estimation locale, non comme prévision officielle. La variabilité demeure importante.",
+      "sources": [
+        {
+          "nom": "ECCC · 8 décembre",
+          "url": "https://www.canada.ca/fr/environnement-changement-climatique/nouvelles/2026/12/environnement-et-changement-climatique-canada-presente-un-survol-de-la-meteo-attendue-cet-hiver--un-episode-el-nino-de-tres-forte-intensite-risque-.html"
+        },
+        {
+          "nom": "OMM · 3 décembre",
+          "url": "https://public.wmo.int/resources/publication-series/el-ninola-nina-updates/november-2026"
+        },
+        {
+          "nom": "CanSIPS · 1er décembre",
+          "url": "https://climate-scenarios.canada.ca/?page=cansips-prob"
+        }
+      ]
+    },
+    "ete": {
+      "titre": "Perspectives estivales",
+      "date": null,
+      "resume": "En attente d’une analyse saisonnière estivale validée pour la Beauce.",
+      "impact": "À suivre : anomalies de température et précipitations, chaleur, risques de périodes humides ou sèches pour le pavage et l’excavation. Les jours précis de chantier ne sont pas prévisibles à cette échéance.",
+      "sources": [
+        {
+          "nom": "Prévisions saisonnières CanSIPS",
+          "url": "https://climate-scenarios.canada.ca/?page=cansips-prob"
+        }
+      ]
+    }
   }
- },
- "normale": {
-  "tempetes_5cm": 11.8,
-  "tempetes_15cm": 4.8,
-  "tempetes_25cm": 2,
-  "neige_cm": 210.1,
-  "periode": "15 hivers récents aux relevés complets (2006-2007 à 2025-2026), station ST PROSPER 7027660 (scripts/normales.py); grosses tempêtes de 25 cm, poudrerie et glace par grand vent : normale 1964-2023",
-  "jours_deneigement": 31.2,
-  "sorties_fonte": 12.1,
-  "jours_verglas": 2.0,
-  "jours_pluie": 8.3,
-  "sorties_poudrerie": 5,
-  "jours_glace_vent": 3,
-  "sorties_total": 36.2,
-  "heures": 225
- },
- "par_mois": {
-  "11": 0,
-  "12": 2,
-  "01": 2.5,
-  "02": 2,
-  "03": 1.5,
-  "04": 1
- },
- "regle_sorties": "Jour de déneigement : 2 cm accumulés à la station de Saint-Prosper (≈ 5 cm dans les stationnements, la station mesure moins que ce qui s'accumule); environ 31 jours dans un hiver normal récent, comme le constate l'équipe. Les petites chutes s'additionnent jusqu'à un redoux (maximum de 4 °C et plus) ou de la pluie. Fonte à nettoyer : début d'un redoux (4 °C et plus ou 5 mm de pluie) avec 5 cm et plus de neige au sol : la neige devient de la slush qu'il faut retirer des stationnements. Heures-machine : 4 h par tournée jusqu'à 10 cm, +1,5 h par tranche de 10 cm, 4 h par fonte; un hiver normal fait environ 225 h. ",
- "raisons": [
-  "Révision du 1er déc. 2026 : novembre très doux à Saint-Prosper (0,8 cm de neige, environ 58 mm de pluie, aucune sortie). Environnement Canada (CanSIPS, émis le 1er déc.) : décembre-février plus doux que la normale à 98 %, précipitations au-dessus de la normale à 50 %; janvier-mars et février-avril plus secs que la normale (50 à 60 %). MétéoMédia (aperçu du 25 nov.) : hiver doux, précipitations au-dessus de la normale dans le sud, mais pas plus de neige que d'habitude, avec plus de pluie et de précipitations mixtes; le sud du Québec reste le plus exposé aux tempêtes de la côte Est. Résultat : un peu moins de neige et de jours de déneigement, un peu plus de fontes, de pluie et de verglas.",
-  "El Niño se renforce encore (NOAA, 12 nov. 2026) : Niño-3.4 à +2,5 °C, fort à très fort probable jusqu'en mars (plus de 79 %), environ 60 % de chances d'un épisode historique; affaiblissement attendu au début de 2027. Hiver plus doux, tempêtes plus au sud.",
-  "À Saint-Prosper, les El Niño très forts (1982-83, 1997-98, 2015-16) ont donné 8 à 12 tempêtes, 14 à 20 jours de déneigement, 3 à 5 sorties d'abrasif après une fonte et 6 à 8 jours de verglas probable : l'estimation se rapproche maintenant de ces hivers.",
-  "Dix dernières années : un peu moins de neige au total et moins de très grosses tempêtes, nombre de tempêtes stable.",
-  "Verglas et pluie : les El Niño forts ont donné en moyenne 3 jours de verglas probable (jusqu'à 8) et 10 à 11 jours de pluie de décembre à mars, contre 2,6 et 8 en temps normal.",
-  "Plus de verglas et de redoux possibles : non comptés ici.",
-  "Vent : la poudrerie ajoute environ 5 sorties par hiver (2 à 9) aux jours de neige, et les grands vents autour du point de congélation environ 3 jours d'abrasif (1 à 6). Total attendu : ≈ 21 sorties de déneigement (16 jours de neige + 5 poudreries). Un hiver El Niño fort donne un peu moins de poudrerie (≈ 6 au lieu de 9 à Thetford) mais un peu plus de glace par vent (≈ 7 au lieu de 6).",
-  "Recalibrage du 24 nov. 2026 : jours de déneigement comptés à 2 cm à la station (environ 31 jours par hiver normal, comme constaté sur le terrain), fontes sur la neige au sol (slush) et heures-machine (225 h dans un hiver normal). L'attendu de cet hiver garde les mêmes écarts El Niño qu'avant : environ 24 jours de déneigement, plus de fontes (16) et ≈ 205 h."
- ],
- "sources": [
-  {
-   "nom": "Environnement Canada, données climatiques quotidiennes ST PROSPER",
-   "url": "https://api.weather.gc.ca/collections/climate-daily"
-  },
-  {
-   "nom": "NOAA CPC, discussion ENSO du 12 nov. 2026",
-   "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
-  },
-  {
-   "nom": "Environnement Canada, prévisions saisonnières (CanSIPS, 1er déc. 2026)",
-   "url": "https://meteo.gc.ca/saisons/index_f.html"
-  },
-  {
-   "nom": "MétéoMédia, aperçu de l'hiver 2026-2027 (25 nov. 2026)",
-   "url": "https://www.pelmorex.com/fr/le-quebec-devra-se-mefier-du-piege-el-nino-apercu-de-lhiver-2026-27-de-meteomedia/"
-  }
- ],
- "regle_verglas": "Verglas probable : jour avec 1 mm de pluie et plus pendant que le maximum reste à 2 °C ou moins et le minimum à -1 °C ou moins (pluie qui gèle au sol). Jour de pluie : 2 mm de pluie et plus de décembre à mars, au-dessus de ces températures. Les deux demandent souvent de l'abrasif.",
- "regle_vent": "Poudrerie : jour sans nouvelle tempête de 5 cm, rafales de 50 km/h et plus, neige au sol de 5 cm et plus et maximum de 0 °C ou moins : la neige revient dans les entrées et les stationnements, sortie de déneigement. Glace par grand vent : mêmes rafales avec un maximum entre 0 et 3 °C (neige soufflée qui fond et regèle, sol glacé) : sortie d'abrasif. Moyennes 1994-2026 des stations Thetford Mines (exposée : ≈ 9 poudreries et 6 jours de glace par hiver) et Beauceville (vallée abritée : ≈ 2 et 1,5) ; Saint-Prosper, sur le plateau, est placé entre les deux."
 }
