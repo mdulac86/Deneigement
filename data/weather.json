@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T02:40:48.655598+00:00",
+  "updated_at": "2026-12-09T02:45:38.723103+00:00",
   "location": {
     "name": "Saint-Prosper · Beauce",
     "lat": 46.214,
@@ -13,7 +13,7 @@
       "name": "Environnement Canada",
       "url": "https://meteo.gc.ca/fr/location/index.html?coords=46.214,-70.486",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48.655598+00:00",
+      "fetched_at": "2026-12-09T02:45:38.723103+00:00",
       "issued_at": "2026-12-08T20:45:00Z",
       "days": [
         {
@@ -540,7 +540,7 @@
       "name": "MET Norway",
       "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=46.214&lon=-70.486",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48.655598+00:00",
+      "fetched_at": "2026-12-09T02:45:38.723103+00:00",
       "issued_at": "2026-12-09T01:19:08Z",
       "days": [
         {
@@ -1307,7 +1307,7 @@
       "name": "meteoblue",
       "url": "https://www.meteoblue.com/fr/meteo/semaine/saint-prosper_canada_8672691",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48.655598+00:00",
+      "fetched_at": "2026-12-09T02:45:38.723103+00:00",
       "issued_at": null,
       "days": [
         {
@@ -3432,7 +3432,7 @@
   ],
   "official_alerts": {
     "status": "ok",
-    "fetched_at": "2026-12-09T02:40:48.655598+00:00",
+    "fetched_at": "2026-12-09T02:45:38.723103+00:00",
     "items": []
   },
   "climate": {
@@ -5532,8 +5532,13 @@
       }
     }
   ],
-  "previous_at": "2026-12-09T02:36:24.393281+00:00",
+  "previous_at": "2026-12-09T02:40:48.655598+00:00",
   "confiance_temperatures": {
+    "mb": {
+      "poids": 0.93,
+      "erreur_c": 1.7,
+      "jours": 28
+    },
     "eccc": {
       "poids": 0.85,
       "erreur_c": 1.7,
@@ -5548,11 +5553,6 @@
       "poids": 1.0,
       "erreur_c": 1.6,
       "jours": 27
-    },
-    "mb": {
-      "poids": 0.93,
-      "erreur_c": 1.7,
-      "jours": 28
     }
   },
   "changes": [
@@ -6016,7 +6016,7 @@
             "time": "2026-12-07T19:00:00Z",
             "depth_cm": 0.0,
             "temp": 5.7,
-            "gust": 15.3,
+            "gust": 16.5,
             "pcpn": 3.9
           },
           {
@@ -7469,34 +7469,6 @@
     }
   },
   "confiance": {
-    "ifs": {
-      "poids": 0.72,
-      "erreur_cm": 5.6,
-      "episodes": 22,
-      "historique": 22,
-      "cet_hiver": 0,
-      "a_mesurer": 5,
-      "statut": "mesurée"
-    },
-    "met": {
-      "poids": 0.72,
-      "erreur_cm": 5.6,
-      "episodes": 0,
-      "historique": 0,
-      "cet_hiver": 0,
-      "a_mesurer": 5,
-      "statut": "à confirmer",
-      "base": "ifs"
-    },
-    "mm": {
-      "poids": 0.45,
-      "erreur_cm": 7.0,
-      "episodes": 0,
-      "historique": 0,
-      "cet_hiver": 0,
-      "a_mesurer": 5,
-      "statut": "non mesurée"
-    },
     "gfs": {
       "poids": 0.24,
       "erreur_cm": 9.6,
@@ -7514,6 +7486,16 @@
       "cet_hiver": 0,
       "a_mesurer": 5,
       "statut": "mesurée"
+    },
+    "met": {
+      "poids": 0.72,
+      "erreur_cm": 5.6,
+      "episodes": 0,
+      "historique": 0,
+      "cet_hiver": 0,
+      "a_mesurer": 5,
+      "statut": "à confirmer",
+      "base": "ifs"
     },
     "hrrr": {
       "poids": 0.68,
@@ -7533,6 +7515,15 @@
       "a_mesurer": 5,
       "statut": "non mesurée"
     },
+    "mm": {
+      "poids": 0.45,
+      "erreur_cm": 7.0,
+      "episodes": 0,
+      "historique": 0,
+      "cet_hiver": 0,
+      "a_mesurer": 5,
+      "statut": "non mesurée"
+    },
     "hrdps": {
       "poids": 0.45,
       "erreur_cm": 7.0,
@@ -7541,6 +7532,15 @@
       "cet_hiver": 0,
       "a_mesurer": 5,
       "statut": "non mesurée"
+    },
+    "ifs": {
+      "poids": 0.72,
+      "erreur_cm": 5.6,
+      "episodes": 22,
+      "historique": 22,
+      "cet_hiver": 0,
+      "a_mesurer": 5,
+      "statut": "mesurée"
     },
     "aifs": {
       "poids": 0.94,
@@ -7553,34 +7553,6 @@
     }
   },
   "confiance_pluie": {
-    "ifs": {
-      "poids": 0.74,
-      "erreur_mm": 4.0,
-      "episodes": 106,
-      "historique": 97,
-      "cet_hiver": 9,
-      "a_mesurer": 15,
-      "statut": "mesurée"
-    },
-    "met": {
-      "poids": 0.47,
-      "erreur_mm": 5.0,
-      "episodes": 8,
-      "historique": 0,
-      "cet_hiver": 8,
-      "a_mesurer": 15,
-      "statut": "à confirmer",
-      "base": "ifs"
-    },
-    "mm": {
-      "poids": 0.73,
-      "erreur_mm": 4.0,
-      "episodes": 0,
-      "historique": 0,
-      "cet_hiver": 0,
-      "a_mesurer": 15,
-      "statut": "non mesurée"
-    },
     "gfs": {
       "poids": 0.81,
       "erreur_mm": 3.8,
@@ -7598,6 +7570,16 @@
       "cet_hiver": 8,
       "a_mesurer": 15,
       "statut": "mesurée"
+    },
+    "met": {
+      "poids": 0.47,
+      "erreur_mm": 5.0,
+      "episodes": 8,
+      "historique": 0,
+      "cet_hiver": 8,
+      "a_mesurer": 15,
+      "statut": "à confirmer",
+      "base": "ifs"
     },
     "hrrr": {
       "poids": 0.91,
@@ -7617,6 +7599,15 @@
       "a_mesurer": 15,
       "statut": "en rodage"
     },
+    "mm": {
+      "poids": 0.73,
+      "erreur_mm": 4.0,
+      "episodes": 0,
+      "historique": 0,
+      "cet_hiver": 0,
+      "a_mesurer": 15,
+      "statut": "non mesurée"
+    },
     "hrdps": {
       "poids": 0.6,
       "erreur_mm": 4.4,
@@ -7625,6 +7616,15 @@
       "cet_hiver": 9,
       "a_mesurer": 15,
       "statut": "en rodage"
+    },
+    "ifs": {
+      "poids": 0.74,
+      "erreur_mm": 4.0,
+      "episodes": 106,
+      "historique": 97,
+      "cet_hiver": 9,
+      "a_mesurer": 15,
+      "statut": "mesurée"
     },
     "aifs": {
       "poids": 1.0,
@@ -7772,7 +7772,7 @@
       "id": "hrdps",
       "name": "HRDPS 2,5 km · ECCC",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48Z",
+      "fetched_at": "2026-12-09T02:45:38Z",
       "note": "cm estimés à partir des mm d’eau et de la température (rapport 10:1 près de 0 °C, plus léger au froid). Pas de fonte ni de tassement.",
       "issued_at": "2026-12-08T18:00:00Z",
       "layers": [
@@ -8050,7 +8050,7 @@
       "id": "rdps",
       "name": "RDPS 10 km · ECCC",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48Z",
+      "fetched_at": "2026-12-09T02:45:38Z",
       "note": "cm estimés à partir des mm d’eau et de la température (rapport 10:1 près de 0 °C, plus léger au froid). Pas de fonte ni de tassement.",
       "issued_at": "2026-12-08T18:00:00Z",
       "layers": [
@@ -8520,7 +8520,7 @@
       "id": "gfs",
       "name": "GFS 0,25° · NOAA",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48Z",
+      "fetched_at": "2026-12-09T02:45:38Z",
       "note": "cm estimés à partir des mm d’eau et de la température (rapport 10:1 près de 0 °C, plus léger au froid). Pas de fonte ni de tassement.",
       "issued_at": null,
       "units": [
@@ -8984,7 +8984,7 @@
       "id": "met",
       "name": "MET Norway",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48Z",
+      "fetched_at": "2026-12-09T02:45:38Z",
       "note": "cm estimés à partir des mm d’eau et de la température (rapport 10:1 près de 0 °C, plus léger au froid). Pas de fonte ni de tassement.",
       "issued_at": "2026-12-09T01:19:08Z",
       "hours": [
@@ -9518,7 +9518,7 @@
       "id": "nbm",
       "name": "NBM 2,5 km · NOAA (synthèse)",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48.655598+00:00",
+      "fetched_at": "2026-12-09T02:45:38.723103+00:00",
       "issued_at": "2026-12-09T01:00:00Z",
       "run": "2026-12-09T01:00:00+00:00",
       "hours": [
@@ -10044,7 +10044,7 @@
       "id": "hrrr",
       "name": "HRRR 3 km · NOAA",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48.655598+00:00",
+      "fetched_at": "2026-12-09T02:45:38.723103+00:00",
       "issued_at": "2026-12-09T00:00:00Z",
       "run": "2026-12-09T00:00:00+00:00",
       "hours": [
@@ -10410,7 +10410,7 @@
       "id": "ifs",
       "name": "ECMWF IFS (européen)",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48.655598+00:00",
+      "fetched_at": "2026-12-09T02:45:38.723103+00:00",
       "issued_at": "2026-12-08T12:00:00Z",
       "run": "2026-12-08T12:00:00+00:00",
       "hours": [
@@ -12599,7 +12599,7 @@
       "id": "aifs",
       "name": "ECMWF AIFS (européen, IA)",
       "status": "ok",
-      "fetched_at": "2026-12-09T02:40:48.655598+00:00",
+      "fetched_at": "2026-12-09T02:45:38.723103+00:00",
       "issued_at": "2026-12-08T12:00:00Z",
       "run": "2026-12-08T12:00:00+00:00",
       "hours": [
@@ -18762,7 +18762,7 @@
     "note": "NBM (NOAA) : probabilité de 0,25 mm et plus en 12 h, 7 h -> 19 h et 19 h -> 7 h (heure normale)."
   },
   "routes": {
-    "fetched_at": "2026-12-09T02:40:48.655598+00:00",
+    "fetched_at": "2026-12-09T02:45:38.723103+00:00",
     "rayon_km": 45,
     "source": "https://www.quebec511.info/fr/",
     "note": "Données ouvertes du MTQ (Québec 511, CC BY 4.0). État des routes noté par les patrouilleurs; vidéos des caméras servies par Québec 511.",
@@ -19375,7 +19375,7 @@
   "motoneige": {
     "status": "ok",
     "run_nbm": "2026-12-09T01:00:00+00:00",
-    "mis_a_jour": "2026-12-09T02:40:48.655598+00:00",
+    "mis_a_jour": "2026-12-09T02:45:38.723103+00:00",
     "endroits": [
       {
         "id": "st-zacharie",
@@ -19826,9 +19826,9 @@
         "lon": -70.254,
         "route_min": 72,
         "km": 75,
-        "terre": "Forêt commerciale privée (Maine) : hors-piste toléré par tradition, sauf terrain affiché ou chantier de coupe",
-        "note": "Passage de la frontière à Armstrong.",
-        "lien": "https://www.mainesnowmobileassociation.com/the-its-map/",
+        "terre": "Maine · droit de circulation hors-piste à vérifier auprès du propriétaire",
+        "note": "Passage de la frontière à Armstrong. Pratique régionale documentée, mais permission actuelle de la parcelle non confirmée.",
+        "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
         "neige_sol": {
           "hrdps": null,
           "hrrr": 0.0,
@@ -19938,9 +19938,9 @@
         "lon": -70.2045,
         "route_min": 124,
         "km": 71,
-        "terre": "Forêt commerciale privée (Maine) : hors-piste toléré par tradition, sauf terrain affiché ou chantier de coupe",
-        "note": "Chemins forestiers; souvent plus court en motoneige depuis Jackman. Terre publique de l'État la plus proche : Sandy Bay Township.",
-        "lien": "https://www.mainesnowmobileassociation.com/the-its-map/",
+        "terre": "Maine · droit de circulation hors-piste à vérifier auprès du propriétaire",
+        "note": "Restrictions forestières possibles sur Bald Mountain Road; consulter le club. Pratique régionale documentée, mais permission actuelle de la parcelle non confirmée.",
+        "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
         "neige_sol": {
           "hrdps": 4.2,
           "hrrr": 0.0,
@@ -20743,6 +20743,454 @@
           }
         ],
         "vaut_la_route": -4.8
+      },
+      {
+        "id": "sandy-bay",
+        "nom": "Sandy Bay – frontière (Maine)",
+        "lat": 45.77325,
+        "lon": -70.35587,
+        "route_min": 60,
+        "km": 62,
+        "terre": "Maine · DROIT HORS-PISTE À VÉRIFIER",
+        "note": "Secteur frontalier; vérifier les limites de Hilton Family Forest. Temps et distance de route estimatifs; point météo, pas un accès autorisé. Obtenir la permission avant de quitter les sentiers.",
+        "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
+        "neige_sol": {
+          "hrdps": 2.2,
+          "hrrr": 0.0,
+          "cm": 1.1
+        },
+        "variation_72h_cm": null,
+        "jours": [
+          {
+            "date": "2026-12-09",
+            "base_cm": 1,
+            "fraiche_48h_cm": 0.3,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -3.0,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 32
+          },
+          {
+            "date": "2026-12-10",
+            "base_cm": 1,
+            "fraiche_48h_cm": 0.3,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 1.0,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 26
+          },
+          {
+            "date": "2026-12-11",
+            "base_cm": 1,
+            "fraiche_48h_cm": 0.2,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -0.5,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 28
+          },
+          {
+            "date": "2026-12-12",
+            "base_cm": 1,
+            "fraiche_48h_cm": 0.3,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -3.0,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 39
+          },
+          {
+            "date": "2026-12-13",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.1,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 2.5,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 20
+          },
+          {
+            "date": "2026-12-14",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 4.8,
+            "pluie_mm": 2.1,
+            "rafales_kmh": 49
+          },
+          {
+            "date": "2026-12-15",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.1,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 4.8,
+            "pluie_mm": 3.3,
+            "rafales_kmh": 49
+          }
+        ],
+        "fin_de_semaine": [
+          {
+            "date": "2026-12-12",
+            "base_cm": 1,
+            "fraiche_48h_cm": 0.3,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -3.0,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 39
+          },
+          {
+            "date": "2026-12-13",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.1,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 2.5,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 20
+          }
+        ],
+        "vaut_la_route": 0.0
+      },
+      {
+        "id": "slidedown",
+        "nom": "Slidedown Mountain (Maine)",
+        "lat": 45.73199,
+        "lon": -70.38288,
+        "route_min": 90,
+        "km": 80,
+        "terre": "Maine · DROIT HORS-PISTE À VÉRIFIER",
+        "note": "Point météo en montagne; accès forestier et propriétaire à confirmer. Temps et distance de route estimatifs; point météo, pas un accès autorisé. Obtenir la permission avant de quitter les sentiers.",
+        "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
+        "neige_sol": {
+          "hrdps": 3.0,
+          "hrrr": 0.0,
+          "cm": 1.5
+        },
+        "variation_72h_cm": null,
+        "jours": [
+          {
+            "date": "2026-12-09",
+            "base_cm": 2,
+            "fraiche_48h_cm": 0.2,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -2.8,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 31
+          },
+          {
+            "date": "2026-12-10",
+            "base_cm": 1,
+            "fraiche_48h_cm": 0.2,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 1.1,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 24
+          },
+          {
+            "date": "2026-12-11",
+            "base_cm": 1,
+            "fraiche_48h_cm": 0.2,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -0.4,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 27
+          },
+          {
+            "date": "2026-12-12",
+            "base_cm": 1,
+            "fraiche_48h_cm": 0.3,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -2.9,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 38
+          },
+          {
+            "date": "2026-12-13",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.1,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 2.5,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 19
+          },
+          {
+            "date": "2026-12-14",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 4.7,
+            "pluie_mm": 2.1,
+            "rafales_kmh": 46
+          },
+          {
+            "date": "2026-12-15",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 4.9,
+            "pluie_mm": 3.3,
+            "rafales_kmh": 46
+          }
+        ],
+        "fin_de_semaine": [
+          {
+            "date": "2026-12-12",
+            "base_cm": 1,
+            "fraiche_48h_cm": 0.3,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -2.9,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 38
+          },
+          {
+            "date": "2026-12-13",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.1,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 2.5,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 19
+          }
+        ],
+        "vaut_la_route": -0.5
+      },
+      {
+        "id": "attean",
+        "nom": "Jackman – Attean Mountain (Maine)",
+        "lat": 45.558,
+        "lon": -70.34781,
+        "route_min": 100,
+        "km": 90,
+        "terre": "Maine · DROIT HORS-PISTE À VÉRIFIER",
+        "note": "Hors-piste documenté dans les environs de Jackman, pas une permission pour cette parcelle. Temps et distance de route estimatifs; point météo, pas un accès autorisé. Obtenir la permission avant de quitter les sentiers.",
+        "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
+        "neige_sol": {
+          "hrdps": 1.5,
+          "hrrr": 0.0,
+          "cm": 0.8
+        },
+        "variation_72h_cm": null,
+        "jours": [
+          {
+            "date": "2026-12-09",
+            "base_cm": 1,
+            "fraiche_48h_cm": 0.2,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -0.6,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 30
+          },
+          {
+            "date": "2026-12-10",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.2,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 2.6,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 19
+          },
+          {
+            "date": "2026-12-11",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.2,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 1.2,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 26
+          },
+          {
+            "date": "2026-12-12",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.3,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -1.2,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 38
+          },
+          {
+            "date": "2026-12-13",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.1,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 4.1,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 17
+          },
+          {
+            "date": "2026-12-14",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 5.8,
+            "pluie_mm": 2.1,
+            "rafales_kmh": 39
+          },
+          {
+            "date": "2026-12-15",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 6.7,
+            "pluie_mm": 3.3,
+            "rafales_kmh": 39
+          }
+        ],
+        "fin_de_semaine": [
+          {
+            "date": "2026-12-12",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.3,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -1.2,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 38
+          },
+          {
+            "date": "2026-12-13",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.1,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 4.1,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 17
+          }
+        ],
+        "vaut_la_route": -0.7
+      },
+      {
+        "id": "holeb",
+        "nom": "Holeb Township (Maine)",
+        "lat": 45.57419,
+        "lon": -70.455,
+        "route_min": 120,
+        "km": 105,
+        "terre": "Maine · DROIT HORS-PISTE À VÉRIFIER",
+        "note": "Accès forestier à confirmer; ne pas présumer que les terres publiques autorisent le hors-piste. Temps et distance de route estimatifs; point météo, pas un accès autorisé. Obtenir la permission avant de quitter les sentiers.",
+        "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
+        "neige_sol": {
+          "hrdps": null,
+          "hrrr": 0.0,
+          "cm": 0.0
+        },
+        "variation_72h_cm": null,
+        "jours": [
+          {
+            "date": "2026-12-09",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.2,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -0.8,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 28
+          },
+          {
+            "date": "2026-12-10",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.2,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 2.8,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 16
+          },
+          {
+            "date": "2026-12-11",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.2,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 1.2,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 21
+          },
+          {
+            "date": "2026-12-12",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.3,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -1.2,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 35
+          },
+          {
+            "date": "2026-12-13",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.1,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 4.4,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 15
+          },
+          {
+            "date": "2026-12-14",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 5.9,
+            "pluie_mm": 2.1,
+            "rafales_kmh": 35
+          },
+          {
+            "date": "2026-12-15",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 6.5,
+            "pluie_mm": 3.1,
+            "rafales_kmh": 35
+          }
+        ],
+        "fin_de_semaine": [
+          {
+            "date": "2026-12-12",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.3,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": -1.2,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 35
+          },
+          {
+            "date": "2026-12-13",
+            "base_cm": 0,
+            "fraiche_48h_cm": 0.1,
+            "surface": "Pas de neige",
+            "note": 0,
+            "tmax": 4.4,
+            "pluie_mm": 0.0,
+            "rafales_kmh": 15
+          }
+        ],
+        "vaut_la_route": -1.0
       }
     ],
     "base": {
@@ -20758,10 +21206,14 @@
     },
     "classement": [
       "st-zacharie",
+      "sandy-bay",
       "jackman",
       "st-robert",
       "massif-du-sud",
       "zec-jaro",
+      "slidedown",
+      "attean",
+      "holeb",
       "bald-mountain",
       "zec-des-martres",
       "grands-jardins",
