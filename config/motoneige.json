@@ -8,7 +8,7 @@
     "debut": "11-15",
     "fin": "04-30"
   },
-  "note": "Québec : chaque endroit est un point sur une terre publique, vérifié le 24 novembre 2026 (Plan d'affectation du territoire public du MRNF), hors des parcs nationaux (registre des aires protégées, MELCCFP). Maine : forêt commerciale privée, ouverte à la motoneige par tradition sauf terrain affiché (terres de l'État : PAD-US, USGS). Temps de route : OSRM depuis Saint-Prosper, vitesses d'été (prévoir plus l'hiver). Le robot relit ce fichier à chaque passage.",
+  "note": "Points météo distincts des zones autorisées à circuler. Les destinations historiques restent à vérifier auprès des gestionnaires; terre publique ne signifie pas autorisation automatique. Temps de route des nouveaux secteurs estimatifs, à confirmer en hiver.",
   "endroits": [
     {
       "id": "st-zacharie",
@@ -90,14 +90,15 @@
       "terre": "Terre publique du Québec · ZEC · zone 03-402, protection"
     },
     {
-      "id": "monts-valins",
-      "nom": "Monts Valins (ZEC Martin-Valin)",
-      "lat": 48.53,
-      "lon": -71.05,
-      "route_min": 287,
-      "km": 343,
-      "terre": "Terre publique du Québec · ZEC · zone 02-074, utilisation multiple modulée",
-      "note": "Le parc national des Monts-Valin, au nord-est, est interdit au hors-piste."
+      "id": "monts-valins-est",
+      "nom": "Monts-Valin Est (secteur km 31)",
+      "lat": 48.66303,
+      "lon": -70.59171,
+      "route_min": 325,
+      "km": 380,
+      "terre": "ZEC Martin-Valin · hors-piste documenté dans le secteur; respecter les zones autorisées",
+      "note": "Point météo près de l'auberge, non un lieu de circulation autorisé en soi. Route estimée; vérifier accès, droits et limites avant de rouler. Parc national exclu.",
+      "lien": "https://gvloisirs.com/services-hiver/"
     },
     {
       "id": "ste-anne-des-monts",
@@ -110,6 +111,28 @@
       "note": "Endroit déjà roulé par l'équipe. Point à ≈ 10 km au sud de Sainte-Anne-des-Monts, ≈ 270 m d'altitude, à ≈ 10 km des Chic-Chocs. Le parc national de la Gaspésie, au sud, est interdit au hors-piste.",
       "avalanche": "Chic-Chocs",
       "avalanche_note": "Pas d'équipement d'avalanche dans l'équipe : rester en forêt et dans les vallées, loin des pentes des Chic-Chocs (au sud, parc national et monts au-dessus de la limite des arbres). Monter dans les Chic-Chocs demande sac airbag, DVA, sonde, pelle et formation."
+    },
+    {
+      "id": "monts-valins-ouest",
+      "nom": "Monts-Valin Ouest (Valinouët)",
+      "lat": 48.65416,
+      "lon": -70.89167,
+      "route_min": 310,
+      "km": 365,
+      "terre": "Hors-piste documenté dans le secteur; respecter les zones autorisées",
+      "note": "Point météo près du Valinouët, pas sur une piste de ski. Route estimée; vérifier droits et limites.",
+      "lien": "https://gvloisirs.com/services-hiver/"
+    },
+    {
+      "id": "onatchiway",
+      "nom": "Onatchiway (secteur du relais)",
+      "lat": 48.89263,
+      "lon": -71.03023,
+      "route_min": 350,
+      "km": 405,
+      "terre": "ZEC Onatchiway · pratique hors-piste confirmée par le relais",
+      "note": "Point météo au relais, pouvant sous-estimer les montagnes voisines. Route estimée; vérifier droits, accès et limites auprès de la ZEC. Risque de glissements/avalanches sur les pentes.",
+      "lien": "https://relaisonatchiway.com/faq-relais-monts-valin/"
     }
   ],
   "base": {
