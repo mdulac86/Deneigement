@@ -57,11 +57,6 @@
       "central": 26,
       "min": 20,
       "max": 35
-    },
-    "heures": {
-      "central": 190,
-      "min": 160,
-      "max": 225
     }
   },
   "normale": {
@@ -76,8 +71,7 @@
     "jours_pluie": 8.3,
     "sorties_poudrerie": 5,
     "jours_glace_vent": 3,
-    "sorties_total": 36.2,
-    "heures": 225
+    "sorties_total": 36.2
   },
   "par_mois": {
     "11": 0,
@@ -87,9 +81,9 @@
     "03": 1.5,
     "04": 1
   },
-  "regle_sorties": "Jour de déneigement : 2 cm accumulés à la station de Saint-Prosper (≈ 5 cm dans les stationnements, la station mesure moins que ce qui s'accumule); environ 31 jours dans un hiver normal récent, comme le constate l'équipe. Les petites chutes s'additionnent jusqu'à un redoux (maximum de 4 °C et plus) ou de la pluie. Fonte à nettoyer : début d'un redoux (4 °C et plus ou 5 mm de pluie) avec 5 cm et plus de neige au sol : la neige devient de la slush qu'il faut retirer des stationnements. Heures-machine : 4 h par tournée jusqu'à 10 cm, +1,5 h par tranche de 10 cm, 4 h par fonte; un hiver normal fait environ 225 h. ",
+  "regle_sorties": "Jour de déneigement : 2 cm accumulés à la station de Saint-Prosper (≈ 5 cm dans les stationnements, la station mesure moins que ce qui s'accumule); environ 31 jours dans un hiver normal récent, comme le constate l'équipe. Les petites chutes s'additionnent jusqu'à un redoux (maximum de 4 °C et plus) ou de la pluie. Fonte à nettoyer : début d'un redoux (4 °C et plus ou 5 mm de pluie) avec 5 cm et plus de neige au sol : la neige devient de la slush qu'il faut retirer des stationnements. ",
   "raisons": [
-    "Révision du 8 décembre : ECCC confirme un hiver plus doux que la normale au Québec et un risque accru de certains extrêmes. L’OMM (3 décembre) prévoit une probabilité proche de 100 % de maintien d’El Niño jusqu’à janvier-mars. Ces publications renforcent le scénario doux; elles ne fournissent pas de nouveaux cumuls de neige ni d’heures-machine pour Saint-Prosper. Les estimations chiffrées du 1er décembre restent donc inchangées, à revoir avec les données locales et la prochaine mise à jour ENSO.",
+    "Révision du 8 décembre : ECCC confirme un hiver plus doux que la normale au Québec et un risque accru de certains extrêmes. L’OMM (3 décembre) prévoit une probabilité proche de 100 % de maintien d’El Niño jusqu’à janvier-mars. Ces publications renforcent le scénario doux; elles ne fournissent pas de nouveaux cumuls de neige pour Saint-Prosper. Les estimations chiffrées du 1er décembre restent donc inchangées, à revoir avec les données locales et la prochaine mise à jour ENSO.",
     "Révision du 1er déc. 2026 : novembre très doux à Saint-Prosper (0,8 cm de neige, environ 58 mm de pluie, aucune sortie). Environnement Canada (CanSIPS, émis le 1er déc.) : décembre-février plus doux que la normale à 98 %, précipitations au-dessus de la normale à 50 %; janvier-mars et février-avril plus secs que la normale (50 à 60 %). MétéoMédia (aperçu du 25 nov.) : hiver doux, précipitations au-dessus de la normale dans le sud, mais pas plus de neige que d'habitude, avec plus de pluie et de précipitations mixtes; le sud du Québec reste le plus exposé aux tempêtes de la côte Est. Résultat : un peu moins de neige et de jours de déneigement, un peu plus de fontes, de pluie et de verglas.",
     "El Niño se renforce encore (NOAA, 12 nov. 2026) : Niño-3.4 à +2,5 °C, fort à très fort probable jusqu'en mars (plus de 79 %), environ 60 % de chances d'un épisode historique; affaiblissement attendu au début de 2027. Hiver plus doux, tempêtes plus au sud.",
     "À Saint-Prosper, les El Niño très forts (1982-83, 1997-98, 2015-16) ont donné 8 à 12 tempêtes, 14 à 20 jours de déneigement, 3 à 5 sorties d'abrasif après une fonte et 6 à 8 jours de verglas probable : l'estimation se rapproche maintenant de ces hivers.",
@@ -97,7 +91,7 @@
     "Verglas et pluie : les El Niño forts ont donné en moyenne 3 jours de verglas probable (jusqu'à 8) et 10 à 11 jours de pluie de décembre à mars, contre 2,6 et 8 en temps normal.",
     "Plus de verglas et de redoux possibles : non comptés ici.",
     "Vent : la poudrerie ajoute environ 5 sorties par hiver (2 à 9) aux jours de neige, et les grands vents autour du point de congélation environ 3 jours d'abrasif (1 à 6). Total attendu : ≈ 21 sorties de déneigement (16 jours de neige + 5 poudreries). Un hiver El Niño fort donne un peu moins de poudrerie (≈ 6 au lieu de 9 à Thetford) mais un peu plus de glace par vent (≈ 7 au lieu de 6).",
-    "Recalibrage du 24 nov. 2026 : jours de déneigement comptés à 2 cm à la station (environ 31 jours par hiver normal, comme constaté sur le terrain), fontes sur la neige au sol (slush) et heures-machine (225 h dans un hiver normal). L'attendu de cet hiver garde les mêmes écarts El Niño qu'avant : environ 24 jours de déneigement, plus de fontes (16) et ≈ 205 h."
+    "Recalibrage du 24 nov. 2026 : jours de déneigement comptés à 2 cm à la station (environ 31 jours par hiver normal, comme constaté sur le terrain), fontes sur la neige au sol (slush). L'attendu de cet hiver garde les mêmes écarts El Niño qu'avant : environ 24 jours de déneigement, plus de fontes (16)."
   ],
   "sources": [
     {
@@ -132,7 +126,7 @@
       "titre": "Hiver 2026–2027",
       "date": "2026-12-08",
       "resume": "Hiver plus doux que la normale; El Niño exceptionnel. Risques de pluie, redoux et précipitations mixtes à surveiller. Les épisodes de neige demeurent possibles.",
-      "impact": "Planification : conserver le scénario de 165 cm et 190 h-machine comme estimation locale, non comme prévision officielle. La variabilité demeure importante.",
+      "impact": "Planification : conserver le scénario de 165 cm comme estimation locale, non comme prévision officielle. La variabilité demeure importante.",
       "sources": [
         {
           "nom": "ECCC · 8 décembre",
