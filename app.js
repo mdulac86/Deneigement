@@ -689,6 +689,11 @@ function openGroup(name,toggle=true){
 function bindOpeners(){document.querySelectorAll('[data-open]').forEach(b=>{if(!b.dataset.bound){b.dataset.bound=1;b.addEventListener('click',()=>{if($('operations').hidden)tab('operations');openGroup(b.dataset.open,b.closest('.sub-tabs')!=null)})}})}
 $('nav-more').addEventListener('click',()=>{const o=!$('nav').classList.contains('open');$('nav').classList.toggle('open',o);$('nav-more').setAttribute('aria-expanded',o)});
 document.querySelectorAll('#nav [data-tab]').forEach(b=>b.addEventListener('click',()=>{$('nav').classList.remove('open');$('nav-more').setAttribute('aria-expanded','false')}));
+function closeMobileMenu(){ $('nav').classList.remove('open'); $('nav-more').setAttribute('aria-expanded','false'); }
+document.addEventListener('pointerdown',e=>{if(!$('nav').contains(e.target))closeMobileMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu()});
+window.addEventListener('orientationchange',closeMobileMenu);
+
 bindOpeners();
 tab(homeTab());
 load();
