@@ -1,7 +1,7 @@
 name: Robot météo et publication
 on:
   schedule:
-    # Toutes les heures : passage complet à 0 h, 6 h, 12 h et 18 h (heure du Québec);
+    # Toutes les heures : passage complet à 0 h, 3 h, 6 h, 9 h, 12 h, 15 h, 18 h et 21 h (heure du Québec);
     # passage rapide les autres heures seulement si une tempête est en vue (data/weather.json -> tempete).
     - cron: '5 * * * *'
   workflow_dispatch:
@@ -27,7 +27,7 @@ jobs:
           SITE: https://raw.githubusercontent.com/${{ github.repository }}/main/data/weather.json
         run: |
           H=$(TZ=America/Toronto date +%-H)
-          if [ "$EVENT" != "schedule" ] || [[ " 0 6 12 18 " == *" $H "* ]]; then
+          if [ "$EVENT" != "schedule" ] || [[ " 0 3 6 9 12 15 18 21 " == *" $H "* ]]; then
             echo "Passage complet ($EVENT, ${H} h)"
             echo "collect=true" >> "$GITHUB_OUTPUT"; echo "rapide=0" >> "$GITHUB_OUTPUT"
           elif curl -fsS "$SITE?t=$(date +%s)" | python3 -c "import json,sys; sys.exit(0 if (json.load(sys.stdin).get('tempete') or {}).get('active') else 1)"; then
