@@ -13,7 +13,7 @@ try:
     with sync_playwright() as p:
         for engine in (p.webkit, p.chromium):
             browser = engine.launch()
-            page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+            page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, service_workers="block")
             page.goto(url, wait_until="domcontentloaded")
             page.locator("#nav-more").wait_for()
             page.evaluate("document.body.style.minHeight='3000px'")
