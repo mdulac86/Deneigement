@@ -38,6 +38,16 @@ async function load(){
     $('connection').textContent='Hors ligne';
   }finally{$('refresh').disabled=false}
 }
+function renderSeasonNotice(){
+ const el=$('season-notice');if(!el)return;
+ const p=state.saison_estimation?.perspectives;if(!p){el.hidden=true;return}
+ const month=Number(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',month:'numeric'}).format(new Date()));
+ const summer=month>=5&&month<=10,x=summer?p.ete:p.hiver;
+ if(!x){el.hidden=true;return}el.hidden=false;
+ const fresh=x.date&&Date.now()-Date.parse(x.date+'T00:00:00-05:00')<7*86400000;
+ el.innerHTML='<div class="section-heading"><h2>'+esc(x.titre)+'</h2><span class="tag '+(fresh?'amber':'')+'">'+(fresh?'Nouvelle prévision':x.date?dateOnly(x.date):'À venir')+'</span></div><p>'+esc(x.resume)+'</p><details><summary>Impacts et sources</summary><p>'+esc(x.impact)+'</p>'+(x.sources||[]).map(q=>'<a href="'+esc(q.url)+'" target="_blank" rel="noopener">'+esc(q.nom)+' ↗</a>').join(' · ')+'</details>';
+}
+
 function render(){
   const age=(Date.now()-Date.parse(state.updated_at))/3600000;
   const maxAge=state.tempete?.active?3:8;
@@ -63,6 +73,7 @@ function render(){
   $('status-line').className='status-line '+(hasOfficial?'alert':watch?'watch':'calm');
   $('status-line').innerHTML='<span class="tag '+(hasOfficial?'red':watch?'amber':'green')+'">'+(hasOfficial?'Alerte':watch?'À surveiller':'Calme')+'</span><span>'+esc(title)+'</span>';
   $('updated-at').textContent='Mis à jour à '+hhmm(state.updated_at);
+  renderSeasonNotice();
   try{renderQuick()}catch(err){console.warn('aperçu',err)}
   $('status').className='signal '+(hasOfficial?'alert':ice||mixed||snow||threshold?'watch':'calm');$('status').innerHTML='<div><span class="tag '+(hasOfficial?'':ice||mixed||snow||threshold?'amber':'green')+'">'+label+'</span><h2>'+title+'</h2><p>Seuil opérationnel : '+S+' cm de nouvelle neige prévue. '+(threshold?'Les cm annoncés concernent la neige tombée; le seuil réel au sol reste à vérifier.':'Les quantités comparables ne permettent pas de confirmer l’atteinte des '+S+' cm au sol.')+'</p></div>';
   let ch=null;try{ch=chantiers()}catch(err){console.warn('chantiers',err)}
