@@ -82,7 +82,7 @@ def depth_now(fetch_json, nwp, pts, now):
         t = min(times, key=lambda x: abs((x - now).total_seconds()))
         for i, (la, lo) in enumerate(pts):
             v = nwp.feature_value(fetch_json, 'HRDPS.CONTINENTAL_SD', t, ref, la, lo)
-            hrdps[i] = round((v or 0.0) * 100, 1)  # m -> cm; pas de valeur = pas de neige
+            hrdps[i] = round(v * 100, 1) if v is not None and v >= 0 else None  # absence != zéro
     except Exception as e:
         print('motoneige HRDPS :', str(e)[:100])
     hrrr = [None] * len(pts)
@@ -91,7 +91,7 @@ def depth_now(fetch_json, nwp, pts, now):
         url = noaa.hrrr_url(run, 1)
         e = noaa.pick(noaa.index(url), 'SNOD:surface:1 hour fcst')
         if e:
-            hrrr = [round(v * 100, 1) for v in grib.field_points(url, e, pts)]
+            hrrr = [round(v * 100, 1) if v is not None and v >= 0 else None for v in grib.field_points(url, e, pts)]
     except Exception as e:
         print('motoneige HRRR :', str(e)[:100])
     out = []
@@ -244,7 +244,7 @@ def collect(cfg, fetch_json, nwp, now, tz, history):
     history.append({'time': now.isoformat(), 'cm': {s['id']: d['cm'] for s, d in zip(spots, depths) if d['cm'] is not None}})
     out = []
     for s, d, w in zip(spots, depths, wins):
-        days = days_for(d['cm'], w, tz, cfg.get('base'))
+        days = days_for(d['cm'], w, tz, cfg.get('base')) if d['cm'] is not None else []
         we = weekend(days, today)
         best = max(we, key=lambda x: x['note']) if we else None
         out.append({**s, 'neige_sol': d, 'variation_72h_cm': change_72h(history[:-1], s['id'], d['cm'], now),
