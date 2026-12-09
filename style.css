@@ -481,3 +481,21 @@ html[data-mode="equipe"] .owner-only{display:none!important}
 
 /* Avertissement d'avalanche (motoneige) */
 .aval{display:block;color:#FFB81C}.aval.high{color:#ff6b5e;font-weight:600}.aval a{color:inherit;text-decoration:underline}
+
+/* Mobile refresh: opaque navigation avoids WebKit backdrop compositing during scroll. */
+#nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 4px 16px #0002}
+.panel{border-radius:16px}
+.page-title h1{letter-spacing:-.035em}
+@media(max-width:700px), (max-height:500px) and (pointer:coarse){
+  #nav{position:fixed;inset:auto 0 0;z-index:2000;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#0B1322;box-shadow:0 -4px 18px #0005;max-height:70dvh;overflow-y:auto;overscroll-behavior:contain}
+  #nav button{min-width:0;min-height:48px;padding:5px 2px;justify-content:center;gap:3px;font-size:clamp(10px,2.8vw,12px);border-radius:10px}
+  #nav button.active{background:#FFB81C20;color:var(--yellow);box-shadow:none}
+  #nav button svg{width:21px;height:21px;flex-shrink:0}
+  #nav .nav-more-item{display:none}
+  #nav.open .nav-more-item:not([hidden]){display:flex;grid-column:span 2;order:-1;min-height:44px;margin:0;font-size:13px}
+  #nav-more{display:inline-flex}
+  main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .page-title{gap:12px;margin-bottom:18px}
+  .page-title h1{font-size:clamp(28px,7vw,36px)}
+  .panel{border-radius:14px}
+}
