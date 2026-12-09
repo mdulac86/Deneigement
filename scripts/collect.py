@@ -371,7 +371,7 @@ def consensus(sources, temp_w=None):
     """temp_w : {source: poids} pour les températures (fiabilité mesurée des max/min, trust.temp_weights)."""
     temp_w = temp_w or {}
     result = []
-    for offset in range(14):
+    for offset in range(21):
         day = str(TODAY+dt.timedelta(days=offset))
         compared = []
         for s in sources:
@@ -847,6 +847,8 @@ def main():
         result.update(forecast_plan(sources, result['consensus'], previous))
     except Exception as e:  # Le plan ne doit jamais bloquer la collecte principale.
         result.update({'models': [], 'hourly_snow': [], 'plan': [], 'plan_error': str(e)[:200]})
+    # Preserve the original 14-day horizon; extend only with actual forecast coverage.
+    result['consensus'] = [d for i, d in enumerate(result['consensus']) if i < 14 or d.get('sources') or d.get('high_mean') is not None or d.get('low_mean') is not None or d.get('model_snow')]
     try:
         wind_risks(result)
     except Exception as e:
