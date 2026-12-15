@@ -60,7 +60,7 @@ function renderSeasonNotice(){
  const summer=month>=5&&month<=10,x=summer?p.ete:p.hiver;
  if(!x){el.hidden=true;return}el.hidden=false;
  const fresh=x.date&&Date.now()-Date.parse(x.date+'T00:00:00-05:00')<7*86400000;
- el.innerHTML='<div class="section-heading"><h2>'+esc(x.titre)+'</h2><span class="tag '+(fresh?'amber':'')+'">'+(fresh?'Nouvelle prévision':x.date?dateOnly(x.date):'À venir')+'</span></div><p>'+esc(x.resume)+'</p><details><summary>Impacts et sources</summary><p>'+esc(x.impact)+'</p>'+(x.sources||[]).map(q=>'<a href="'+esc(q.url)+'" target="_blank" rel="noopener">'+esc(q.nom)+' ↗</a>').join(' · ')+'</details>';
+ el.innerHTML='<details class="season-chip"><summary><b>'+esc(x.titre)+'</b><span class="tag '+(fresh?'amber':'')+'">'+(fresh?'Nouvelle prévision':x.date?dateOnly(x.date):'À venir')+'</span></summary><p>'+esc(x.resume)+'</p><p>'+esc(x.impact)+'</p>'+(x.sources||[]).map(q=>'<a href="'+esc(q.url)+'" target="_blank" rel="noopener">'+esc(q.nom)+' ↗</a>').join(' · ')+'</details>';
 }
 
 function render(){
@@ -85,13 +85,16 @@ function render(){
   const title=hasOfficial?'Une alerte officielle vise le secteur.':ice?'Verglas ou grésil à surveiller.':mixed?'Épisode de pluie et neige à surveiller.':threshold?'Le seuil de '+S+' cm est dans la fourchette.':snow?'De la neige figure aux prévisions.':'Pas de risque hivernal identifié dans les sources disponibles.';
   const label=hasOfficial?'ALERTE OFFICIELLE':ice||mixed||snow||threshold?'VIGILANCE · PROCHAINES 72 H':'ÉTAT DES PRÉVISIONS';
   const watch=ice||mixed||snow||threshold;
-  $('status-line').className='status-line '+(hasOfficial?'alert':watch?'watch':'calm');
+  // Une seule boîte d'alerte : la carte détaillée. Sans alerte officielle, la ligne d'état reste (calme / à surveiller).
+  $('status-line').className='status-line '+(hasOfficial?'alert':watch?'watch':'calm');$('status-line').hidden=hasOfficial;
   $('alert-box').innerHTML=hasOfficial?alertCards(state.official_alerts.items):'';
+  // Avertissement : l'alerte passe au-dessus du plan de sortie; une veille ou un bulletin : juste en dessous.
+  $('operations').classList.toggle('alert-top',hasOfficial&&state.official_alerts.items.some(a=>/avertissement|warning/i.test([a?.alert_name_fr,a?.alert_short_name_fr,a?.alert_type].filter(x=>typeof x==='string').join(' '))));
   $('status-line').innerHTML='<span class="tag '+(hasOfficial?'red':watch?'amber':'green')+'">'+(hasOfficial?'Alerte':watch?'À surveiller':'Calme')+'</span><span>'+esc(title)+'</span>';
   $('updated-at').textContent='Mis à jour à '+hhmm(state.updated_at);
   renderSeasonNotice();
   try{renderQuick()}catch(err){console.warn('aperçu',err)}
-  $('status').className='signal '+(hasOfficial?'alert':ice||mixed||snow||threshold?'watch':'calm');$('status').innerHTML='<div><span class="tag '+(hasOfficial?'':ice||mixed||snow||threshold?'amber':'green')+'">'+label+'</span><h2>'+title+'</h2><p>Seuil opérationnel : '+S+' cm de nouvelle neige prévue. '+(threshold?'Les cm annoncés concernent la neige tombée; le seuil réel au sol reste à vérifier.':'Les quantités comparables ne permettent pas de confirmer l’atteinte des '+S+' cm au sol.')+'</p>'+(hasOfficial?alertCards(state.official_alerts.items):'')+'</div>';
+  $('status').className='signal '+(hasOfficial?'alert':ice||mixed||snow||threshold?'watch':'calm');$('status').innerHTML='<div><span class="tag '+(hasOfficial?'':ice||mixed||snow||threshold?'amber':'green')+'">'+label+'</span><h2>'+title+'</h2><p>Seuil opérationnel : '+S+' cm de nouvelle neige prévue. '+(threshold?'Les cm annoncés concernent la neige tombée; le seuil réel au sol reste à vérifier.':'Les quantités comparables ne permettent pas de confirmer l’atteinte des '+S+' cm au sol.')+'</p></div>';
   let ch=null;try{ch=chantiers()}catch(err){console.warn('chantiers',err)}
   try{const sm=summary72();if(ch&&!EQ)sm.text+=(ch.pave?'\nPaver : '+ch.pave:'')+'\nExcavation : '+ch.exc;
    $('status').insertAdjacentHTML('beforeend',sm.html);$('status-chantier').innerHTML=sm.html;

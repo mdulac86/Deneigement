@@ -593,3 +593,78 @@ table .tag,.status-line .tag,.q-half .flag-ep{white-space:nowrap}
   .header-actions button{padding:10px 14px}
   .radar-tools select{min-height:44px}
 }
+
+/* ===== Accueil Déneigement : ordre d'une app météo (maintenant, décision, alerte, heures, 5 jours, radar) =====
+   Téléphone : une colonne (.col en display:contents, l'ordre vient de `order`). Ordinateur : 2 puis 3 colonnes. */
+.home{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.home .col{display:contents}
+.home .panel{margin:0;display:flex;flex-direction:column;border-radius:16px}
+.home .panel>h2,.home .section-heading h2{font:800 18px/1.2 var(--title)}
+.home .section-heading{margin-bottom:12px}
+.home .hero{order:1}
+.home .q-plan{order:3}.home .q-epand{order:4}
+.home #alert-box{order:5}.home #status-line{order:6}
+#operations.alert-top #alert-box{order:2}
+.home .q-hourly{order:10}.home .q-days{order:11}
+.home .q-radar{order:20}.home .q-roads{order:21}.home #season-notice{order:30}
+.home #alert-box:empty{display:none}
+.home #alert-box .alert-box{margin:0}
+.home #alert-box .alert-box+.alert-box{margin-top:10px}
+.home .status-line{margin:0;padding:10px 14px}
+.home .status-line[hidden]{display:none}
+/* Maintenant : carte compacte, gros chiffre */
+.home .hero{flex-direction:column;align-items:stretch;gap:10px;padding:16px 18px;background:linear-gradient(135deg,var(--panel),var(--panel2))}
+.home .hero h1{font:900 22px/1.1 var(--title);margin:0}
+.home .hero-place{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.home .hero-place span{font-size:13px}
+.home .hero-now{gap:14px}
+.home .hero-now>div{border-left:0;padding-left:0}
+.home .hero-now .now-icon svg{width:60px;height:60px}
+.home .hero-now strong{font:900 clamp(44px,12vw,60px)/1 var(--title);letter-spacing:-.03em}
+.home .hero-now span{font-size:17px;margin-top:2px}
+.home .hero-now small{font-size:12.5px;margin-top:2px}
+/* Décision */
+.home .q-big{font-size:clamp(52px,14vw,72px)}
+.home .q-big-sub{margin-bottom:12px}
+/* Prévisions 5 jours : une ligne par jour (jour | jour 6 h-18 h | nuit 18 h-6 h) */
+.home .q-days-row{display:block;overflow:visible}
+.home .q-day{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;padding:8px 0;text-align:left;border-left:0}
+.home .q-day+.q-day{border-left:0;border-top:1px solid var(--line)}
+.home .q-day>b{font-size:15px;line-height:1.2}
+.home .q-half{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"e e" "i t" "i p" "i q";column-gap:8px;row-gap:0;align-items:center;justify-items:start;text-align:left;width:auto;padding:5px 6px;border-radius:8px}
+.home .q-half+.q-half{border-top:0;background:#ffffff08}
+.home .q-half>em{grid-area:e;font-size:11px}
+.home .q-half>.q-ico{grid-area:i}
+.home .q-half>strong{grid-area:t;font:800 24px/1.1 var(--title)}
+.home .q-half>.pop{grid-area:p;color:var(--blue);font-size:13px}
+.home .q-half>.q-qty{grid-area:q;font-size:13px}
+.home .q-half>.flag-ep{grid-column:1/-1}
+.home .q-half .q-ico svg{width:34px;height:34px}
+.home .q-half>span.muted{grid-column:1/-1}
+/* Perspective saisonnière : une ligne, dépliable */
+.home #season-notice{padding:0}
+.season-chip summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;padding:10px 14px;font-size:14px;min-height:44px;list-style:none}
+.season-chip summary::-webkit-details-marker{display:none}
+.season-chip summary b{font-weight:700;color:var(--soft);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.season-chip summary::after{content:"▾";color:var(--muted);flex:none}
+.season-chip[open] summary::after{content:"▴"}
+.season-chip summary .tag{flex:none;margin-left:auto}
+.season-chip>p,.season-chip>a{margin:0 14px 10px;font-size:14px;display:block}
+.season-chip>a{display:inline-block}
+.season-chip{padding-bottom:4px}
+.home .q-radar .mini-map{min-height:220px}
+.home .q-roads .q-links{margin-top:10px}
+/* Ordinateur */
+@media(min-width:900px){
+  .home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .home .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .home .col-c{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .home .col-c #season-notice{grid-column:1/-1}
+}
+@media(min-width:1100px){
+  .home{grid-template-columns:minmax(300px,.9fr) minmax(0,1.25fr) minmax(280px,.85fr)}
+  .home .col-c{grid-column:auto;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+}
+@media(min-width:1300px){
+  header,main,footer{max-width:1500px}
+}
