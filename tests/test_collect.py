@@ -150,3 +150,38 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(m.season_year(dt.date(2027,11,1)),2027)
 
 if __name__=='__main__':unittest.main()
+
+
+class CleanDepthsTests(unittest.TestCase):
+    @staticmethod
+    def rec(date, snow, depth):
+        return {'date': date, 'snow_cm': snow, 'depth_cm': depth}
+
+    def test_bogus_depth_removed(self):
+        rows = [self.rec('2026-12-%02d' % d, 0.0 if d % 2 else None, None) for d in range(1, 11)]
+        rows.append(self.rec('2026-12-11', 0.0, 14))
+        rows[0]['snow_cm'] = 1.2
+        m.clean_depths(rows)
+        self.assertIsNone(rows[-1]['depth_cm'])
+        self.assertEqual(rows[-1]['depth_brut'], 14)
+        self.assertTrue(rows[-1]['depth_suspect'])
+
+    def test_plausible_depth_kept(self):
+        rows = [self.rec('2026-12-01', 15.0, None), self.rec('2026-12-05', 0.0, 12)]
+        m.clean_depths(rows)
+        self.assertEqual(rows[1]['depth_cm'], 12)
+        self.assertNotIn('depth_suspect', rows[1])
+
+    def test_old_snowpack_kept_late_winter(self):
+        # 60 cm tombés en décembre, rien en janvier : 40 cm au sol fin janvier reste plausible.
+        rows = [self.rec('2026-12-%02d' % d, 6.0, None) for d in range(1, 11)] + [self.rec('2027-01-30', 0.0, 40)]
+        m.clean_depths(rows)
+        self.assertEqual(rows[-1]['depth_cm'], 40)
+
+    def test_idempotent(self):
+        rows = [self.rec('2026-12-11', 0.0, 14)]
+        m.clean_depths(rows)
+        once = json.dumps(rows)
+        m.clean_depths(rows)
+        self.assertEqual(json.dumps(rows), once)
+        self.assertEqual(rows[0]['depth_brut'], 14)

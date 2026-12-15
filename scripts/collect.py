@@ -335,6 +335,20 @@ def climat_month(year, month):
 def season_year(day):
     return day.year if day.month >= 10 else day.year-1
 
+def clean_depths(records, tolerance=5.0):
+    # Capteur de la station : la neige au sol ne peut pas dépasser toute la neige tombée depuis le
+    # début de la saison (la fonte et le tassement ne font que la réduire). Une lecture plus haute
+    # (+ tolérance pour la poudrerie et les jours sans mesure) est écartée et gardée dans depth_brut.
+    # Idempotent : une lecture déjà écartée (depth_cm None) reste telle quelle.
+    total = 0.0
+    for r in sorted(records, key=lambda r: r['date']):
+        total += r.get('snow_cm') or 0
+        if r.get('depth_cm') is not None and r['depth_cm'] > total + tolerance:
+            r['depth_brut'] = r['depth_cm']
+            r['depth_suspect'] = True
+            r['depth_cm'] = None
+    return records
+
 def collect_climate():
     y = season_year(TODAY)
     path = DATA / f'season-{y}.json'
@@ -356,6 +370,7 @@ def collect_climate():
                     errors.append(str(e)[:150])
         old['checked_on'] = str(TODAY) if not errors else old.get('checked_on')
     rows = sorted(records.values(), key=lambda r:r['date'])
+    clean_depths(rows)  # sur la liste fusionnée finale, à chaque exécution
     valid = [r for r in rows if r['snow_cm'] is not None and r['date'] <= f'{y+1}-05-31']  # saison de neige
     end = min(TODAY-dt.timedelta(days=1), dt.date(y+1,5,31))
     expected = max(0, (end-dt.date(y,10,1)).days+1)
