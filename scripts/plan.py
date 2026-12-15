@@ -110,7 +110,7 @@ def hourly_consensus(series, tz, weights=None):
             lo, hi = (weighted_quantile(pairs, q) for q in FOURCHETTE)
         else:
             lo, hi = min(vals.values()), max(vals.values())
-        out.append({'time': t, 'snow_cm': round(med, 2), 'lo': min(lo, med), 'hi': max(hi, med),
+        out.append({'time': t, 'snow_cm': round(med, 2), 'lo': round(min(lo, med), 2), 'hi': round(max(hi, med), 2),
                     'n': len(vals), 'models': vals})
     return out
 
@@ -177,23 +177,39 @@ def fr_time(t):
     return f'{t.hour} h {t.minute:02d}'
 
 
-def plan_event(ev, cfg, now, carry=0.0):
-    """carry : neige déjà au sol depuis le dernier nettoyage (petites chutes qui s'additionnent)."""
-    seuil = cfg['seuil_cm']
-    need = max(0.1, seuil - carry)  # ce qu'il reste à tomber pour atteindre 5 cm au sol
+def model_totals(ev):
     totals = {}
     for h in ev:
         for k, v in (h.get('models') or {}).items():
             totals[k] = totals.get(k, 0) + v
-    iso_models = isolated(totals)
-    if iso_models:  # le modèle isolé ne compte pas dans le haut de la fourchette (ni dans « sortie possible »)
+    return totals
+
+
+def mask_isolated(ev):
+    """Épisode -> (heures, modèles isolés). Le modèle isolé (isolated) ne compte pas dans le haut de la
+    fourchette (ni dans « sortie possible ») : seul `hi` est réduit. La médiane `snow_cm`, donc le total,
+    ne change jamais : un modèle isolé pèse une voix dans la médiane pondérée, comme les autres."""
+    iso_models = isolated(model_totals(ev))
+    if iso_models:
         ev = [{**h, 'hi': max(h['snow_cm'], min(h['hi'], max([v for k, v in h['models'].items() if k not in iso_models] or [h['hi']])))}
               if h.get('models') else h for h in ev]
+    return ev, iso_models
+
+
+def plan_event(ev, cfg, now, carry=0.0):
+    """carry : neige déjà au sol depuis le dernier nettoyage (petites chutes qui s'additionnent)."""
+    seuil = cfg['seuil_cm']
+    need = max(0.1, seuil - carry)  # ce qu'il reste à tomber pour atteindre 5 cm au sol
+    totals = model_totals(ev)
+    ev, iso_models = mask_isolated(ev)
     total, lo, hi = (round(sum(h[k] for h in ev), 1) for k in ('snow_cm', 'lo', 'hi'))
     start, end = ev[0]['time'], last_snow(ev, cfg) or ev[-1]['time'] + HOUR
     t5, t5_early, t5_late = reach(ev, need), reach(ev, need, 'hi'), reach(ev, need, 'lo')
     level, n = confidence(ev, total, lo, hi, now)
+    # total_cm = somme de la série horaire publiée (hourly_precip, snow_cm) sur total_fenetre : [première heure
+    # de neige, dernière heure de l'épisode + 1 h[. `fin` (dernière heure ≥ neige_min_cm_h) peut être plus tôt.
     base = {'debut': iso(start), 'fin': iso(end), 'total_cm': total, 'fourchette_cm': [lo, hi],
+            'total_fenetre': [iso(ev[0]['time']), iso(ev[-1]['time'] + HOUR)],
             'seuil_atteint': iso(t5), 'seuil_fourchette': [iso(t5_early), iso(t5_late)],
             'confiance': level, 'modeles': n, 'notes': [], 'deja_au_sol_cm': round(carry, 1) if carry >= 0.5 else 0,
             'isoles': iso_models}
@@ -277,6 +293,71 @@ def plan_event(ev, cfg, now, carry=0.0):
     return {**base, 'mode': mode, 'echeance': iso(deadline), 'depart': iso(dep), 'duree_h': dur,
             'fin_tournee': iso(finish), 'neige_a_echeance_cm': round(cum_at(ev, deadline) + carry, 1) if deadline else None,
             'final': final, 'fin_de_semaine': weekend(day)}
+
+
+def hourly_rain(series, tz, weights=None, par_tranches=('nbm', 'mm')):
+    """Pluie heure par heure, même méthode que la neige (hourly_consensus) : médiane pondérée des modèles.
+
+    Liquide d'un modèle = precip_mm, mais 0 pour une heure où ce modèle donne de la neige (snow_cm > 0).
+    Un modèle sans precip_mm (MétéoMédia) ne vote pas. weights : poids « pluie » (trust.py, confiance_pluie).
+    Aucun modèle n'est écarté : le modèle isolé de la neige ne l'est pas ici non plus (le plan ne l'écarte que
+    du haut de la fourchette); la médiane pondérée absorbe les valeurs extrêmes.
+    rain_h_mm : médiane des seuls modèles à pas horaire (NBM et MétéoMédia, par tranches de 6 h, étalent une
+    averse sur 6 h : ils ne servent pas à compter les heures sèches).
+    -> {heure locale: {rain_mm, rain_lo, rain_hi, rain_n, rain_h_mm}}
+    """
+    by = {}
+    for s in series:
+        for h in s.get('hours', []):
+            if h.get('precip_mm') is None:
+                continue
+            t = dt.datetime.fromisoformat(h['time'].replace('Z', '+00:00')).astimezone(tz)
+            by.setdefault(t, {})[s['id']] = 0.0 if (h.get('snow_cm') or 0) > 0 else max(0.0, h['precip_mm'])
+
+    def med(vals):
+        pairs = [(v, (weights or {}).get(k, 1.0)) for k, v in vals.items()]
+        if weights and any(w > 0 for _, w in pairs):
+            return weighted_median(pairs), pairs
+        return statistics.median(vals.values()), pairs
+
+    out = {}
+    for t, vals in by.items():
+        m, pairs = med(vals)
+        if len(vals) >= 3 and any(w > 0 for _, w in pairs):
+            lo, hi = (weighted_quantile(pairs, q) for q in FOURCHETTE)
+        else:
+            lo, hi = min(vals.values()), max(vals.values())
+        fine = {k: v for k, v in vals.items() if k not in par_tranches}
+        out[t] = {'rain_mm': round(m, 2), 'rain_lo': round(min(lo, m), 2), 'rain_hi': round(max(hi, m), 2),
+                  'rain_n': len(vals), 'rain_h_mm': round(med(fine)[0], 2) if len(fine) >= 2 else None}
+    return out
+
+
+def mask_series(hours, cfg, now):
+    """Série de neige à publier : celle du plan, avec le même masque du modèle isolé sur `hi` (épisode par
+    épisode, mêmes regroupements que build_plan). Somme des snow_cm d'un épisode = total_cm du plan."""
+    upcoming = [h for h in hours if h['time'] + HOUR > now and h['time'] < now + dt.timedelta(hours=108)]
+    out = {h['time']: h for h in hours}
+    for ev in events(upcoming, cfg):
+        for h in mask_isolated(ev)[0]:
+            out[h['time']] = h
+    return [out[h['time']] for h in hours]
+
+
+def precip_series(hours, rain):
+    """Série canonique unique, publiée sous hourly_precip et lue par tous les écrans :
+    [{time (ISO UTC), snow_cm, snow_lo, snow_hi, n, rain_mm, rain_lo, rain_hi, rain_n, rain_h_mm}].
+    Chaque heure couvre [time, time + 1 h[. Neige : médiane pondérée (poids de confiance); pluie : hourly_rain."""
+    snow = {h['time']: h for h in hours}
+    out = []
+    for t in sorted(set(snow) | set(rain)):
+        s, r = snow.get(t), rain.get(t, {})
+        out.append({'time': t.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                    'snow_cm': s['snow_cm'] if s else None, 'snow_lo': s['lo'] if s else None,
+                    'snow_hi': s['hi'] if s else None, 'n': s['n'] if s else 0,
+                    'rain_mm': r.get('rain_mm'), 'rain_lo': r.get('rain_lo'), 'rain_hi': r.get('rain_hi'),
+                    'rain_n': r.get('rain_n', 0), 'rain_h_mm': r.get('rain_h_mm')})
+    return out
 
 
 def build_plan(hours, cfg, now, carry=0.0, melt_days=()):

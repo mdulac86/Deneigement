@@ -167,6 +167,49 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(h['time'], at(11, 0))
 
 
+class CanonicalSeriesTests(unittest.TestCase):
+    """Une seule série horaire (hourly_precip) : le total du plan est sa somme sur l'épisode."""
+    def models(self):
+        z = lambda i: (dt.datetime(2026, 12, 16, 12, tzinfo=TZ) + dt.timedelta(hours=i)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        rates = {'aifs': [0, .5, 1, 2, 2, 1, .5, 0, 0], 'ifs': [0, .3, 1.2, 1.5, 1.5, 1, .4, 0, 0], 'nbm': [0, .6, 1, 1.8, 2, 1, .5, 0, 0],
+                 'hrdps': [0, 2, 6, 12, 12, 8, 3, 0, 0]}  # HRDPS isolé : très au-dessus des autres
+        out = []
+        for k, r in rates.items():
+            hrs = [{'time': z(i), 'snow_cm': v, 'precip_mm': v if v else (0.4 if i == 0 else 0.0)} for i, v in enumerate(r)]
+            out.append({'id': k, 'hours': hrs})
+        return out
+
+    def test_plan_total_is_sum_of_published_series_over_episode(self):
+        cfg, now = p.load_config(), dt.datetime(2026, 12, 15, 12, tzinfo=TZ)
+        w = {'aifs': .94, 'ifs': .72, 'nbm': 1.0, 'hrdps': .45}
+        hours = p.hourly_consensus(self.models(), TZ, w)
+        plan = p.build_plan(hours, cfg, now)[0]
+        serie = p.precip_series(p.mask_series(hours, cfg, now), p.hourly_rain(self.models(), TZ, w))
+        a, b = (dt.datetime.fromisoformat(x) for x in plan['total_fenetre'])
+        total = sum(h['snow_cm'] for h in serie if a <= dt.datetime.fromisoformat(h['time'].replace('Z', '+00:00')) < b)
+        lo = sum(h['snow_lo'] for h in serie if a <= dt.datetime.fromisoformat(h['time'].replace('Z', '+00:00')) < b)
+        hi = sum(h['snow_hi'] for h in serie if a <= dt.datetime.fromisoformat(h['time'].replace('Z', '+00:00')) < b)
+        self.assertAlmostEqual(plan['total_cm'], total, delta=0.051)
+        self.assertAlmostEqual(plan['fourchette_cm'][0], lo, delta=0.051)
+        self.assertAlmostEqual(plan['fourchette_cm'][1], hi, delta=0.051)  # même masque du modèle isolé
+        self.assertIn('hrdps', plan['isoles'])
+        self.assertGreater(plan['total_cm'], 5)
+
+    def test_series_format_and_rain_rule(self):
+        w = {'aifs': 1, 'ifs': 1, 'nbm': 1, 'hrdps': 1}
+        rain = p.hourly_rain(self.models(), TZ, w)
+        first = rain[dt.datetime(2026, 12, 16, 12, tzinfo=TZ)]
+        self.assertEqual(first['rain_mm'], 0.4)  # pas de neige à cette heure : tout est liquide
+        self.assertEqual(first['rain_n'], 4)
+        self.assertEqual(first['rain_h_mm'], 0.4)
+        snowy = rain[dt.datetime(2026, 12, 16, 15, tzinfo=TZ)]  # tous les modèles donnent de la neige : 0 pluie
+        self.assertEqual(snowy['rain_mm'], 0.0)
+        hours = p.hourly_consensus(self.models(), TZ, w)
+        row = p.precip_series(hours, rain)[0]
+        self.assertEqual(row['time'], '2026-12-16T17:00:00Z')
+        self.assertEqual(set(row), {'time', 'snow_cm', 'snow_lo', 'snow_hi', 'n', 'rain_mm', 'rain_lo', 'rain_hi', 'rain_n', 'rain_h_mm'})
+
+
 class ProbabilityTests(unittest.TestCase):
     """Vendredi 27 nov. 2026 : pluie, un seul modèle (RDPS) à 14 cm, ensemble 4 %, NBM 0 % -> pas de « possible »."""
     def setUp(self):

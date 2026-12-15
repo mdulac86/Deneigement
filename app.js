@@ -96,7 +96,7 @@ function render(){
    $('status').insertAdjacentHTML('beforeend',sm.html);$('status-chantier').innerHTML=sm.html;
    document.querySelectorAll('.copy72').forEach(b=>b.onclick=async e=>{try{await navigator.clipboard.writeText(sm.text);e.target.textContent='Copié ✓'}catch{if(navigator.share)navigator.share({text:sm.text})}})}catch(err){console.warn('résumé 72 h',err)}
   try{erabliere()}catch(err){console.warn('érablière',err)}
-  $('days').innerHTML=state.consensus.map((d,i)=>({d,i})).filter(({d,i})=>i<14||d.high_mean!=null||d.low_mean!=null||d.sources?.length||d.model_snow).map(({d,i})=>'<button class="day '+(selected===i?'active':'')+(d.tendance?' trend':'')+'" data-day="'+i+'" aria-pressed="'+(selected===i)+'"><span class="date">'+esc(dayLabel(d.date))+'</span><span class="symbol">'+symbol(d.risks)+'</span><strong>'+n(d.high_mean)+'° <span class="muted">/ '+n(d.low_mean)+'°</span></strong><small>'+(d.tendance?'Tendance · modèles':d.sources.length+' sources · '+esc(d.confidence))+'</small>'+(d.pop?'<small class="pop'+(d.pop.value>=60?' hi':'')+'" title="Probabilité de précipitations · '+esc(d.pop.sources.join(', '))+'">💧 '+d.pop.value+' %</small>':'')+'<small>Neige : '+(d.snow.mean_cm!=null?n(d.snow.mean_cm)+' cm':d.model_snow?'≈ '+n(d.model_snow.median_cm)+' cm':'non chiffrable')+'</small>'+(d.ensemble?'<small class="'+((d.ensemble.prob_2cm??d.ensemble.prob_5cm)>=30?'ens-high':'')+'">'+(d.ensemble.prob_2cm!=null?'2 cm+ : '+d.ensemble.prob_2cm:'5 cm+ : '+d.ensemble.prob_5cm)+' % (ensemble)</small>':'')+(d.nbm&&d.nbm.p_2_5cm>0?'<small class="'+(d.nbm.p_2_5cm>=30?'ens-high':'')+'" title="Plus forte probabilité sur une tranche de 6 h · NOAA NBM">2,5 cm+ en 6 h : '+d.nbm.p_2_5cm+' % (NBM)</small>':'')+(d.verglas_hrrr_h?'<small class="'+(d.verglas_hrrr_confirme?'ens-high':'')+'" title="Heures de pluie verglaçante prévues par le modèle HRRR">🧊 Verglas : '+d.verglas_hrrr_h+' h (HRRR'+(d.verglas_hrrr_confirme?'':', à confirmer')+')</small>':'')+(d.risques_a_confirmer?.length?'<small class="muted" title="Annoncé par une seule source pas encore assez fiable : affiché, sans alerte">À confirmer : '+esc(d.risques_a_confirmer.map(x=>x.risque).join(', '))+'</small>':'')+((d.risks||[]).some(r=>/Poudrerie|Glace \(vent\)/.test(r))?'<small class="ens-high">💨 '+((d.risks||[]).includes('Poudrerie')?'Poudrerie':'Glace (vent)')+' · '+n(d.rafales_kmh)+' km/h</small>':d.rafales_kmh>=40?'<small>💨 Rafales '+n(d.rafales_kmh)+' km/h</small>':'')+'</button>').join('');
+  $('days').innerHTML=state.consensus.map((d,i)=>({d,i})).filter(({d,i})=>i<14||d.high_mean!=null||d.low_mean!=null||d.sources?.length||d.model_snow).map(({d,i})=>'<button class="day '+(selected===i?'active':'')+(d.tendance?' trend':'')+'" data-day="'+i+'" aria-pressed="'+(selected===i)+'"><span class="date">'+esc(dayLabel(d.date))+'</span><span class="symbol">'+symbol(d.risks)+'</span><strong>'+n(d.high_mean)+'° <span class="muted">/ '+n(d.low_mean)+'°</span></strong><small>'+(d.tendance?'Tendance · modèles':d.sources.length+' sources · '+esc(d.confidence))+'</small>'+(d.pop?'<small class="pop'+(d.pop.value>=60?' hi':'')+'" title="Probabilité de précipitations · '+esc(d.pop.sources.join(', '))+'">💧 '+d.pop.value+' %</small>':'')+'<small>Neige : '+(d.snow.mean_cm!=null?n(d.snow.mean_cm)+' cm':d.model_snow?'≈ '+n(d.model_snow.median_cm)+' cm <i class="muted" title="Somme heure par heure de la série des modèles, de 0 h à 24 h">(0–24 h)</i>':'non chiffrable')+'</small>'+(d.ensemble?'<small class="'+((d.ensemble.prob_2cm??d.ensemble.prob_5cm)>=30?'ens-high':'')+'">'+(d.ensemble.prob_2cm!=null?'2 cm+ : '+d.ensemble.prob_2cm:'5 cm+ : '+d.ensemble.prob_5cm)+' % (ensemble)</small>':'')+(d.nbm&&d.nbm.p_2_5cm>0?'<small class="'+(d.nbm.p_2_5cm>=30?'ens-high':'')+'" title="Plus forte probabilité sur une tranche de 6 h · NOAA NBM">2,5 cm+ en 6 h : '+d.nbm.p_2_5cm+' % (NBM)</small>':'')+(d.verglas_hrrr_h?'<small class="'+(d.verglas_hrrr_confirme?'ens-high':'')+'" title="Heures de pluie verglaçante prévues par le modèle HRRR">🧊 Verglas : '+d.verglas_hrrr_h+' h (HRRR'+(d.verglas_hrrr_confirme?'':', à confirmer')+')</small>':'')+(d.risques_a_confirmer?.length?'<small class="muted" title="Annoncé par une seule source pas encore assez fiable : affiché, sans alerte">À confirmer : '+esc(d.risques_a_confirmer.map(x=>x.risque).join(', '))+'</small>':'')+((d.risks||[]).some(r=>/Poudrerie|Glace \(vent\)/.test(r))?'<small class="ens-high">💨 '+((d.risks||[]).includes('Poudrerie')?'Poudrerie':'Glace (vent)')+' · '+n(d.rafales_kmh)+' km/h</small>':d.rafales_kmh>=40?'<small>💨 Rafales '+n(d.rafales_kmh)+' km/h</small>':'')+'</button>').join('');
   document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.day);render()}));
   renderPlan();try{renderNbm()}catch(err){console.warn('NBM',err)}try{renderRoutes()}catch(err){console.warn('routes',err)}try{renderTransport()}catch(err){console.warn('transport',err)}try{renderMoto()}catch(err){console.warn('motoneige',err)}renderDepth();renderComparison();renderOfficial();renderWinter();renderSources();renderReliability();
   $('previous').textContent=state.previous_at?'Depuis '+local(state.previous_at):'État de référence';$('changes').innerHTML=state.changes.map(c=>'<li>'+esc(c.text)+'</li>').join('');
@@ -128,45 +128,69 @@ function renderSources(){
  $('source-cards').innerHTML=state.sources.filter(working).map(s=>'<article class="panel"><div class="section-heading"><h2>'+esc(s.name)+'</h2><span class="tag '+(stale(s)?'amber':'green')+'">'+(stale(s)?s.status==='stale'?'Anciennes données':'Non disponible':'Données actuelles')+'</span></div><span class="meta">Consultée : '+local(s.fetched_at)+'</span><span class="meta">Émise : '+local(s.issued_at)+'</span><p>'+esc(s.error||s.note||'')+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener">Voir la prévision originale ↗</a></article>').join('');
 }
 function med(a){if(!a.length)return null;const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2}
+// Série horaire canonique (data/weather.json -> hourly_precip, publiée par collect.py) : la SEULE source de neige
+// et de pluie chiffrées de l'app. Neige : médiane pondérée des modèles par heure (poids de confiance), la même que le
+// plan de sortie; pluie : même méthode avec les poids « pluie ». Chaque ligne couvre [t, t + 1 h[. Tous les totaux
+// (plan, résumé 72 h, blocs jour/nuit, chantiers, heure par heure) sont des sommes de cette série, avec leur fenêtre écrite.
+// Anciennes données sans hourly_precip : neige seulement (hourly_snow), pluie « — » jusqu'au prochain passage du robot.
+const TZQ='America/Toronto',HR=3600e3;
+let _ser=null;
+function series(){const src=state.hourly_precip||state.hourly_snow||[];if(_ser&&_ser.src===src)return _ser.rows;
+ const f=v=>Number.isFinite(v)?v:null,rows=src.map(h=>({t:Date.parse(h.time),sn:f(h.snow_cm),lo:f(h.snow_lo??h.lo),hi:f(h.snow_hi??h.hi),n:h.n||0,rn:f(h.rain_mm),rlo:f(h.rain_lo),rhi:f(h.rain_hi),rh:f(h.rain_h_mm)})).filter(r=>Number.isFinite(r.t)).sort((a,b)=>a.t-b.t);
+ _ser={src,rows};return rows}
+// Somme de la série sur [a, b[ (ms) : neige (sn, fourchette slo-shi) et pluie (rn, rlo-rhi), heures couvertes, fin réellement couverte.
+function sumWin(a,b){const o={sn:0,slo:0,shi:0,rn:0,rlo:0,rhi:0,hs:0,hr:0,end:null,nmax:0};
+ for(const r of series()){if(r.t<a||r.t>=b)continue;
+  if(r.sn!=null){o.sn+=r.sn;o.slo+=r.lo??r.sn;o.shi+=r.hi??r.sn;o.hs++;o.end=r.t+HR;o.nmax=Math.max(o.nmax,r.n)}
+  if(r.rn!=null){o.rn+=r.rn;o.rlo+=r.rlo??r.rn;o.rhi+=r.rhi??r.rn;o.hr++}}
+ return o}
+const r1=v=>Math.round(v*10)/10;
+const wkH=t=>{const p=Object.fromEntries(new Intl.DateTimeFormat('fr-CA',{timeZone:TZQ,weekday:'short',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));return p.weekday+' '+(+p.hour)+' h'+(+p.minute?' '+p.minute:'')};
+const winLbl=(a,b)=>wkH(a)+' → '+wkH(b);
+// Épisode du plan : heures de la série additionnées pour total_cm (total_fenetre, écrit par plan.py).
+const planWin=p=>(p.total_fenetre||[p.debut,p.fin]).map(Date.parse);
+const planLbl=p=>winLbl(...planWin(p));
+const planCm=p=>{if(!p.total_fenetre)return p.total_cm;const o=sumWin(...planWin(p));return o.hs?r1(o.sn):p.total_cm};
 function summary72(){
- // Résumé des 72 prochaines heures : médiane des modèles horaires qui couvrent toute la période.
- const now=Date.now(),end=now+72*3600e3,ok=(state.models||[]).filter(m=>m.status==='ok'&&(m.hours||[]).some(h=>h.precip_mm!=null));
- const runs=ok.map(m=>m.hours.filter(h=>{const t=Date.parse(h.time);return t>=now-3600e3&&t<end})).filter(h=>h.length&&Date.parse(h[h.length-1].time)>=end-6*3600e3);
- const fmtDay=t=>new Intl.DateTimeFormat('fr-CA',{weekday:'short',day:'numeric',timeZone:'America/Toronto'}).format(t),key=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto'}).format(t);
- const rain=[],snow=[],perHour={},dayRain={};
- for(const hs of runs){let r=0,s=0;const dr={};
-  for(const h of hs){const p=h.precip_mm||0,sn=h.snow_cm||0,liq=sn>0?0:p;r+=liq;s+=sn;(perHour[h.time]=perHour[h.time]||[]).push(p);const k=key(Date.parse(h.time));dr[k]=(dr[k]||0)+liq}
-  rain.push(r);snow.push(s);for(const k in dr)(dayRain[k]=dayRain[k]||[]).push(dr[k])}
- const hours=Object.entries(perHour).sort().slice(-72),wet=hours.filter(([,v])=>med(v)>=0.2),first=wet[0]?Date.parse(wet[0][0]):null;
- // Jours touchés par la fenêtre : un jour partiel (ex. lundi 0 h-7 h) compte s'il y tombe de la pluie dans la fenêtre.
- const days=(state.consensus||[]).filter(d=>{const a=Date.parse(d.date+'T00:00:00-05:00'),b=a+86400e3,cover=(Math.min(b,end)-Math.max(a,now))/3600e3;return cover>=1&&(cover>=6||med(dayRain[d.date]||[])>=0.2)}).slice(0,4);
+ // Résumé des 72 prochaines heures : heures entières, de l'heure en cours à +72 h, lues dans la série canonique.
+ const now=Math.floor(Date.now()/HR)*HR,end=now+72*HR,S=series(),win=sumWin(now,end),rows=S.filter(r=>r.t>=now&&r.t<end);
+ const wl=winLbl(now,Math.min(end,win.end||end));
+ const fmtDay=t=>new Intl.DateTimeFormat('fr-CA',{weekday:'short',day:'numeric',timeZone:TZQ}).format(t),key=t=>new Intl.DateTimeFormat('en-CA',{timeZone:TZQ}).format(t);
+ // Pluie par jour local (0 h-24 h), comme l'onglet Chantiers.
+ const dayRain={};for(const r of S)if(r.rn!=null){const k=key(r.t);dayRain[k]=(dayRain[k]||0)+r.rn}
+ // Heure humide : pluie de 0,2 mm ou plus, ou neige de 0,2 cm ou plus.
+ const hrs=rows.filter(r=>r.rn!=null||r.sn!=null),wet=hrs.filter(r=>(r.rn||0)>=0.2||(r.sn||0)>=0.2),first=wet[0]?wet[0].t:null;
+ // Jours touchés par la fenêtre : un jour partiel (ex. lundi 0 h-7 h) compte s'il y tombe de la pluie.
+ const days=(state.consensus||[]).filter(d=>{const a=Date.parse(d.date+'T00:00:00-05:00'),b=a+86400e3,cover=(Math.min(b,end)-Math.max(a,now))/HR;return cover>=1&&(cover>=6||(dayRain[d.date]||0)>=0.2)}).slice(0,4);
  const pops=days.map(d=>d.pop?.value).filter(v=>v!=null),pop=pops.length?Math.max(...pops):null;
  const hi=days.map(d=>d.high_mean).filter(v=>v!=null),lo=days.map(d=>d.low_mean).filter(v=>v!=null),gust=days.map(d=>d.rafales_kmh).filter(v=>v!=null);
  const range=a=>a.length?(Math.round(Math.min(...a))===Math.round(Math.max(...a))?n(Math.round(a[0])):n(Math.round(Math.min(...a)))+' à '+n(Math.round(Math.max(...a))))+' °C':'—';
- const r=med(rain),sn=med(snow),rr=rain.length?' ('+n(Math.min(...rain))+'–'+n(Math.max(...rain))+')':'';
- const dry=hours.length-wet.length;
- const lines=[['💧 Pluie',(r==null?'—':n(Math.round(r*10)/10)+' mm'+rr)+(pop!=null?' @ '+pop+' %':'')],
-  ...(sn>=0.5?[['❄ Neige','≈ '+n(Math.round(sn*10)/10)+' cm ('+n(Math.min(...snow))+'–'+n(Math.max(...snow))+')']]:[]),
+ const hasR=win.hr>0,rr=hasR?' ('+n(r1(win.rlo))+'–'+n(r1(win.rhi))+')':'',dry=hrs.length-wet.length;
+ const snTxt='≈ '+n(r1(win.sn))+' cm ('+n(r1(win.slo))+'–'+n(r1(win.shi))+')',rnTxt=(hasR?n(r1(win.rn))+' mm'+rr:'—')+(pop!=null?' @ '+pop+' %':'');
+ // [libellé, valeur, fenêtre des heures additionnées]
+ const lines=[['💧 Pluie 72 h',rnTxt,wl],
+  ...(win.sn>=0.5?[['❄ Neige 72 h',snTxt,wl]]:[]),
   ['☀ Jour',range(hi)],['☾ Nuit',range(lo)],
   ...days.filter(d=>d.forte_pluie&&Date.parse(d.forte_pluie.heure)<end).slice(0,1).map(d=>['⛈ Averse',(d.forte_pluie.orage?'orage':'forte pluie')+' '+fmtDay(Date.parse(d.forte_pluie.heure))+' vers '+hhmm(d.forte_pluie.heure)]),
   ['💨 Vent',gust.length?'rafales jusqu’à '+Math.round(Math.max(...gust))+' km/h':'—'],
-  ['⏱ Sec',hours.length?'≈ '+dry+' h sans pluie sur '+hours.length+(first?' · première pluie '+fmtDay(first)+' vers '+hhmm(new Date(first).toISOString()):''):'—']];
- const rows=days.map(d=>{const k=d.date,mm=med(dayRain[k]||[]);return '<li><span>'+esc(dayLabel(d.date))+'</span><span class="ico">'+symbol(d.risks)+'</span><b>'+n(Math.round(d.high_mean))+'° / '+n(Math.round(d.low_mean))+'°</b><span>'+(mm!=null?n(Math.round(mm*10)/10)+' mm':'—')+(d.pop?' @ '+d.pop.value+' %':'')+'</span></li>'}).join('');
- const text='Prochaines 72 h (Saint-Prosper)\n'+lines.map(([a,b])=>a.replace(/^\S+ /,'')+' : '+b).join('\n')+'\n'+days.map(d=>dayLabel(d.date)+' : '+n(d.high_mean)+'° / '+n(d.low_mean)+'°'+(d.pop?', '+d.pop.value+' %':'')).join('\n');
- return {html:'<div class="sum72"><div class="sum72-head"><b>Prochaines 72 h</b><button type="button" class="ghost copy72">Copier</button></div><dl>'+lines.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl><ul>'+rows+'</ul><small class="muted">Médiane de '+runs.length+' modèles (fourchette entre parenthèses) · probabilité : la plus haute des sources.</small></div>',text};
+  ['⏱ Sec',hrs.length?'≈ '+dry+' h sans précipitation sur '+hrs.length+(first?' · première précipitation '+fmtDay(first)+' vers '+hhmm(new Date(first).toISOString()):''):'—']];
+ const rowsH=days.map(d=>{const k=d.date,mm=dayRain[k];return '<li><span>'+esc(dayLabel(d.date))+'</span><span class="ico">'+symbol(d.risks)+'</span><b>'+n(Math.round(d.high_mean))+'° / '+n(Math.round(d.low_mean))+'°</b><span>'+(mm!=null?n(r1(mm))+' mm':'—')+(d.pop?' @ '+d.pop.value+' %':'')+'</span></li>'}).join('');
+ const text='Prochaines 72 h (Saint-Prosper)\n'+lines.map(([a,b,w])=>a.replace(/^\S+ /,'')+(w?' ('+w+')':'')+' : '+b).join('\n')+'\n'+days.map(d=>dayLabel(d.date)+' : '+n(d.high_mean)+'° / '+n(d.low_mean)+'°'+(d.pop?', '+d.pop.value+' %':'')).join('\n');
+ return {html:'<div class="sum72"><div class="sum72-head"><b>Prochaines 72 h</b><button type="button" class="ghost copy72">Copier</button></div><dl>'+lines.map(([a,b,w])=>'<div><dt>'+a+'</dt><dd>'+b+(w?'<small class="q-range">'+esc(w)+'</small>':'')+'</dd></div>').join('')+'</dl><ul>'+rowsH+'</ul><small class="muted">Neige et pluie : médiane de '+win.nmax+' modèles pondérée par leur fiabilité, heure par heure, additionnée de '+esc(wl)+' (fourchette entre parenthèses; même série que le plan et l’aperçu). Pluie par jour : 0 h–24 h. Probabilité : la plus haute des sources.</small></div>',text};
 }
 function chantiers(){
  // Planification des chantiers (excavation et pavage) : pluie prévue jour par jour (médiane des modèles),
  // heures sèches de jour, et état du sol d'après la pluie des jours précédents (indice qui s'assèche de 15 % par jour).
  const P=$('chantier-panel');if(!P)return;
  const tz='America/Toronto',key=t=>new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(t),hourOf=t=>+new Intl.DateTimeFormat('en-CA',{timeZone:tz,hour:'numeric',hourCycle:'h23'}).format(t);
- const today=key(Date.now()),ok=(state.models||[]).filter(m=>m.status==='ok'&&(m.hours||[]).some(h=>h.precip_mm!=null));
- // Pluie pondérée par la fiabilité mesurée de chaque modèle pour la pluie (confiance_pluie, recalculée par le robot).
- // Heures sèches : sans NBM ni MétéoMédia, dont les tranches de 6 h réparties sur chaque heure transformeraient une averse en 6 h de pluie.
- const dayModel={},hourVals={},PAR_TRANCHES=['nbm','mm'],wq=(pairs,q=.5)=>{const s=pairs.filter(p=>p[1]>0).sort((a,b)=>a[0]-b[0]);if(!s.length)return null;const tot=s.reduce((a,p)=>a+p[1],0);let c=0;for(const [v,w] of s){c+=w;if(c>=tot*q-1e-9)return v}return s.at(-1)[0]};
- for(const m of ok){const w=m.confiance_pluie?.poids??1,per={};for(const h of m.hours){const t=Date.parse(h.time),k=key(t);if(k<today)continue;const e=per[k]=per[k]||{mm:0,n:0};e.mm+=h.precip_mm||0;e.n++;if(!PAR_TRANCHES.includes(m.id))(hourVals[h.time]=hourVals[h.time]||[]).push([h.precip_mm||0,w])}
-  for(const k in per)if(per[k].n>=18||(k===today&&per[k].n>=3))(dayModel[k]=dayModel[k]||[]).push([per[k].mm,w])}
- const dry={},seen={};for(const [t,v] of Object.entries(hourVals)){if(v.length<2)continue;const ts=Date.parse(t),hr=hourOf(ts);if(hr<7||hr>=18||ts<Date.now()-3600e3)continue;const k=key(ts);seen[k]=(seen[k]||0)+1;if(wq(v)<0.1)dry[k]=(dry[k]||0)+1}
+ // Pluie du jour = somme, de 0 h à 24 h (jour local), de la série canonique (médiane des modèles pondérée par leur fiabilité
+ // mesurée pour la pluie, heure par heure) : mêmes chiffres que le résumé 72 h.
+ // Heures sèches : médiane des seuls modèles à pas horaire (rain_h_mm) : NBM et MétéoMédia, par tranches de 6 h, transformeraient une averse en 6 h de pluie.
+ const today=key(Date.now()),dayRain={},dayN={},dry={},seen={};
+ for(const r of series()){const k=key(r.t);if(k<today)continue;
+  if(r.rn!=null){dayRain[k]=(dayRain[k]||0)+r.rn;dayN[k]=(dayN[k]||0)+1}
+  if(r.rh!=null){const hr=hourOf(r.t);if(hr>=7&&hr<18&&r.t>=Date.now()-HR){seen[k]=(seen[k]||0)+1;if(r.rh<0.1)dry[k]=(dry[k]||0)+1}}}
+ const dayMm=k=>dayN[k]>=18||(k===today&&dayN[k]>=3)?dayRain[k]:null;
  // Pluie observée : relevé Climat Québec de Saint-Prosper si publié, sinon pluviomètre automatique le plus proche.
  const obs={};for(const [d,v] of Object.entries(state.pluie_obs||{}))if(v.h>=18)obs[d]=v.mm;
  for(const r of state.climate?.records||[])if(r.rain_mm!=null)obs[r.date]=r.rain_mm+(r.snow_cm&&r.tmax!=null&&r.tmax>2?r.snow_cm:0);
@@ -184,7 +208,7 @@ const G=state.gel_sol&&state.gel_sol.gel_m!=null?state.gel_sol:null,proj=Object.
  // Gel du sol : indice de gel cumulé (degrés-jours sous 0 °C, qui se perd au dégel).
  let FI=0;for(const r of (state.climate?.records||[]).slice(-21))if(r.tmax!=null&&r.tmin!=null)FI=Math.max(0,FI*0.9-(r.tmax+r.tmin)/2);
  let prevLow=null;
- for(const d of days){const mm=dayModel[d.date]?wq(dayModel[d.date]):null,pop=d.pop?.value??null,hi=d.high_mean,soil=S;
+ for(const d of days){const mm=dayMm(d.date),pop=d.pop?.value??null,hi=d.high_mean,soil=S;
   if(hi!=null&&d.low_mean!=null)FI=Math.max(0,FI*0.9-(hi+d.low_mean)/2);
   const gp=gelDay(d.date),rain=mm??0,dh=seen[d.date]?dry[d.date]||0:null,frozen=gp!=null?gp>=0.3:FI>=15;
   let exc=rain>=10||soil>=40||(rain>=5&&(pop??0)>=70)?['À éviter','red']:rain<3&&(pop??0)<50&&soil<20?['Bon','green']:['Moyen','amber'];
@@ -202,7 +226,7 @@ const G=state.gel_sol&&state.gel_sol.gel_m!=null?state.gel_sol:null,proj=Object.
  const list=a=>a.length?a.map(d=>dayLabel(d.date).replace(/ \S+\.?$/,'')).join(', '):'aucun';
  $('chantier-best').innerHTML=(anyPave?'<b>Bons jours pour paver :</b> '+esc(list(goodPave)):'<b>Pavage :</b> usine d’asphalte fermée (ouverte de la mi-mai à la mi-novembre)')+'<br><b>Bons jours pour l’excavation :</b> '+esc(list(goodExc))+(sugar?'<br><b>Bonnes coulées (érablière) :</b> '+esc(list(goodSap)):'')+(G?'<span class="gel-card"><b>Gel dans le sol</b> (MTQ '+esc(G.station)+', '+esc(dateOnly(G.date))+') : <strong>'+(G.gel_m>0?cm(G.gel_m):'aucun')+'</strong>'+(G.degel_m>0?' · dégelé sur '+cm(G.degel_m)+' en surface':'')+(G.normale_m!=null?' · normale à cette date '+cm(G.normale_m):'')+((G.projection||[]).length?' · dans '+G.projection.length+' jours ≈ '+cm(G.projection[G.projection.length-1].gel_m):'')+(G.hiver_passe_max_m!=null?' · hiver passé : '+n(G.hiver_passe_max_m)+' m au plus creux':'')+(G.max_moyen_m!=null?' (moyenne '+n(G.max_moyen_m)+' m)':'')+(G.status==='stale'?' · données non mises à jour':'')+'</span>':'');
 if(EQ){const g=$('chantier-best').querySelector('.gel-card');$('chantier-best').innerHTML=g?g.outerHTML:''}
- $('chantier-note').textContent='Pluie : médiane des modèles pondérée par leur fiabilité mesurée pour la pluie @ probabilité la plus haute des sources. Heures sèches : heures de 7 h à 18 h sans pluie selon la médiane pondérée des modèles heure par heure (NBM et MétéoMédia, donnés par tranches de 6 h, n’y comptent pas). Foudre : menace d’éclairs prévue par le modèle HRRR (à confirmer par Environnement Canada). Sol : pluie des 14 derniers jours (Climat Québec ou pluviomètre le plus proche) qui sèche d’environ 15 % par jour, plus la pluie prévue. Pavage « Bon » : moins de 0,5 mm, moins de 40 %, 10 °C et plus, 8 h sèches et sol pas détrempé. Excavation « Bon » : moins de 3 mm, moins de 50 % et sol sec. Gel dans le sol : sonde du MTQ sous la chaussée déneigée de Saint-Georges (≈ 2 jours de décalage), prolongée avec les températures prévues; sous un terrain enneigé, le gel est moins creux. « Sol gelé » à 30 cm et plus. Forte pluie : début de 1,5 mm/h ou 4 mm en 3 h (médiane des modèles) ou orage annoncé par Environnement Canada. Érable (15 févr. au 30 avril) : « Bonne » coulée = nuit à -2 °C ou moins puis jour entre 3 et 10 °C; « Possible » = gel la nuit et dégel le jour hors de ces valeurs; « Nuit douce » = pas de gel, la coulée s’arrête. Les jours éloignés (en pâle) sont une tendance.';
+ $('chantier-note').textContent='Pluie : cumul de 0 h à 24 h de chaque jour, médiane des modèles pondérée par leur fiabilité mesurée pour la pluie, heure par heure (même série que le résumé 72 h et l’aperçu) @ probabilité la plus haute des sources. Heures sèches : heures de 7 h à 18 h sans pluie selon la médiane pondérée des modèles heure par heure (NBM et MétéoMédia, donnés par tranches de 6 h, n’y comptent pas). Foudre : menace d’éclairs prévue par le modèle HRRR (à confirmer par Environnement Canada). Sol : pluie des 14 derniers jours (Climat Québec ou pluviomètre le plus proche) qui sèche d’environ 15 % par jour, plus la pluie prévue. Pavage « Bon » : moins de 0,5 mm, moins de 40 %, 10 °C et plus, 8 h sèches et sol pas détrempé. Excavation « Bon » : moins de 3 mm, moins de 50 % et sol sec. Gel dans le sol : sonde du MTQ sous la chaussée déneigée de Saint-Georges (≈ 2 jours de décalage), prolongée avec les températures prévues; sous un terrain enneigé, le gel est moins creux. « Sol gelé » à 30 cm et plus. Forte pluie : début de 1,5 mm/h ou 4 mm en 3 h (médiane des modèles) ou orage annoncé par Environnement Canada. Érable (15 févr. au 30 avril) : « Bonne » coulée = nuit à -2 °C ou moins puis jour entre 3 et 10 °C; « Possible » = gel la nuit et dégel le jour hors de ces valeurs; « Nuit douce » = pas de gel, la coulée s’arrête. Les jours éloignés (en pâle) sont une tendance.';
  return {pave:anyPave?list(goodPave):null,exc:list(goodExc),sap:sugar?list(goodSap):null};
 }
 function sapDays(){
@@ -532,11 +556,11 @@ function renderPlan(){
   const go=p.statut!=='sous_seuil',tag=p.statut==='sortie'?'SORTIE PRÉVUE':p.statut==='possible'?'SORTIE POSSIBLE':'SOUS LE SEUIL';
   let html='<div class="plan-card '+(p.statut==='sortie'?'go':p.statut==='possible'?'maybe':'calm')+'"><div class="plan-top"><span class="tag '+(p.statut==='sortie'?'amber':'')+'">'+tag+'</span><span class="muted">'+(p.probabilite!=null?'Probabilité de sortie <b>'+p.probabilite+' %</b>'+(p.probabilite_detail?' ('+[['modeles','modèles'],['ensemble','ensemble européen'],['nbm','NBM']].filter(([k])=>p.probabilite_detail[k]!=null).map(([k,l])=>l+' '+p.probabilite_detail[k]+' %').join(' · ')+')':'')+' · ':'')+'Confiance '+esc(p.confiance.toLowerCase())+' · '+p.modeles+' modèle'+(p.modeles>1?'s':'')+'</span></div>';
   if(go){html+='<h3>'+esc(dayOf(p.depart))+'</h3><div class="plan-times"><div><label>Départ</label><strong>'+hhmm(p.depart)+'</strong></div>'+(p.echeance?'<div><label>Propre pour</label><strong>'+hhmm(p.echeance)+'</strong></div>':'<div><label>Fin de tournée</label><strong>≈ '+hhmm(p.fin_tournee)+'</strong></div>')+'<div><label>Fin de la tempête</label><strong>≈ '+hhmm(p.fin)+'</strong></div>'+(p.final?'<div><label>'+finalLbl(p.final)+'</label><strong>'+hhmm(p.final.heure)+'</strong></div>':'')+'</div>';
-   html+='<ul class="plan-facts"><li>'+n(p.plan_config_seuil||state.plan_config?.seuil_cm||2)+' cm atteints vers <b>'+hhmm(p.seuil_atteint||p.seuil_fourchette[0])+'</b>'+esc(between(p.seuil_fourchette[0],p.seuil_fourchette[1]))+'</li><li>Neige de l’épisode : <b>≈ '+n(p.total_cm)+' cm</b> (probable entre '+n(p.fourchette_cm[0])+' et '+n(p.fourchette_cm[1])+' cm), du '+esc(dayOf(p.debut))+' '+hhmm(p.debut)+' au '+(dayOf(p.fin)===dayOf(p.debut)?'':esc(dayOf(p.fin))+' ')+hhmm(p.fin)+'</li>'+(p.ensemble?'<li>Ensemble européen (51 versions du modèle) : <b>'+(p.ensemble.prob_2cm??p.ensemble.prob_5cm)+' %</b> de chances de '+(p.ensemble.prob_2cm!=null?2:5)+' cm ou plus ce jour-là · médiane '+n(p.ensemble.p50_cm)+' cm, de '+n(p.ensemble.p10_cm)+' à '+n(p.ensemble.p90_cm)+' cm (10–90 %)'+heightOdds(p.ensemble)+'</li>':'')+(p.fiables?.length?'<li>Selon les modèles, du plus fiable au moins fiable : '+p.fiables.map(r=>esc(r.nom.split(' (')[0].split(' ·')[0])+' <b>'+n(r.cm)+' cm</b>'+(r.statut==='mesurée'?'':' <span class="muted">('+esc(r.statut)+')</span>')).join(' · ')+'</li>':'')+'<li>Tournée de <b>'+n(p.duree_h)+' h</b> par machine'+(p.neige_a_echeance_cm!=null?' pour ≈ '+n(p.neige_a_echeance_cm)+' cm tombés à l’échéance':'')+'</li>'+(p.final?'<li>'+(p.final.type==='reprise_matin'?'Passage rapide en fin de journée, puis reprise le lendemain matin (propre pour '+hhmm(p.final.echeance)+')':p.final.type==='deuxieme_tournee'?'2e tournée complète':'Nettoyage final')+' : ≈ '+n(p.final.neige_cm)+' cm tombés après '+(p.final.type==='reprise_matin'?'le passage du soir':'le départ')+(p.final.duree_h?' · '+n(p.final.duree_h)+' h':'')+'</li>':'<li>Pas de nettoyage final prévu : la neige cesse avant ou peu après le départ.</li>')+'</ul>';}
+   html+='<ul class="plan-facts"><li>'+n(p.plan_config_seuil||state.plan_config?.seuil_cm||2)+' cm atteints vers <b>'+hhmm(p.seuil_atteint||p.seuil_fourchette[0])+'</b>'+esc(between(p.seuil_fourchette[0],p.seuil_fourchette[1]))+'</li><li>Neige de l’épisode : <b>≈ '+n(planCm(p))+' cm</b> · '+esc(planLbl(p))+' (probable entre '+n(p.fourchette_cm[0])+' et '+n(p.fourchette_cm[1])+' cm; somme heure par heure, comme l’aperçu et le résumé 72 h)</li>'+(p.ensemble?'<li>Ensemble européen (51 versions du modèle) : <b>'+(p.ensemble.prob_2cm??p.ensemble.prob_5cm)+' %</b> de chances de '+(p.ensemble.prob_2cm!=null?2:5)+' cm ou plus ce jour-là · médiane '+n(p.ensemble.p50_cm)+' cm, de '+n(p.ensemble.p10_cm)+' à '+n(p.ensemble.p90_cm)+' cm (10–90 %)'+heightOdds(p.ensemble)+'</li>':'')+(p.fiables?.length?'<li>Selon les modèles, du plus fiable au moins fiable : '+p.fiables.map(r=>esc(r.nom.split(' (')[0].split(' ·')[0])+' <b>'+n(r.cm)+' cm</b>'+(r.statut==='mesurée'?'':' <span class="muted">('+esc(r.statut)+')</span>')).join(' · ')+'</li>':'')+'<li>Tournée de <b>'+n(p.duree_h)+' h</b> par machine'+(p.neige_a_echeance_cm!=null?' pour ≈ '+n(p.neige_a_echeance_cm)+' cm tombés à l’échéance':'')+'</li>'+(p.final?'<li>'+(p.final.type==='reprise_matin'?'Passage rapide en fin de journée, puis reprise le lendemain matin (propre pour '+hhmm(p.final.echeance)+')':p.final.type==='deuxieme_tournee'?'2e tournée complète':'Nettoyage final')+' : ≈ '+n(p.final.neige_cm)+' cm tombés après '+(p.final.type==='reprise_matin'?'le passage du soir':'le départ')+(p.final.duree_h?' · '+n(p.final.duree_h)+' h':'')+'</li>':'<li>Pas de nettoyage final prévu : la neige cesse avant ou peu après le départ.</li>')+'</ul>';}
   else html+='<p>'+esc(p.resume)+'</p>';
   if(p.notes?.length)html+='<ul class="plan-notes">'+p.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   return html+'</div>'}).join('');
- const hours=(state.hourly_snow||[]).filter(h=>Date.parse(h.time)+3600000>Date.now()).slice(0,48);
+ const hours=series().filter(r=>r.sn!=null&&r.t+HR>Date.now()).slice(0,48).map(r=>({time:new Date(r.t).toISOString(),snow_cm:r.sn,lo:r.lo??r.sn,hi:r.hi??r.sn,n:r.n}));
  if(!hours.length){$('timeline').innerHTML='<p class="muted">Aucune série horaire disponible.</p>';return}
  const max=Math.max(1,...hours.map(h=>h.hi)),marks={};
  for(const p of plans){if(p.depart)marks[new Date(p.depart).setMinutes(0,0,0)]='Départ';if(p.final)marks[new Date(p.final.heure).setMinutes(0,0,0)]=finalLbl(p.final)}
@@ -626,22 +650,27 @@ function renderTransport(){
 // Aperçu rapide (haut de l'onglet Déneigement) : conditions actuelles, plan, radar, neige heure par heure, routes, 5 jours.
 // Prévisions jour (6 h-18 h) et nuit (18 h-6 h) : médianes des modèles pondérées par leur fiabilité mesurée
 // (neige : confiance, pluie : confiance_pluie); probabilité : MétéoMédia et Environnement Canada par période.
-function halves(){const tz='America/Toronto',key=t=>new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(t),hr=t=>+new Intl.DateTimeFormat('en-CA',{timeZone:tz,hour:'numeric',hourCycle:'h23'}).format(t);
- const slot=t=>{const u=t-6*3600e3;return key(u)+'|'+(hr(u)<12?'jour':'nuit')},acc={},now=Date.now();
+function halves(){const tz=TZQ,key=t=>new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(t),hr=t=>+new Intl.DateTimeFormat('en-CA',{timeZone:tz,hour:'numeric',hourCycle:'h23'}).format(t);
+ // Jour = 6 h-18 h, nuit = 18 h-6 h (la nuit porte la date de son soir). Neige et pluie : somme de la série canonique (3 h couvertes au moins);
+ // le bloc en cours ne compte que les heures à venir. Températures : médiane des modèles.
+ const slot=t=>{const u=t-6*HR;return key(u)+'|'+(hr(u)<12?'jour':'nuit')},acc={},now=Date.now();
  const wmed=a=>{a=a.filter(p=>p[0]!=null&&p[1]>0).sort((x,y)=>x[0]-y[0]);const tot=a.reduce((t,p)=>t+p[1],0);let c=0;for(const [v,w] of a){c+=w;if(c>=tot/2-1e-9)return v}return null};
- for(const m of state.models||[]){if(m.status!=='ok')continue;const per={},hasP=(m.hours||[]).some(h=>h.precip_mm!=null);
-  for(const h of m.hours||[]){const t=Date.parse(h.time);if(t<now-3600e3)continue;const k=slot(t),e=per[k]=per[k]||{hi:-99,lo:99,sn:0,rn:0,n:0};
-   if(h.temp!=null){e.hi=Math.max(e.hi,h.temp);e.lo=Math.min(e.lo,h.temp)}e.sn+=h.snow_cm||0;e.rn+=h.snow_cm>0?0:h.precip_mm||0;e.n++}
-  for(const k in per){const e=per[k];if(e.n<3)continue;const x=acc[k]=acc[k]||{hi:[],lo:[],sn:[],rn:[],pop:[],txt:[]};
-   if(e.hi>-99){x.hi.push([e.hi,1]);x.lo.push([e.lo,1])}x.sn.push([e.sn,m.confiance?.poids??1]);if(hasP)x.rn.push([e.rn,m.confiance_pluie?.poids??1])}}
+ const mk=()=>({hi:[],lo:[],sn:[],rn:[],pop:[],txt:[]});
+ for(const m of state.models||[]){if(m.status!=='ok')continue;const per={};
+  for(const h of m.hours||[]){const t=Date.parse(h.time);if(t<now-HR)continue;const k=slot(t),e=per[k]=per[k]||{hi:-99,lo:99,n:0};
+   if(h.temp!=null){e.hi=Math.max(e.hi,h.temp);e.lo=Math.min(e.lo,h.temp)}e.n++}
+  for(const k in per){const e=per[k];if(e.n<3)continue;const x=acc[k]=acc[k]||mk();
+   if(e.hi>-99){x.hi.push([e.hi,1]);x.lo.push([e.lo,1])}}}
+ const ser={};for(const r of series()){if(r.t<now-HR)continue;const k=slot(r.t),e=ser[k]=ser[k]||{sn:0,rn:0,hs:0,hr:0};acc[k]=acc[k]||mk();
+  if(r.sn!=null){e.sn+=r.sn;e.hs++}if(r.rn!=null){e.rn+=r.rn;e.hr++}}
  const pct=v=>v==null?null:parseFloat(String(v));
  for(const s of state.sources||[])for(const p of s.periods||[]){const v=pct(p.pop);let k;
   if(p.start_h!=null){const t=Date.parse(p.date+'T'+String(p.start_h).padStart(2,'0')+':00:00-05:00');k=slot(t+3600e3)}
   else k=p.date+'|'+(/soir|nuit/i.test(p.label)?'nuit':'jour');
-  const x=acc[k]=acc[k]||{hi:[],lo:[],sn:[],rn:[],pop:[],txt:[]};if(v!=null&&!isNaN(v))x.pop.push(v);if(p.text)x.txt[s.id==='eccc'?'unshift':'push'](p.text)}
+  const x=acc[k]=acc[k]||mk();if(v!=null&&!isNaN(v))x.pop.push(v);if(p.text)x.txt[s.id==='eccc'?'unshift':'push'](p.text)}
  // Probabilité précise (au pour cent) : NBM sur 12 h, 7 h-19 h et 19 h-7 h; sinon MétéoMédia / Environnement Canada (par 10 %).
  const nbmPop={};for(const w of state.pop12?.fenetres||[])nbmPop[slot(Date.parse(w.debut)+3600e3)]=w.pop;
- const out={};for(const k in acc){const x=acc[k];out[k]={hi:wmed(x.hi),lo:wmed(x.lo),sn:wmed(x.sn),rn:wmed(x.rn),pop:nbmPop[k]??(x.pop.length?Math.round(Math.max(...x.pop)):null),txt:x.txt[0]||''}}
+ const out={};for(const k in acc){const x=acc[k],e=ser[k];out[k]={hi:wmed(x.hi),lo:wmed(x.lo),sn:e&&e.hs>=3?e.sn:null,rn:e&&e.hr>=3?e.rn:null,pop:nbmPop[k]??(x.pop.length?Math.round(Math.max(...x.pop)):null),txt:x.txt[0]||''}}
  return out}
 const MOON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8a16 16 0 1 0 12 26A14 14 0 0 1 30 8z" fill="#FFD166"/></svg>';
 const finalLbl=f=>f.type==='reprise_matin'?'Reprise le matin':f.type==='deuxieme_tournee'?'2e tournée':'Nettoyage final';
@@ -685,11 +714,11 @@ function hourlyPrecip(){
   }
  }
  const median=v=>{if(!v.length)return null;v.sort((a,b)=>a-b);const i=Math.floor(v.length/2);return v.length%2?v[i]:(v[i-1]+v[i])/2};
- const snow=new Map((state.hourly_snow||[]).map(h=>[Date.parse(h.time),h.snow_cm]));
+ const ser=new Map(series().map(r=>[r.t,r]));
  const ec=new Map(((state.sources||[]).find(x=>x.id==='eccc')?.hourly||[]).map(h=>[Math.floor(Date.parse(h.time)/3600e3),h]));
  return [...by].sort((a,b)=>a[0]-b[0]).filter(([t])=>t+3600000>Date.now()).map(([t,a])=>{
   const e=ec.get(Math.floor(t/3600e3));
-  const sn=snow.get(t)??median(a.snow),rn=median(a.rain),wet=rn!=null&&rn>=0.05,white=sn!=null&&sn>=0.05;
+  const sr=ser.get(t),sn=sr?.sn??null,rn=sr?.rn??null,wet=rn!=null&&rn>=0.05,white=sn!=null&&sn>=0.05;
   return {time:new Date(t).toISOString(),snow:sn,rain:rn,temp:Number.isFinite(e?.temp)?e.temp:median(a.temp),pop:Number.isFinite(e?.pop)?e.pop:null,wind:Number.isFinite(e?.wind)?e.wind:null,gust:Number.isFinite(e?.gust)?e.gust:null,type:a.ice?'Verglas possible':a.mixed||(wet&&white)?'Pluie / neige possible':white?'Neige':wet?'Pluie':a.unknown||rn==null||sn==null?'Indéterminé':'Aucune précipitation'};
  });
 }
@@ -710,9 +739,9 @@ function renderQuick(){
  // Plan de sortie
  const p=(state.plan||[]).find(x=>x.statut==='sortie'||x.statut==='possible');
  if(p&&EQ){const go=p.statut==='sortie',d=new Intl.DateTimeFormat('fr-CA',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Toronto'}).format(new Date(p.depart));
-  $('q-plan').innerHTML='<div class="section-heading"><h2>Sortie de déneigement</h2><span class="tag '+(go?'amber':'')+'">'+(go?'Sortie prévue':'Sortie possible')+'</span></div><div class="q-big q-day-only">'+esc(d)+'</div><div class="q-big-sub">L’heure de départ est confirmée par le responsable.</div><div class="q-figs"><div><strong>≈ '+n(p.total_cm)+' cm</strong><span>Neige prévue</span><small class="q-range">probable entre '+n(p.fourchette_cm[0])+' et '+n(p.fourchette_cm[1])+' cm</small></div>'+(p.probabilite!=null?'<div><strong>'+p.probabilite+' %</strong><span>Probabilité de sortie</span></div>':'')+'</div>'+heightOdds(p.ensemble);
+  $('q-plan').innerHTML='<div class="section-heading"><h2>Sortie de déneigement</h2><span class="tag '+(go?'amber':'')+'">'+(go?'Sortie prévue':'Sortie possible')+'</span></div><div class="q-big q-day-only">'+esc(d)+'</div><div class="q-big-sub">L’heure de départ est confirmée par le responsable.</div><div class="q-figs"><div><strong>≈ '+n(planCm(p))+' cm</strong><span>Neige prévue</span><small class="q-range">probable entre '+n(p.fourchette_cm[0])+' et '+n(p.fourchette_cm[1])+' cm</small><small class="q-range">'+esc(planLbl(p))+'</small></div>'+(p.probabilite!=null?'<div><strong>'+p.probabilite+' %</strong><span>Probabilité de sortie</span></div>':'')+'</div>'+heightOdds(p.ensemble);
  }else if(p){const go=p.statut==='sortie';
-  $('q-plan').innerHTML='<div class="section-heading"><h2>Plan de sortie</h2><span class="tag '+(go?'amber':'')+'">'+(go?'Sortie prévue':'Sortie possible')+'</span></div><div class="q-big">'+hhmm(p.depart)+'</div><div class="q-big-sub">'+(p.mode==='soir'?'Passage rapide en fin de journée':'Départ estimé')+' · '+esc(dayOf(p.depart))+(p.final?.type==='reprise_matin'?' · reprise le lendemain '+hhmm(p.final.heure):'')+'</div><div class="q-figs"><div><strong>≈ '+n(p.total_cm)+' cm</strong><span>Neige prévue</span><small class="q-range">probable entre '+n(p.fourchette_cm[0])+' et '+n(p.fourchette_cm[1])+' cm</small></div>'+(p.probabilite!=null?'<div><strong>'+p.probabilite+' %</strong><span>Probabilité de sortie</span></div>':'<div><strong>'+n(state.plan_config?.seuil_cm||2)+' cm</strong><span>Seuil au sol</span></div>')+'<div><strong>'+(p.echeance?hhmm(p.echeance):'≈ '+hhmm(p.fin_tournee))+'</strong><span>'+(p.echeance?'Commercial prêt':'Fin de tournée')+'</span></div></div>'+heightOdds(p.ensemble)+'<div class="q-actions"><button class="linkish" data-open="plan">Plan détaillé ↗</button>'+opButton(localDay(p.depart),'sortie')+'</div>';
+  $('q-plan').innerHTML='<div class="section-heading"><h2>Plan de sortie</h2><span class="tag '+(go?'amber':'')+'">'+(go?'Sortie prévue':'Sortie possible')+'</span></div><div class="q-big">'+hhmm(p.depart)+'</div><div class="q-big-sub">'+(p.mode==='soir'?'Passage rapide en fin de journée':'Départ estimé')+' · '+esc(dayOf(p.depart))+(p.final?.type==='reprise_matin'?' · reprise le lendemain '+hhmm(p.final.heure):'')+'</div><div class="q-figs"><div><strong>≈ '+n(planCm(p))+' cm</strong><span>Neige prévue</span><small class="q-range">probable entre '+n(p.fourchette_cm[0])+' et '+n(p.fourchette_cm[1])+' cm</small><small class="q-range">'+esc(planLbl(p))+'</small></div>'+(p.probabilite!=null?'<div><strong>'+p.probabilite+' %</strong><span>Probabilité de sortie</span></div>':'<div><strong>'+n(state.plan_config?.seuil_cm||2)+' cm</strong><span>Seuil au sol</span></div>')+'<div><strong>'+(p.echeance?hhmm(p.echeance):'≈ '+hhmm(p.fin_tournee))+'</strong><span>'+(p.echeance?'Commercial prêt':'Fin de tournée')+'</span></div></div>'+heightOdds(p.ensemble)+'<div class="q-actions"><button class="linkish" data-open="plan">Plan détaillé ↗</button>'+opButton(localDay(p.depart),'sortie')+'</div>';
  }else $('q-plan').innerHTML='<div class="section-heading"><h2>Plan de sortie</h2><span class="tag green">Aucune sortie</span></div><div class="q-big q-calm">—</div><div class="q-big-sub">Aucune sortie prévue dans les 72 prochaines heures</div>'+(EQ?'':'<button class="linkish" data-open="plan">Plan détaillé ↗</button>');
  // Neige heure par heure, 12 prochaines heures
  const hsAll=hourlyPrecip(),hs=hsAll.slice(0,hourlyAll?72:24);
@@ -726,7 +755,7 @@ function renderQuick(){
  const hrL=t=>+new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',hourCycle:'h23'}).format(t),epSlots=new Set(epandOn().map(it=>{if(!it.depart)return (it.jour||'')+'|jour';const u=Date.parse(it.depart)-6*3600e3;return localDay(u)+'|'+(hrL(u)<12?'jour':'nuit')}));
  const H=halves(),hcell=(d,h)=>{const x=H[d.date+'|'+h];if(!x)return '<div class="q-half past"><em>'+(h==='jour'?'Jour':'Nuit')+'</em><span class="muted">—</span></div>';
   const sn=x.sn??0,rn=x.rn??0,t=h==='jour'?x.hi:x.lo,ico=sn>=0.5&&rn>=0.5?ICONS.mix:sn>=0.5?ICONS.snow:rn>=0.5?ICONS.rain:(()=>{const r=x.txt?riskOf(x.txt):(x.pop??0)>=50?'Nuage':'Soleil';return r==='Soleil'?(h==='nuit'?MOON:ICONS.sun):symbol([r])})();
-  const q=sn>=0.5?'❄ '+n(Math.round(sn*2)/2)+' cm':rn>=0.5?n(Math.round(rn))+' mm':'';
+  const q=sn>=0.5?'❄ '+n(r1(sn))+' cm':rn>=0.5?n(r1(rn))+' mm':'';
   return '<div class="q-half"><em>'+(h==='jour'?'Jour':'Nuit')+'</em><span class="q-ico">'+ico+'</span><strong>'+n(r0(t))+'°</strong><small class="pop">💧 '+(x.pop!=null?x.pop+' %':'—')+'</small><small class="q-qty">'+(q||'&nbsp;')+'</small>'+(epSlots.has(d.date+'|'+h)?FLAG_EP:'')+'</div>'};
  $('q-days').innerHTML=(state.consensus||[]).slice(0,5).map(d=>'<div class="q-day"><b>'+esc(new Intl.DateTimeFormat('fr-CA',{timeZone:'America/Toronto',weekday:'short',day:'numeric'}).format(new Date(d.date+'T12:00:00-05:00')))+'</b>'+hcell(d,'jour')+hcell(d,'nuit')+'</div>').join('');
  // Épandage : verglas confirmé, ou pluie / fonte puis regel (scripts/epandage.py)

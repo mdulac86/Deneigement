@@ -796,7 +796,10 @@ def forecast_plan(sources, days, previous=None):
         p['probabilite'], p['probabilite_detail'] = planner.probability(
             p, hours, {k: v['poids'] for k, v in table.items()}, ensemble.get('jours', []), (nbm_m or {}).get('tranches', []), cfg)
     planner.apply_probability(plan, cfg)
-    return {'confiance': table, 'confiance_pluie': table_pluie, 'ensemble': ensemble, 'precip_probability': pop, 'models': models, 'hourly_snow': serial_hours([{k: h[k] for k in ('time', 'snow_cm', 'lo', 'hi', 'n')} for h in hours]),
+    # Série canonique : la même pour le plan, le résumé 72 h, les blocs jour/nuit, les chantiers et l'heure par heure.
+    masked = planner.mask_series(hours, cfg, NOW.astimezone(TZ))
+    serie = planner.precip_series(masked, planner.hourly_rain(ok, TZ, {k: v['poids'] for k, v in table_pluie.items()}))
+    return {'hourly_precip': serie, 'confiance': table, 'confiance_pluie': table_pluie, 'ensemble': ensemble, 'precip_probability': pop, 'models': models, 'hourly_snow': serial_hours([{k: h[k] for k in ('time', 'snow_cm', 'lo', 'hi', 'n')} for h in masked]),  # ancien format, même série
             'plan': plan, 'plan_config': cfg, 'neige_depuis_nettoyage_cm': round(carry, 1)}
 
 _POP12 = []
