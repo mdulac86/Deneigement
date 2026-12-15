@@ -86,11 +86,12 @@ function render(){
   const label=hasOfficial?'ALERTE OFFICIELLE':ice||mixed||snow||threshold?'VIGILANCE · PROCHAINES 72 H':'ÉTAT DES PRÉVISIONS';
   const watch=ice||mixed||snow||threshold;
   $('status-line').className='status-line '+(hasOfficial?'alert':watch?'watch':'calm');
+  $('alert-box').innerHTML=hasOfficial?alertCards(state.official_alerts.items):'';
   $('status-line').innerHTML='<span class="tag '+(hasOfficial?'red':watch?'amber':'green')+'">'+(hasOfficial?'Alerte':watch?'À surveiller':'Calme')+'</span><span>'+esc(title)+'</span>';
   $('updated-at').textContent='Mis à jour à '+hhmm(state.updated_at);
   renderSeasonNotice();
   try{renderQuick()}catch(err){console.warn('aperçu',err)}
-  $('status').className='signal '+(hasOfficial?'alert':ice||mixed||snow||threshold?'watch':'calm');$('status').innerHTML='<div><span class="tag '+(hasOfficial?'':ice||mixed||snow||threshold?'amber':'green')+'">'+label+'</span><h2>'+title+'</h2><p>Seuil opérationnel : '+S+' cm de nouvelle neige prévue. '+(threshold?'Les cm annoncés concernent la neige tombée; le seuil réel au sol reste à vérifier.':'Les quantités comparables ne permettent pas de confirmer l’atteinte des '+S+' cm au sol.')+'</p></div>';
+  $('status').className='signal '+(hasOfficial?'alert':ice||mixed||snow||threshold?'watch':'calm');$('status').innerHTML='<div><span class="tag '+(hasOfficial?'':ice||mixed||snow||threshold?'amber':'green')+'">'+label+'</span><h2>'+title+'</h2><p>Seuil opérationnel : '+S+' cm de nouvelle neige prévue. '+(threshold?'Les cm annoncés concernent la neige tombée; le seuil réel au sol reste à vérifier.':'Les quantités comparables ne permettent pas de confirmer l’atteinte des '+S+' cm au sol.')+'</p>'+(hasOfficial?alertCards(state.official_alerts.items):'')+'</div>';
   let ch=null;try{ch=chantiers()}catch(err){console.warn('chantiers',err)}
   try{const sm=summary72();if(ch&&!EQ)sm.text+=(ch.pave?'\nPaver : '+ch.pave:'')+'\nExcavation : '+ch.exc;
    $('status').insertAdjacentHTML('beforeend',sm.html);$('status-chantier').innerHTML=sm.html;
@@ -110,12 +111,28 @@ function renderComparison(){
   for(const source of state.sources.filter(working)){const row=d.sources.find(x=>x.source===source.id);html+='<div class="compare-row"><div class="source-name"><a href="'+esc(source.url)+'" target="_blank" rel="noopener">'+esc(source.name)+' ↗</a><small>'+(!row||stale(source)?'Hors consensus':'Consultée '+local(source.fetched_at,{month:undefined,day:undefined}))+'</small></div><div>'+esc(row?.risk||'Données indisponibles')+'<small>'+n(row?.high)+'° / '+n(row?.low)+'°</small></div><div class="qty">'+displayQty(row)+'<small>neige</small></div></div>'}
   $('compare').innerHTML=html;
 }
+// Alerte officielle ECCC : titre, validité, première phrase et texte complet (objets bruts : alert_name_fr, alert_text_fr,
+// publication_datetime, expiration_datetime, event_end_datetime; sinon on parcourt headline / description / text, y compris {fr:…}).
+function alertCards(items){
+ return (items||[]).map(a=>{
+  const strings=[];(function walk(o){if(!o||typeof o!=='object')return;for(const [k,v]of Object.entries(o)){if(['headline','description','event','text','textSummary'].includes(k)){if(typeof v==='string')strings.push(v);else if(v?.fr)strings.push(v.fr)}else if(typeof v==='object')walk(v)}})(a);
+  const str=k=>typeof a?.[k]==='string'?a[k].trim():'';
+  const title=str('alert_name_fr')||str('alert_short_name_fr')||strings[0]||'Alerte officielle',
+   text=str('alert_text_fr')||strings.filter(x=>x!==title).join('\n\n'),
+   lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  let first=lines[0]||'';const m=first.match(/^(.+?[.!?])(\s|$)/);if(m)first=m[1];
+  const quand=lines.find((x,i)=>i>0&&/^Quand\s*:/i.test(x));if(quand&&!/^Quand/i.test(first))first+=' · '+quand;
+  const pub=a?.publication_datetime,end=a?.event_end_datetime||a?.expiration_datetime,where=str('feature_name_fr');
+  const when=[pub?'Émis '+local(pub):'',end?'valide jusqu’au '+local(end):'',where].filter(Boolean).join(' · ');
+  const more=text&&lines.length>1||text.length>first.length+2;
+  return '<div class="alert-box"><h3>'+esc(title)+'</h3>'+(when?'<span class="al-when">'+esc(when)+'</span>':'')+(first?'<p class="al-first">'+esc(first)+'</p>':'')+(more?'<details><summary>Lire l’alerte complète</summary><p class="al-full">'+esc(text)+'</p></details>':'')+'</div>'}).join('');
+}
 function renderOfficial(){
  const s=state.sources.find(s=>s.id==='eccc');
  let html='';
  if(state.official_alerts?.status!=='ok')html+='<p class="official-alert">État des alertes officielles non vérifié.</p>';
  else if(!state.official_alerts.items.length)html+='<p class="muted">Aucune alerte officielle retournée pour les coordonnées lors de la collecte.</p>';
- else for(const a of state.official_alerts.items){let strings=[];function walk(o){if(!o||typeof o!=='object')return;for(const [k,v]of Object.entries(o)){if(['headline','description','event','text','textSummary'].includes(k)){if(typeof v==='string')strings.push(v);else if(v?.fr)strings.push(v.fr)}else if(typeof v==='object')walk(v)}}walk(a);html+='<div class="official-alert">'+esc(strings.slice(0,3).join(' · ')||'Alerte officielle : consulter Environnement Canada')+'</div>'}
+ else html+=alertCards(state.official_alerts.items);
  html+='<p class="footnote">Émis : '+local(s?.issued_at)+' · '+esc(s?.region||'secteur de Saint-Georges')+'</p>';
  const periods=(s?.periods||[]).filter(p=>p.date>=state.consensus[0].date).slice(0,7);
  html+=periods.map((p,i)=>'<details '+(i<3?'open':'')+'><summary>'+esc(p.label)+' · '+esc(p.risk)+'</summary><p>'+esc(p.text)+'</p></details>').join('');
@@ -677,19 +694,39 @@ const finalLbl=f=>f.type==='reprise_matin'?'Reprise le matin':f.type==='deuxieme
 // Conditions actuelles (coin du haut) : lues directement chez Environnement Canada par le téléphone,
 // toutes les 15 min (observation horaire de Beauceville), sans attendre le robot; sinon, données du robot.
 const ECCC_NOW='https://api.weather.gc.ca/collections/citypageweather-realtime/items/qc-b6?f=json';
-function paintNow(cur,h0,obs){
- const v=x=>x?.value?.fr??x?.value?.en??x?.value??null,temp=v(cur.temperature),chill=v(cur.windChill),wind=v(cur.wind?.speed);
- const c=x=>typeof x==='string'?x:x?.fr||x?.en||'',cond=c(cur.condition)||c(h0?.condition);
- nowWx={temp,cond};$('now-temp').textContent=temp==null?'—':(Math.round(temp)+0)+' °C';$('now-cond').textContent=cond||'—';
- $('now-extra').textContent=[chill!=null&&chill<temp-1?'ressenti '+Math.round(chill)+' °C':'',wind!=null?'vent '+Math.round(wind)+' km/h':'',obs?'observé à '+hhmm(obs):''].filter(Boolean).join(' · ');
+const nowVal=x=>{const r=x?.value?.fr??x?.value?.en??x?.value??(typeof x==='number'?x:null);return Number.isFinite(+r)&&r!==null&&r!==''?+r:null};
+const nowTxt=x=>typeof x==='string'?x:x?.fr||x?.en||'';
+// Affiche la température actuelle : jamais un « — » nu si une valeur existe (observation, sinon station du robot, sinon prévision).
+function showNow({temp,cond,chill,wind,note}){
+ nowWx={temp,cond:cond||''};
+ $('now-temp').textContent=temp==null?'—':(Math.round(temp)+0)+' °C';$('now-cond').textContent=cond||'—';
+ $('now-extra').textContent=[chill!=null&&temp!=null&&chill<temp-1?'ressenti '+Math.round(chill)+' °C':'',wind!=null?'vent '+Math.round(wind)+' km/h':'',note||''].filter(Boolean).join(' · ');
  $('now-icon').innerHTML=cond?symbol([riskOf(cond)]):'';
+}
+function paintNow(cur,h0,obs){
+ const temp=nowVal(cur.temperature);
+ showNow({temp,cond:nowTxt(cur.condition)||nowTxt(h0?.condition),chill:nowVal(cur.windChill),wind:nowVal(cur.wind?.speed),note:obs?'observé '+hhmm(obs):''});
+}
+// Repli quand l'observation directe échoue : 1) conditions ECCC du robot, 2) dernière observation d'une station (SWOB),
+// 3) première heure de la prévision (étiquetée « prévu »).
+function paintFallback(){
+ const e=(state?.sources||[]).find(s=>s.id==='eccc'&&s.status==='ok'),hs=e?.hourly||[],now=Date.now();
+ const h0=hs.find(h=>Date.parse(h.time)<=now&&Date.parse(h.time)+3600e3>now)||hs.find(h=>Date.parse(h.time)>now)||hs[0];
+ const cur=e?.current||{},cc=nowTxt(cur.condition)||nowTxt(h0?.condition);
+ if(nowVal(cur.temperature)!=null){const ts=nowTxt(cur.timestamp)||e.fetched_at;return showNow({temp:nowVal(cur.temperature),cond:cc,chill:nowVal(cur.windChill),wind:nowVal(cur.wind?.speed),note:'observé '+hhmm(ts)})}
+ const obs=(state?.snow_depth?.stations||[]).map(st=>({st,l:st.latest||(st.series||[]).filter(x=>x.temp!=null).at(-1)})).filter(({l})=>l&&Number.isFinite(l.temp)&&Date.parse(l.time)<=now+36e5&&now-Date.parse(l.time)<=8*36e5)
+  .sort((a,b)=>Date.parse(b.l.time)-Date.parse(a.l.time)||(a.st.km??1e9)-(b.st.km??1e9))[0];
+ if(obs)return showNow({temp:obs.l.temp,cond:cc,note:'observé '+hhmm(obs.l.time)+' · '+obs.st.name});
+ let t=Number.isFinite(h0?.temp)?h0.temp:null;
+ if(t==null){try{t=hourlyPrecip().find(h=>h.temp!=null)?.temp??null}catch(_){}}
+ showNow({temp:t,cond:cc,note:t!=null?'prévu':''});
 }
 async function liveNow(){
  try{const r=await fetch(ECCC_NOW,{cache:'no-store'});if(!r.ok)throw 0;const p=(await r.json()).properties||{},cur=p.currentConditions||{};
   const now=Date.now(),hs=p.hourlyForecastGroup?.hourlyForecasts||[],h0=hs.find(h=>Date.parse(h.timestamp)+3600e3>now)||hs[0];
   const obs=cur.timestamp?.fr||cur.timestamp?.en||cur.timestamp;
-  if(cur.temperature==null)throw 0;liveNow.ok=true;paintNow(cur,h0,obs);try{initMini()}catch(_){}
- }catch(_){/* hors ligne : on garde les données du robot */}
+  if(nowVal(cur.temperature)==null)throw 0;liveNow.ok=true;paintNow(cur,h0,obs);try{initMini()}catch(_){}
+ }catch(_){/* hors ligne : on garde les données du robot */if(state&&!liveNow.ok)try{paintFallback()}catch(_){}}
 }
 liveNow();setInterval(liveNow,15*60e3);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')liveNow()});
@@ -729,13 +766,25 @@ const FLAG_EP='<span class="flag-ep" title="Épandage à prévoir">🧂</span>';
 const dayShort=v=>new Intl.DateTimeFormat('fr-CA',{timeZone:'America/Toronto',weekday:'short',day:'numeric'}).format(new Date(v));
 function precipRows(hours){
  const eh=new Set(EQ?[]:epandOn().filter(it=>it.depart).map(it=>Math.floor(Date.parse(it.depart)/3600e3)));
- return '<div class="precip-hours">'+hours.map(h=>{const fl=eh.has(Math.floor(Date.parse(h.time)/3600e3));
-  return '<div class="precip-hour"><b>'+esc(dayShort(h.time))+' '+hhmm(h.time)+'</b><span class="ph-type">'+esc(h.type)+(fl?' '+FLAG_EP:'')+'</span><span class="ph-t">'+(h.temp==null?'—':n(Math.round(h.temp))+' °C')+'</span><span class="ph-p">💧 '+(h.pop==null?'—':n(h.pop)+' %')+'</span><span class="ph-s">❄ '+(h.snow==null?'—':n(h.snow)+' cm')+'</span><span class="ph-r">'+(h.rain==null?'—':n(h.rain)+' mm')+'</span>'+(h.wind!=null?'<span class="ph-w">💨 '+n(h.wind)+(h.gust!=null?'/'+n(h.gust):'')+' km/h</span>':'')+'</div>'}).join('')+'</div>';
+ const isDry=h=>h.type==='Aucune précipitation'&&!eh.has(Math.floor(Date.parse(h.time)/3600e3));
+ const one=h=>{const fl=eh.has(Math.floor(Date.parse(h.time)/3600e3));
+  return '<div class="precip-hour"><b>'+esc(dayShort(h.time))+' '+hhmm(h.time)+'</b><span class="ph-type">'+esc(h.type)+(fl?' '+FLAG_EP:'')+'</span><span class="ph-t">'+(h.temp==null?'—':n(Math.round(h.temp))+' °C')+'</span><span class="ph-p">💧 '+(h.pop==null?'—':n(h.pop)+' %')+'</span><span class="ph-s">❄ '+(h.snow==null?'—':n(h.snow)+' cm')+'</span><span class="ph-r">'+(h.rain==null?'—':n(h.rain)+' mm')+'</span>'+(h.wind!=null?'<span class="ph-w">💨 '+n(h.wind)+(h.gust!=null?'/'+n(h.gust):'')+' km/h</span>':'')+'</div>'};
+ // Séries de 3 heures sèches consécutives et plus : une seule ligne compacte (heures, « sec », min à max).
+ const out=[];
+ for(let i=0;i<hours.length;){
+  let j=i;
+  if(isDry(hours[i])){while(j+1<hours.length&&isDry(hours[j+1])&&Date.parse(hours[j+1].time)-Date.parse(hours[j].time)===36e5)j++}
+  if(j-i+1>=3){const run=hours.slice(i,j+1),ts=run.map(h=>h.temp).filter(x=>x!=null).map(x=>Math.round(x)+0),a=run[0],z=run[run.length-1];
+   const t=ts.length?Math.min(...ts)===Math.max(...ts)?n(Math.min(...ts))+' °C':n(Math.min(...ts))+' à '+n(Math.max(...ts))+' °C':'';
+   out.push('<div class="precip-hour dry-run"><b>'+esc(dayShort(a.time))+' '+hhmm(a.time).replace(/ 00$/,'')+' → '+(dayShort(a.time)===dayShort(z.time)?'':esc(dayShort(z.time))+' ')+hhmm(z.time).replace(/ 00$/,'')+'</b><span class="ph-type">sec · '+run.length+' h</span>'+(t?'<span class="ph-t">'+t+'</span>':'')+'</div>');i=j+1}
+  else{out.push(one(hours[i]));i++}
+ }
+ return '<div class="precip-hours">'+out.join('')+'</div>';
 }
 
 function renderQuick(){
  const e=state.sources.find(s=>s.id==='eccc'&&s.status==='ok');
- if(!liveNow.ok)paintNow(e?.current||{},(e?.hourly||[])[0]);
+ if(!liveNow.ok)paintFallback();
  // Plan de sortie
  const p=(state.plan||[]).find(x=>x.statut==='sortie'||x.statut==='possible');
  if(p&&EQ){const go=p.statut==='sortie',d=new Intl.DateTimeFormat('fr-CA',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Toronto'}).format(new Date(p.depart));
@@ -846,3 +895,21 @@ function renderOpsLog(){const box=$('ops-log');if(!box||EQ||!state)return;
   +'<p class="footnote">« ✓ Fait » sur une sortie ou un épandage annoncé, ou + Ajouter pour une opération que l’app n’avait pas vue. Le verglas confirmé s’ajoute aux jours de verglas de Mon hiver (la station ne mesure pas la pluie verglaçante). Enregistré par le robot à son prochain passage; visible tout de suite sur ce téléphone.</p>'}
 
 document.addEventListener('click',e=>{if(!e.target.closest('#q-hourly-more'))return;hourlyAll=!hourlyAll;try{sessionStorage.setItem('deneigement-hourly-all',hourlyAll?'1':'0')}catch(_){}if(state)renderQuick()});
+
+// Indice de défilement des tableaux larges : fondu (classes sc-l / sc-r) + courte phrase sous le tableau.
+function hintScroll(){
+ document.querySelectorAll('.table-scroll').forEach(el=>{
+  if(el.offsetParent===null)return;
+  const max=el.scrollWidth-el.clientWidth;
+  el.classList.toggle('sc-r',max>2&&el.scrollLeft<max-2);el.classList.toggle('sc-l',max>2&&el.scrollLeft>2);
+  if(max>2&&!el.nextElementSibling?.classList.contains('scroll-hint'))el.insertAdjacentHTML('afterend','<p class="scroll-hint">Glisse le tableau vers la gauche pour voir la suite →</p>');
+ });
+}
+{let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(hintScroll)};
+ document.addEventListener('scroll',e=>{if(e.target.classList?.contains('table-scroll'))later()},true);
+ addEventListener('resize',later);addEventListener('load',later);
+ new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});}
+
+// Hauteur réelle de la barre du bas (zone sûre comprise) : le bas de la page lui laisse exactement cette place.
+{const nav=document.getElementById('nav');if(nav){const fit=()=>{if(nav.classList.contains('open')||getComputedStyle(nav).position!=='fixed')return;document.documentElement.style.setProperty('--nav-h',Math.ceil(nav.getBoundingClientRect().height)+'px')};
+ try{new ResizeObserver(fit).observe(nav)}catch(_){}addEventListener('resize',fit);fit()}}
