@@ -82,6 +82,36 @@ class EcmwfTests(unittest.TestCase):
         self.assertEqual(d['membres'], 51)
         self.assertEqual(d['prob_5cm'], round(100 * 26 / 51))
         self.assertEqual(d['p50_cm'], 5.0)
+        # membre n = n/5 cm : >= 10 cm -> n >= 50 (1 membre); >= 15 cm -> 0; >= 25 cm -> 0
+        self.assertEqual(d['prob_10cm'], round(100 * 1 / 51))
+        self.assertEqual(d['prob_15cm'], 0)
+        self.assertEqual(d['prob_25cm'], 0)
+
+    def test_ensemble_high_thresholds(self):
+        # membre n donne n cm : >= 10 -> 41 membres, >= 15 -> 36, >= 25 -> 26.
+        def idx(url):
+            return [{'param': 'sf', 'number': str(n), '_offset': 0, '_length': 1} for n in range(51)]
+
+        def field(url, entry, lat, lon):
+            step = int(re.search(r'-(\d+)h-', url)[1])
+            return int(entry['number']) / 1000 * (step - 6) / 24
+        with patch.object(ecmwf, 'latest_run', return_value=(RUN, 'x')), \
+             patch.object(ecmwf.grib, 'ecmwf_index', side_effect=idx), patch.object(ecmwf.grib, 'field', side_effect=field):
+            d = ecmwf.ensemble(46.2, -70.5, RUN, TZ)['jours'][0]
+        self.assertEqual(d['prob_10cm'], round(100 * 41 / 51))
+        self.assertEqual(d['prob_15cm'], round(100 * 36 / 51))
+        self.assertEqual(d['prob_25cm'], round(100 * 26 / 51))
+
+    def test_cached_recomputes_old_ensemble_without_new_keys(self):
+        old = {'run': RUN.isoformat(), 'result': {'run': RUN.isoformat(), 'jours': [{'date': '2026-11-11', 'prob_5cm': 3}]}}
+        new = {'run': RUN.isoformat(), 'jours': [{'date': '2026-11-11', 'prob_5cm': 3, 'prob_25cm': 0}]}
+        cache = {'ens': old}
+        with patch.object(ecmwf, 'latest_run', return_value=(RUN, 'x')):
+            r, fresh = ecmwf.cached(cache, 'ens', RUN, lambda: new)
+            self.assertTrue(fresh)
+            self.assertEqual(r, new)
+            r, fresh = ecmwf.cached(cache, 'ens', RUN, lambda: self.fail('cache attendu'))
+            self.assertFalse(fresh)
 
 
 if __name__ == '__main__':

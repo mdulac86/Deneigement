@@ -131,6 +131,7 @@ def ensemble(lat, lon, now, tz):
         q = statistics.quantiles(snow, n=10)
         result.append({'date': str(day), 'membres': len(snow), 'prob_5cm': round(100 * sum(s >= SEUIL for s in snow) / len(snow)),
                        'prob_2cm': round(100 * sum(s >= 2 for s in snow) / len(snow)),
+                       **{f'prob_{t}cm': round(100 * sum(s >= t for s in snow) / len(snow)) for t in (10, 15, 25)},
                        'p10_cm': round(q[0], 1), 'p50_cm': round(statistics.median(snow), 1), 'p90_cm': round(q[-1], 1)})
     if not result:
         raise ValueError('Ensemble ECMWF illisible')
@@ -151,7 +152,9 @@ def cached(cache, key, now, fn):
         run = None
     hit = cache.get(key)
     short = key in ('ifs', 'aifs') and hit and len(hit.get('result', {}).get('hours', [])) < 300  # ancien cache de 72 h
-    if hit and run and hit.get('run') == run.isoformat() and not short:
+    # ancien cache de l'ensemble sans les seuils 10/15/25 cm : on recalcule
+    old_ens = key == 'ens' and hit and any('prob_25cm' not in d for d in (hit.get('result') or {}).get('jours', []))
+    if hit and run and hit.get('run') == run.isoformat() and not short and not old_ens:
         return hit['result'], False
     result = fn()
     cache[key] = {'run': result.get('run'), 'result': result}
