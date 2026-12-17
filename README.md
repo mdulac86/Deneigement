@@ -184,6 +184,12 @@ l'hiver 2025-2026 (workflow « Base historique », relancé en modifiant
 et ajoute, jour après jour, toutes les sources archivées par le robot. Résultat dans
 l'onglet Sources.
 
+## Journal des opérations
+
+Dans la version administrateur, « Fait » ou « Ajouter » conserve la confirmation sur le téléphone. Dans Mon hiver → Journal des opérations, « Transmettre via GitHub » ouvre une demande préremplie (jusqu'à dix opérations). Confirmer sa création avec le compte propriétaire du dépôt. Le robot vérifie l'auteur, applique le lot de manière idempotente et publie le site sans recalculer la météo pour une demande de journal. Après publication, la demande est fermée; l'application retire uniquement les opérations dont le reçu publié correspond à leur identifiant. Les confirmations non reçues restent sur le téléphone. Les anciennes confirmations en attente sont migrées automatiquement.
+
+Le dépôt est public : les dates, types, statuts et produits du journal le sont aussi. Aucun jeton n'est stocké dans le navigateur. Ce transport remplace ntfy pour les opérations (les inscriptions aux notifications sont un mécanisme distinct).
+
 ## Plan de sortie (modèles horaires)
 
 Le robot interroge aussi des modèles numériques gratuits, libres pour un usage

@@ -2,9 +2,8 @@
 
 - Le robot archive chaque passage les sorties et épandages qu'il annonce (« prévus »), pour qu'on puisse
   les confirmer après coup même quand ils ne sont plus dans les prévisions.
-- Le bouton « ✓ Fait » de l'app (version complète seulement) envoie la confirmation dans une boîte aux
-  lettres (canal ntfy, même principe que les inscriptions aux notifications); le robot la récupère à
-  chaque passage (ntfy garde 12 h, le robot passe au moins aux 6 h) et l'écrit dans data/operations.json.
+- Les confirmations de l’app sont transmises via GitHub par le compte propriétaire et appliquées
+  par scripts/journal_github.py. Les anciens messages ntfy ne sont plus utilisés en production.
 - Mon hiver compte les épandages confirmés, et ajoute les jours de verglas confirmés à ceux que la
   station laisse deviner (pluie + gel), car la station ne mesure pas la pluie verglaçante.
 Fonctions pures, testées dans tests/test_operations.py.
@@ -84,6 +83,9 @@ def prune(log, today):
     cut = str(today - dt.timedelta(days=KEEP_DAYS))
     for part in ('prevus', 'confirmes', 'refuses'):
         log[part] = {k: v for k, v in (log.get(part) or {}).items() if v['date'] >= cut}
+    for part in ('recus', 'actions_github'):
+        if part in log:
+            log[part] = {k: v for k, v in (log.get(part) or {}).items() if v['date'] >= cut}
     return log
 
 
@@ -92,10 +94,12 @@ def run(path, weather, now, tz, get=None):
         log = json.loads(path.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         log = {}
-    try:
-        merge(log, poll(get), now)
-    except Exception as e:  # boîte aux lettres injoignable : on réessaie au prochain passage
-        print('opérations (ntfy) :', e)
+    # Ancien transport (injecté seulement dans les tests ou lors d'un import explicite).
+    if get is not None:
+        try:
+            merge(log, poll(get), now)
+        except Exception as e:
+            print('opérations (ntfy) :', e)
     archive(log, weather, tz)
     prune(log, now.astimezone(tz).date())
     log['mis_a_jour'] = now.isoformat()

@@ -64,6 +64,7 @@ function renderSeasonNotice(){
 }
 
 function render(){
+  reconcileOps();
   const age=(Date.now()-Date.parse(state.updated_at))/3600000;
   const maxAge=state.tempete?.active?3:8;
   $('error').hidden=age<=maxAge;
@@ -861,9 +862,8 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=
 window.addEventListener('appinstalled',()=>{const b=$('install-btn');if(b)b.hidden=true});
 document.addEventListener('click',async e=>{if(e.target.id!=='install-btn'||!installEvt)return;installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;e.target.hidden=true});
 
-// Journal des opérations : bouton « ✓ Fait » (version complète) -> boîte aux lettres ntfy -> robot -> data/operations.json.
-// La confirmation s'affiche tout de suite sur ce téléphone (mémoire locale) en attendant le prochain passage du robot.
-const OPS_TOPIC='https://ntfy.sh/dulac-deneigement-operations-6ba217',OP_LBL={epandage:'Épandage',sortie:'Sortie de déneigement',verglas:'Verglas observé'};
+// Journal des opérations : brouillons locaux + dépôt authentifié par GitHub.
+const OPS_ISSUE='https://github.com/mdulac86/Deneigement/issues/new',OPS_TITLE='Journal déneigement (app)',OP_LBL={epandage:'Épandage',sortie:'Sortie de déneigement',verglas:'Verglas observé'};
 const localDay=v=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto'}).format(v?new Date(v):new Date());
 function opsLocal(){try{return JSON.parse(localStorage.getItem('ops-local')||'{}')}catch(_){return{}}}
 function opsMerged(){const o=state?.operations||{},m={};
@@ -873,80 +873,57 @@ function opsMerged(){const o=state?.operations||{},m={};
  for(const [k,v] of Object.entries(opsLocal())){if(v.t<=up)continue;const [date,type]=k.split(':');if(v.action==='annule')delete m[k];else m[k]={date,type,produit:v.produit||null,etat:v.action}}
  return m}
 const opState=(date,type)=>opsMerged()[date+':'+type]?.etat||null;
-function opButton(date,type,extra=''){if(opsQueue[date+':'+type])return '<span class="tag amber">En attente d’envoi</span>';const s=opState(date,type);
+function opButton(date,type,extra=''){if(opsQueue[date+':'+type])return '<button class="op-btn" data-op-journal>À transmettre via GitHub</button>';const s=opState(date,type);
  return s==='confirme'?'<span class="tag green op-done">Fait ✓</span>':s==='refuse'?'<span class="tag op-done">Pas fait</span>':'<button class="op-btn" data-op="confirme" data-type="'+type+'" data-date="'+date+'"'+extra+'>✓ Fait</button>'}
-// Une confirmation non transmise reste dans la file locale, distincte du journal partagé.
 const OPS_PENDING_KEY='ops-pending-v1';
 let opsQueue={};try{opsQueue=JSON.parse(localStorage.getItem(OPS_PENDING_KEY)||'{}')||{}}catch(_){}
-let opsSync=null,opsError='',opsStorageOK=true;
+let opsStorageOK=true;
 function saveOpsQueue(){try{localStorage.setItem(OPS_PENDING_KEY,JSON.stringify(opsQueue));opsStorageOK=true}catch(_){opsStorageOK=false}}
+function newOpId(){return typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2)}
+function migrateOpsQueue(){if(EQ)return;let changed=false;
+ for(const v of Object.values(opsQueue))if(!v.id){v.id=newOpId();changed=true}
+ if(changed)saveOpsQueue()
+}
+migrateOpsQueue();
 function queueOp(action,type,date,extra={}){
- const key=date+':'+type;
- opsQueue[key]={action,type,date,produit:extra.produit||null,t:Date.now()};
- saveOpsQueue();
+ const key=date+':'+type;opsQueue[key]={action,type,date,produit:(extra.produit||'').slice(0,40)||null,t:Date.now(),id:newOpId()};saveOpsQueue();
 }
-function opsErrorText(status){
- if(status===429)return 'Service saturé (429)';
- if(status===401||status===403)return 'Service d’enregistrement refusé ('+status+')';
- return status?'Service d’enregistrement indisponible (HTTP '+status+')':navigator.onLine===false?'Connexion hors ligne':'Service d’enregistrement injoignable';
+function reconcileOps(){if(EQ)return;
+ const receipts=state?.operations?.recus||{};let changed=false;
+ for(const [key,v] of Object.entries(opsQueue)){const r=receipts[v.id];
+  if(r&&r.date===v.date&&r.type===v.type&&r.action===v.action){delete opsQueue[key];changed=true}}
+ if(changed)saveOpsQueue()
 }
-async function postOp(v){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
- try{const r=await fetch(OPS_TOPIC,{method:'POST',body:JSON.stringify({action:v.action,type:v.type,date:v.date,produit:v.produit}),signal:ctrl.signal});
-  if(!r.ok){opsError=opsErrorText(r.status);return false}
-  return true
- }catch(_){opsError=opsErrorText();return false}finally{clearTimeout(timer)}
-}
-function flushOps(){
- if(EQ)return Promise.resolve(false);
- if(opsSync)return opsSync;
- opsSync=(async()=>{
-  while(Object.keys(opsQueue).length){
-   const [key,v]=Object.entries(opsQueue)[0];
-   if(!await postOp(v))return false;
-   const l=opsLocal();l[key]={action:v.action,t:Date.now(),produit:v.produit};
-   try{localStorage.setItem('ops-local',JSON.stringify(l))}catch(_){}
-   if(opsQueue[key]===v){delete opsQueue[key];saveOpsQueue()}
-  }
-  opsError='';return true
- })().finally(()=>{opsSync=null});
- return opsSync
+function opsIssueUrl(){
+ const operations=Object.values(opsQueue).slice(0,10).map(({id,date,type,action,produit})=>({id,date,type,action,produit}));
+ return OPS_ISSUE+'?'+new URLSearchParams({title:OPS_TITLE,body:JSON.stringify({version:1,operations})}).toString();
 }
 function renderOpsViews(){if(state){renderQuick();renderSeason();renderOpsLog()}}
-async function retryOps(manual=false){
- if(EQ||!Object.keys(opsQueue).length)return;
- const ok=await flushOps();renderOpsViews();
- if(manual&&!ok)alert(opsError+'. '+(opsStorageOK?'Confirmation conservée sur ce téléphone, nouvel essai automatique.':'Le stockage local est indisponible : garde l’application ouverte et réessaie.'));
-}
-async function sendOp(action,type,date,extra={}){
- queueOp(action,type,date,extra);
- if(extra.verglas&&action==='confirme')queueOp('confirme','verglas',date);
- await retryOps(true);
+function sendOp(action,type,date,extra={}){
+ if(EQ)return;
+ queueOp(action,type,date,extra);if(extra.verglas&&action==='confirme')queueOp('confirme','verglas',date);
+ renderOpsViews();
+ if(!opsStorageOK)alert('Le stockage local est indisponible. Garde cette page ouverte et transmets les opérations via GitHub.');
 }
 if(!EQ){
- window.addEventListener('online',()=>retryOps());
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryOps()});
- setInterval(()=>{if(!document.hidden)retryOps()},120000);
- setTimeout(()=>retryOps(),1500);
+ window.addEventListener('online',()=>{if(Object.keys(opsQueue).length)load()});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-op-journal]')){tab('winter');$('ops-log')?.scrollIntoView({behavior:'smooth',block:'start'})}});
+ document.addEventListener('click',async e=>{const b=e.target.closest('#op-retry');if(!b)return;b.disabled=true;try{await load()}finally{b.disabled=false}});
 }
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-op]');if(!b||EQ)return;
- const {op,type,date,produit,verglas}=b.dataset;b.disabled=true;
- await sendOp(op,type,date,{produit,verglas:verglas==='1'});
- b.disabled=false;renderOpsViews()});
-document.addEventListener('click',async e=>{if(e.target.id!=='op-add'||EQ)return;const d=$('op-date').value,t=$('op-type').value;if(!d)return;
- e.target.disabled=true;await sendOp('confirme',t,d,t==='epandage'?{produit:state?.epandage_config?.produit||''}:{});e.target.disabled=false;renderOpsViews()});
-document.addEventListener('click',async e=>{const b=e.target.closest('#op-retry');if(!b||EQ)return;b.disabled=true;await retryOps(true);b.disabled=false});
-function renderOpsLog(){const box=$('ops-log');if(!box||EQ||!state)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(!b||EQ)return;
+ const {op,type,date,produit,verglas}=b.dataset;sendOp(op,type,date,{produit,verglas:verglas==='1'})});
+document.addEventListener('click',e=>{if(e.target.id!=='op-add'||EQ)return;const d=$('op-date').value,t=$('op-type').value;if(d)sendOp('confirme',t,d,t==='epandage'?{produit:state?.epandage_config?.produit||''}:{})});
+function renderOpsLog(){const box=$('ops-log');if(!box||EQ||!state)return;reconcileOps();
  const today=localDay(),from=localDay(Date.now()-14*86400e3),m=opsMerged(),start=state.climate?.start||'0000';
  const todo=Object.values(state.operations?.prevus||{}).filter(p=>p.date<=today&&p.date>=from&&!m[p.date+':'+p.type]).sort((a,b)=>b.date.localeCompare(a.date));
  const done=Object.values(m).filter(v=>v.etat==='confirme'&&v.date>=start).sort((a,b)=>b.date.localeCompare(a.date));
  const cnt=t=>done.filter(v=>v.type===t).length,dl=d=>esc(dayOf(d+'T12:00:00'));
  box.innerHTML='<div class="section-heading"><h3>Journal des opérations</h3><span class="tag">'+cnt('epandage')+' épandage'+(cnt('epandage')>1?'s':'')+' · '+cnt('sortie')+' sortie'+(cnt('sortie')>1?'s':'')+' · '+cnt('verglas')+' verglas</span></div>'
-  +(Object.keys(opsQueue).length?'<div role="status"><p class="muted">'+esc(opsError||'Synchronisation en attente')+' · '+(opsStorageOK?'Conservé sur ce téléphone':'Stockage local indisponible')+'</p><ul class="ops-list">'+Object.values(opsQueue).map(v=>'<li><span><b>'+dl(v.date)+'</b> · '+OP_LBL[v.type]+' · '+({confirme:'Fait',refuse:'Pas fait',annule:'Annulation'}[v.action])+'</span><span class="tag amber">À envoyer</span></li>').join('')+'</ul><button class="op-btn" id="op-retry">Réessayer l’envoi</button></div>':'')
+  +(Object.keys(opsQueue).length?'<div role="status"><p class="muted"><b>'+Object.keys(opsQueue).length+' opération(s) à transmettre ou en attente de publication.</b> '+(opsStorageOK?'Conservé sur ce téléphone.':'Stockage local indisponible.')+'</p><ul class="ops-list">'+Object.values(opsQueue).map(v=>'<li><span><b>'+dl(v.date)+'</b> · '+OP_LBL[v.type]+' · '+({confirme:'Fait',refuse:'Pas fait',annule:'Annulation'}[v.action])+'</span><span class="tag amber">En attente</span></li>').join('')+'</ul><p class="footnote">Ouvre GitHub, connecte-toi au compte propriétaire si nécessaire, puis touche « Submit new issue » (ou « Create »). Les dates, types, statuts et produits sont publics dans ce dépôt. Reviens ici après la publication.</p><div class="ops-add"><a class="btn-map" href="'+esc(opsIssueUrl())+'" target="_blank" rel="noopener noreferrer">Transmettre via GitHub'+(Object.keys(opsQueue).length>10?' (10 premières)':'')+'</a><button class="op-btn" id="op-retry">Actualiser le journal</button></div></div>':'')
   +(todo.length?'<p class="muted">Annoncé par l’app, à confirmer :</p><ul class="ops-list">'+todo.map(p=>'<li><span><b>'+dl(p.date)+'</b> · '+OP_LBL[p.type]+(p.probabilite!=null?' ('+p.probabilite+' %)':'')+(p.produit?' · '+esc(p.produit):'')+'</span><span>'+opButton(p.date,p.type,(p.verglas?' data-verglas="1"':'')+(p.produit?' data-produit="'+esc(p.produit)+'"':''))+' <button class="op-btn op-no" data-op="refuse" data-type="'+p.type+'" data-date="'+p.date+'">✗ Pas fait</button></span></li>').join('')+'</ul>':'')
   +'<div class="ops-add"><input type="date" id="op-date" max="'+today+'" value="'+today+'" aria-label="Date"><select id="op-type" aria-label="Opération"><option value="epandage">Épandage</option><option value="verglas">Verglas observé</option><option value="sortie">Sortie de déneigement</option></select><button class="op-btn" id="op-add">+ Ajouter</button></div>'
   +(done.length?'<ul class="ops-list">'+done.slice(0,12).map(v=>'<li><span><b>'+dl(v.date)+'</b> · '+OP_LBL[v.type]+(v.produit?' · '+esc(v.produit):'')+'</span><button class="linkish op-no" data-op="annule" data-type="'+v.type+'" data-date="'+v.date+'">annuler</button></li>').join('')+'</ul>':'<p class="muted">Aucune opération confirmée cet hiver.</p>')
-  +'<p class="footnote">« ✓ Fait » sur une sortie ou un épandage annoncé, ou + Ajouter pour une opération que l’app n’avait pas vue. Le verglas confirmé s’ajoute aux jours de verglas de Mon hiver (la station ne mesure pas la pluie verglaçante). Après envoi, le robot l’inscrit au prochain passage. Les confirmations en attente restent sur ce téléphone et sont renvoyées automatiquement.</p>'}
+  +'<p class="footnote">« ✓ Fait » sur une sortie ou un épandage annoncé, ou + Ajouter pour une opération que l’app n’avait pas vue. Le verglas confirmé s’ajoute aux jours de verglas de Mon hiver (la station ne mesure pas la pluie verglaçante). Les confirmations sont conservées sur ce téléphone jusqu’à leur publication. Transmets le lot via GitHub puis actualise le journal.</p>'}
 
 document.addEventListener('click',e=>{if(!e.target.closest('#q-hourly-more'))return;hourlyAll=!hourlyAll;try{sessionStorage.setItem('deneigement-hourly-all',hourlyAll?'1':'0')}catch(_){}if(state)renderQuick()});
 

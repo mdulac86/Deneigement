@@ -5,34 +5,45 @@ on:
     # passage rapide les autres heures seulement si une tempête est en vue (data/weather.json -> tempete).
     - cron: '5 * * * *'
   workflow_dispatch:
+  issues:
+    types: [opened]
   push:
     branches: [main]
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 concurrency:
-  group: meteo-production
+  group: ${{ github.event_name == 'issues' && (github.actor != github.repository_owner || github.event.issue.title != 'Journal déneigement (app)') && format('ignored-{0}', github.run_id) || 'meteo-production' }}
   cancel-in-progress: false
 jobs:
   schedule:
+    if: github.event_name != 'issues' || (github.actor == github.repository_owner && github.event.issue.user.login == github.repository_owner && github.event.issue.title == 'Journal déneigement (app)')
     runs-on: ubuntu-latest
     outputs:
       collect: ${{ steps.clock.outputs.collect }}
       rapide: ${{ steps.clock.outputs.rapide }}
+      journal_only: ${{ steps.clock.outputs.journal_only }}
     steps:
       - id: clock
         env:
           EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
           SITE: https://raw.githubusercontent.com/${{ github.repository }}/main/data/weather.json
         run: |
           H=$(TZ=America/Toronto date +%-H)
-          if [ "$EVENT" != "schedule" ] || [[ " 0 3 6 9 12 15 18 21 " == *" $H "* ]]; then
+          if [ "$EVENT" = "issues" ]; then
+            echo "Transmission du journal"; echo "collect=true" >> "$GITHUB_OUTPUT"; echo "rapide=0" >> "$GITHUB_OUTPUT"; echo "journal_only=true" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" != "schedule" ] || [[ " 0 3 6 9 12 15 18 21 " == *" $H "* ]]; then
             echo "Passage complet ($EVENT, ${H} h)"
             echo "collect=true" >> "$GITHUB_OUTPUT"; echo "rapide=0" >> "$GITHUB_OUTPUT"
           elif curl -fsS "$SITE?t=$(date +%s)" | python3 -c "import json,sys; sys.exit(0 if (json.load(sys.stdin).get('tempete') or {}).get('active') else 1)"; then
             echo "Tempête en vue : passage rapide (${H} h)"
             echo "collect=true" >> "$GITHUB_OUTPUT"; echo "rapide=1" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$(gh api -X GET "repos/$GITHUB_REPOSITORY/issues" -f state=open -f creator="$OWNER" -f per_page=100 --paginate --jq '.[] | select(.title == "Journal déneigement (app)" and .author_association == "OWNER" and (.pull_request | not)) | .number')" ]]; then
+            echo "Journal en attente"; echo "collect=true" >> "$GITHUB_OUTPUT"; echo "rapide=0" >> "$GITHUB_OUTPUT"; echo "journal_only=true" >> "$GITHUB_OUTPUT"
           else
             echo "Temps calme : pas de passage (${H} h)"
             echo "collect=false" >> "$GITHUB_OUTPUT"; echo "rapide=0" >> "$GITHUB_OUTPUT"
@@ -41,6 +52,8 @@ jobs:
     needs: schedule
     if: needs.schedule.outputs.collect == 'true'
     runs-on: ubuntu-latest
+    outputs:
+      journal_ids: ${{ steps.journal.outputs.ids }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,26 +62,40 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: pip install -r requirements.txt
-      - run: python -m unittest discover -s tests
+      - if: needs.schedule.outputs.journal_only != 'true'
+        run: pip install -r requirements.txt
+      - if: needs.schedule.outputs.journal_only != 'true'
+        run: python -m unittest discover -s tests
+      - if: needs.schedule.outputs.journal_only == 'true'
+        run: |
+          python -m unittest discover -s tests -p test_operations.py
+          python -m unittest discover -s tests -p test_journal_github.py
       - run: node --check app.js && node tests/operations_queue.cjs
       - name: Actualiser les sources et les archives
+        if: needs.schedule.outputs.journal_only != 'true'
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           RAPIDE: ${{ needs.schedule.outputs.rapide }}
         run: python scripts/collect.py
       - name: Tableau de fiabilité
-        if: needs.schedule.outputs.rapide != '1'
+        if: needs.schedule.outputs.journal_only != 'true' && needs.schedule.outputs.rapide != '1'
         run: python scripts/verify.py || echo 'Fiabilité non recalculée'
+      - name: Importer les confirmations GitHub du propriétaire
+        id: journal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/journal_github.py
       - name: Conserver le journal partagé
         run: |
           git config user.name 'Robot Déneigement'
           git config user.email 'actions@users.noreply.github.com'
           git add data
           if ! git diff --cached --quiet; then
-            if [ "${{ needs.schedule.outputs.rapide }}" = "1" ]; then git commit -m 'Passage rapide (tempête)'; else git commit -m 'Actualiser météo et relevés Climat Québec'; fi
+            if [ "${{ needs.schedule.outputs.journal_only }}" = "true" ]; then git commit -m 'Journal : confirmations GitHub'; elif [ "${{ needs.schedule.outputs.rapide }}" = "1" ]; then git commit -m 'Passage rapide (tempête)'; else git commit -m 'Actualiser météo et relevés Climat Québec'; fi
             # Le relais du bureau peut publier pendant la collecte : on se replace dessus.
-            for i in 1 2 3; do git pull -q --rebase origin main && git push && break; sleep 5; done
+            published=false
+            for i in 1 2 3; do if git pull -q --rebase origin main && git push; then published=true; break; fi; sleep 5; done
+            test "$published" = true
           fi
       - name: Préparer le site
         run: |
@@ -95,3 +122,10 @@ jobs:
       - name: Publier
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Fermer les lots publiés
+        if: needs.collect.outputs.journal_ids != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IDS: ${{ needs.collect.outputs.journal_ids }}
+        run: |
+          for n in $IDS; do gh issue close "$n" --repo "$GITHUB_REPOSITORY"; done
