@@ -51,6 +51,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests
+      - run: node --check app.js && node tests/operations_queue.cjs
       - name: Actualiser les sources et les archives
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
