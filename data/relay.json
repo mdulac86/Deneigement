@@ -1,34 +1,34 @@
 {
-  "fetched_at": "2026-12-17T16:45:05.180228+00:00",
+  "fetched_at": "2026-12-17T22:45:06.123036+00:00",
   "host": "poste du bureau",
   "sources": {
     "mm": {
       "status": "ok",
-      "fetched_at": "2026-12-17T16:45:05.180228+00:00",
+      "fetched_at": "2026-12-17T22:45:06.123036+00:00",
       "result": {
         "issued_at": null,
         "days": [
           {
             "date": "2026-12-17",
-            "high": -4.0,
+            "high": -8.0,
             "low": -8.0,
             "snow_cm": null,
             "rain_mm": null,
             "ice_mm": null,
-            "condition": "Ensoleillé · Passages nuageux",
+            "condition": "Passages nuageux",
             "risk": "Sans risque hivernal identifié"
           },
           {
             "date": "2026-12-18",
-            "high": -1.0,
+            "high": -2.0,
             "low": -11.0,
             "snow_cm": [
               0.0,
-              1.0
+              0.0
             ],
             "rain_mm": null,
             "ice_mm": null,
-            "condition": "Nuageux avec éclaircies · Ciel variable · Averses de neige isolées · Faible neige",
+            "condition": "Nuageux avec éclaircies · Ciel variable · Nuageux avec éclaircies · Faible neige",
             "risk": "Neige",
             "snow_period": "00-24-local"
           },
@@ -38,11 +38,11 @@
             "low": -5.0,
             "snow_cm": [
               0.0,
-              1.0
+              2.0
             ],
             "rain_mm": null,
             "ice_mm": null,
-            "condition": "Faible neige · Quelques flocons · Plutôt nuageux · Nuageux avec éclaircies",
+            "condition": "Faible neige · Quelques flocons · Quelques flocons · Nuageux avec éclaircies",
             "risk": "Neige",
             "snow_period": "00-24-local"
           },
@@ -146,33 +146,16 @@
           },
           {
             "date": "2026-12-27",
-            "high": -7.0,
+            "high": -3.0,
             "low": -8.0,
             "snow_cm": null,
             "rain_mm": null,
             "ice_mm": null,
-            "condition": "Passages nuageux · Ciel variable",
-            "risk": "Sans risque hivernal identifié"
+            "condition": "Passages nuageux · Ciel variable · Quelques flocons",
+            "risk": "Neige"
           }
         ],
         "periods": [
-          {
-            "date": "2026-12-17",
-            "label": "Après-midi",
-            "start_h": 12,
-            "text": "Ensoleillé",
-            "snow_cm": [
-              0.0,
-              0.0
-            ],
-            "rain_mm": [
-              0.0,
-              0.0
-            ],
-            "temp": -4.0,
-            "pop": "0%",
-            "risk": "Sans risque hivernal identifié"
-          },
           {
             "date": "2026-12-17",
             "label": "Soir",
@@ -221,25 +204,25 @@
               0.0
             ],
             "temp": -9.0,
-            "pop": "20%",
+            "pop": "30%",
             "risk": "Sans risque hivernal identifié"
           },
           {
             "date": "2026-12-18",
             "label": "Après-midi",
             "start_h": 12,
-            "text": "Averses de neige isolées",
+            "text": "Nuageux avec éclaircies",
             "snow_cm": [
               0.0,
-              1.0
+              0.0
             ],
             "rain_mm": [
               0.0,
               0.0
             ],
-            "temp": -1.0,
-            "pop": "40%",
-            "risk": "Neige"
+            "temp": -2.0,
+            "pop": "30%",
+            "risk": "Sans risque hivernal identifié"
           },
           {
             "date": "2026-12-18",
@@ -251,7 +234,7 @@
               0.0,
               0.0
             ],
-            "temp": -4.0,
+            "temp": -5.0,
             "pop": "70%",
             "risk": "Neige"
           },
@@ -282,7 +265,7 @@
               0.0,
               0.0
             ],
-            "temp": -3.0,
+            "temp": -4.0,
             "pop": "40%",
             "risk": "Neige"
           },
@@ -290,18 +273,18 @@
             "date": "2026-12-19",
             "label": "Après-midi",
             "start_h": 12,
-            "text": "Plutôt nuageux",
+            "text": "Quelques flocons",
             "snow_cm": [
               0.0,
-              0.0
+              1.0
             ],
             "rain_mm": [
               0.0,
               0.0
             ],
             "temp": -2.0,
-            "pop": "30%",
-            "risk": "Sans risque hivernal identifié"
+            "pop": "40%",
+            "risk": "Neige"
           },
           {
             "date": "2026-12-19",
@@ -317,7 +300,7 @@
               0.0
             ],
             "temp": -5.0,
-            "pop": "30%",
+            "pop": "40%",
             "risk": "Sans risque hivernal identifié"
           },
           {
@@ -817,39 +800,26 @@
             "temp": -7.0,
             "pop": "30%",
             "risk": "Sans risque hivernal identifié"
+          },
+          {
+            "date": "2026-12-27",
+            "label": "Après-midi",
+            "start_h": 12,
+            "text": "Quelques flocons",
+            "snow_cm": [
+              0.0,
+              1.0
+            ],
+            "rain_mm": [
+              0.0,
+              0.0
+            ],
+            "temp": -3.0,
+            "pop": "60%",
+            "risk": "Neige"
           }
         ],
         "hours": [
-          {
-            "time": "2026-12-17T17:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -4.0
-          },
-          {
-            "time": "2026-12-17T18:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -4.0
-          },
-          {
-            "time": "2026-12-17T19:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -4.0
-          },
-          {
-            "time": "2026-12-17T20:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -4.0
-          },
-          {
-            "time": "2026-12-17T21:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -4.0
-          },
-          {
-            "time": "2026-12-17T22:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -4.0
-          },
           {
             "time": "2026-12-17T23:00:00Z",
             "snow_cm": 0.0,
@@ -942,63 +912,63 @@
           },
           {
             "time": "2026-12-18T17:00:00Z",
-            "snow_cm": 0.08,
-            "temp": -1.0
+            "snow_cm": 0.0,
+            "temp": -2.0
           },
           {
             "time": "2026-12-18T18:00:00Z",
-            "snow_cm": 0.08,
-            "temp": -1.0
+            "snow_cm": 0.0,
+            "temp": -2.0
           },
           {
             "time": "2026-12-18T19:00:00Z",
-            "snow_cm": 0.08,
-            "temp": -1.0
+            "snow_cm": 0.0,
+            "temp": -2.0
           },
           {
             "time": "2026-12-18T20:00:00Z",
-            "snow_cm": 0.08,
-            "temp": -1.0
+            "snow_cm": 0.0,
+            "temp": -2.0
           },
           {
             "time": "2026-12-18T21:00:00Z",
-            "snow_cm": 0.08,
-            "temp": -1.0
+            "snow_cm": 0.0,
+            "temp": -2.0
           },
           {
             "time": "2026-12-18T22:00:00Z",
-            "snow_cm": 0.08,
-            "temp": -1.0
+            "snow_cm": 0.0,
+            "temp": -2.0
           },
           {
             "time": "2026-12-18T23:00:00Z",
             "snow_cm": null,
-            "temp": -4.0
+            "temp": -5.0
           },
           {
             "time": "2026-12-19T00:00:00Z",
             "snow_cm": null,
-            "temp": -4.0
+            "temp": -5.0
           },
           {
             "time": "2026-12-19T01:00:00Z",
             "snow_cm": null,
-            "temp": -4.0
+            "temp": -5.0
           },
           {
             "time": "2026-12-19T02:00:00Z",
             "snow_cm": null,
-            "temp": -4.0
+            "temp": -5.0
           },
           {
             "time": "2026-12-19T03:00:00Z",
             "snow_cm": null,
-            "temp": -4.0
+            "temp": -5.0
           },
           {
             "time": "2026-12-19T04:00:00Z",
             "snow_cm": null,
-            "temp": -4.0
+            "temp": -5.0
           },
           {
             "time": "2026-12-19T05:00:00Z",
@@ -1033,61 +1003,61 @@
           {
             "time": "2026-12-19T11:00:00Z",
             "snow_cm": 0.08,
-            "temp": -3.0
+            "temp": -4.0
           },
           {
             "time": "2026-12-19T12:00:00Z",
             "snow_cm": 0.08,
-            "temp": -3.0
+            "temp": -4.0
           },
           {
             "time": "2026-12-19T13:00:00Z",
             "snow_cm": 0.08,
-            "temp": -3.0
+            "temp": -4.0
           },
           {
             "time": "2026-12-19T14:00:00Z",
             "snow_cm": 0.08,
-            "temp": -3.0
+            "temp": -4.0
           },
           {
             "time": "2026-12-19T15:00:00Z",
             "snow_cm": 0.08,
-            "temp": -3.0
+            "temp": -4.0
           },
           {
             "time": "2026-12-19T16:00:00Z",
             "snow_cm": 0.08,
-            "temp": -3.0
+            "temp": -4.0
           },
           {
             "time": "2026-12-19T17:00:00Z",
-            "snow_cm": 0.0,
+            "snow_cm": 0.08,
             "temp": -2.0
           },
           {
             "time": "2026-12-19T18:00:00Z",
-            "snow_cm": 0.0,
+            "snow_cm": 0.08,
             "temp": -2.0
           },
           {
             "time": "2026-12-19T19:00:00Z",
-            "snow_cm": 0.0,
+            "snow_cm": 0.08,
             "temp": -2.0
           },
           {
             "time": "2026-12-19T20:00:00Z",
-            "snow_cm": 0.0,
+            "snow_cm": 0.08,
             "temp": -2.0
           },
           {
             "time": "2026-12-19T21:00:00Z",
-            "snow_cm": 0.0,
+            "snow_cm": 0.08,
             "temp": -2.0
           },
           {
             "time": "2026-12-19T22:00:00Z",
-            "snow_cm": 0.0,
+            "snow_cm": 0.08,
             "temp": -2.0
           },
           {
@@ -2019,6 +1989,36 @@
             "time": "2026-12-27T16:00:00Z",
             "snow_cm": 0.0,
             "temp": -7.0
+          },
+          {
+            "time": "2026-12-27T17:00:00Z",
+            "snow_cm": 0.08,
+            "temp": -3.0
+          },
+          {
+            "time": "2026-12-27T18:00:00Z",
+            "snow_cm": 0.08,
+            "temp": -3.0
+          },
+          {
+            "time": "2026-12-27T19:00:00Z",
+            "snow_cm": 0.08,
+            "temp": -3.0
+          },
+          {
+            "time": "2026-12-27T20:00:00Z",
+            "snow_cm": 0.08,
+            "temp": -3.0
+          },
+          {
+            "time": "2026-12-27T21:00:00Z",
+            "snow_cm": 0.08,
+            "temp": -3.0
+          },
+          {
+            "time": "2026-12-27T22:00:00Z",
+            "snow_cm": 0.08,
+            "temp": -3.0
           }
         ],
         "note": "Tableau de données structurées publié par MétéoMédia (périodes nuit, matin, après-midi, soir). Quantités en fourchette; heure d’émission non publiée. Découpage horaire des périodes supposé 0-6-12-18 h."
