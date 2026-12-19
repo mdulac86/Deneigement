@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-19T04:50:33.457639+00:00",
+ "genere": "2026-12-19T10:55:11.972494+00:00",
  "seuil_cm": 5,
  "methode": "Prévision de la veille comparée à la neige mesurée par Climat Québec (station 7027660). Écart moyen = écart sur le total de chaque épisode de neige (une tempête qui chevauche minuit compte une seule fois). La neige de la station est calculée à partir des précipitations et de la température : les précipitations (mm d’eau) sont la mesure la plus sûre.",
  "historique": [
@@ -118,7 +118,7 @@
   {
    "id": "hrrr",
    "nom": "NOAA HRRR (américain 3 km)",
-   "jours": 22,
+   "jours": 23,
    "episodes": 1,
    "ecart_moyen_cm": 5.8,
    "biais_cm": 5.8,
@@ -134,20 +134,20 @@
    },
    "periode": [
     "2026-11-25",
-    "2026-12-16"
+    "2026-12-17"
    ]
   },
   {
    "id": "gfs-live",
    "nom": "NOAA GFS (américain)",
-   "jours": 36,
+   "jours": 37,
    "episodes": 1,
-   "ecart_moyen_cm": 7.5,
-   "biais_cm": 7.5,
+   "ecart_moyen_cm": 8.0,
+   "biais_cm": 8.0,
    "ecart_jour_cm": 5.1,
    "ecart_precip_mm": 6.9,
    "jours_precip": 16,
-   "total_prevu_cm": 47.0,
+   "total_prevu_cm": 47.5,
    "total_mesure_cm": 4.8,
    "tempetes": {
     "detectees": 0,
@@ -156,13 +156,13 @@
    },
    "periode": [
     "2026-11-11",
-    "2026-12-16"
+    "2026-12-17"
    ]
   },
   {
    "id": "mm",
    "nom": "MétéoMédia",
-   "jours": 36,
+   "jours": 37,
    "episodes": 1,
    "ecart_moyen_cm": 8.9,
    "biais_cm": 8.9,
@@ -178,35 +178,13 @@
    },
    "periode": [
     "2026-11-11",
-    "2026-12-16"
-   ]
-  },
-  {
-   "id": "aifs-live",
-   "nom": "ECMWF AIFS (européen, IA)",
-   "jours": 35,
-   "episodes": 1,
-   "ecart_moyen_cm": 9.7,
-   "biais_cm": 9.7,
-   "ecart_jour_cm": 3.4,
-   "ecart_precip_mm": 6.1,
-   "jours_precip": 15,
-   "total_prevu_cm": 24.8,
-   "total_mesure_cm": 4.8,
-   "tempetes": {
-    "detectees": 0,
-    "manquees": 0,
-    "fausses_alertes": 0
-   },
-   "periode": [
-    "2026-11-12",
-    "2026-12-16"
+    "2026-12-17"
    ]
   },
   {
    "id": "consensus",
    "nom": "Consensus du plan (médiane)",
-   "jours": 36,
+   "jours": 37,
    "episodes": 1,
    "ecart_moyen_cm": 10.3,
    "biais_cm": 10.3,
@@ -222,13 +200,35 @@
    },
    "periode": [
     "2026-11-11",
-    "2026-12-16"
+    "2026-12-17"
+   ]
+  },
+  {
+   "id": "aifs-live",
+   "nom": "ECMWF AIFS (européen, IA)",
+   "jours": 36,
+   "episodes": 1,
+   "ecart_moyen_cm": 10.3,
+   "biais_cm": 10.3,
+   "ecart_jour_cm": 3.4,
+   "ecart_precip_mm": 6.1,
+   "jours_precip": 15,
+   "total_prevu_cm": 25.4,
+   "total_mesure_cm": 4.8,
+   "tempetes": {
+    "detectees": 0,
+    "manquees": 0,
+    "fausses_alertes": 0
+   },
+   "periode": [
+    "2026-11-12",
+    "2026-12-17"
    ]
   },
   {
    "id": "nbm",
    "nom": "NOAA NBM (synthèse américaine)",
-   "jours": 22,
+   "jours": 23,
    "episodes": 1,
    "ecart_moyen_cm": 11.0,
    "biais_cm": 11.0,
@@ -244,13 +244,13 @@
    },
    "periode": [
     "2026-11-25",
-    "2026-12-16"
+    "2026-12-17"
    ]
   },
   {
    "id": "ifs-live",
    "nom": "ECMWF IFS (européen)",
-   "jours": 35,
+   "jours": 36,
    "episodes": 1,
    "ecart_moyen_cm": 11.1,
    "biais_cm": 11.1,
@@ -266,13 +266,13 @@
    },
    "periode": [
     "2026-11-12",
-    "2026-12-16"
+    "2026-12-17"
    ]
   },
   {
    "id": "rdps",
    "nom": "RDPS (canadien 10 km)",
-   "jours": 35,
+   "jours": 36,
    "episodes": 1,
    "ecart_moyen_cm": 19.6,
    "biais_cm": 19.6,
@@ -288,13 +288,13 @@
    },
    "periode": [
     "2026-11-11",
-    "2026-12-16"
+    "2026-12-17"
    ]
   },
   {
    "id": "hrdps",
    "nom": "HRDPS (canadien 2,5 km)",
-   "jours": 35,
+   "jours": 36,
    "episodes": 1,
    "ecart_moyen_cm": 23.5,
    "biais_cm": 23.5,
@@ -310,13 +310,13 @@
    },
    "periode": [
     "2026-11-11",
-    "2026-12-16"
+    "2026-12-17"
    ]
   },
   {
    "id": "met",
    "nom": "MET Norway",
-   "jours": 36,
+   "jours": 37,
    "episodes": 1,
    "ecart_moyen_cm": 30.6,
    "biais_cm": 30.6,
@@ -332,7 +332,7 @@
    },
    "periode": [
     "2026-11-11",
-    "2026-12-16"
+    "2026-12-17"
    ]
   },
   {
@@ -362,34 +362,34 @@
   {
    "id": "mm",
    "nom": "MétéoMédia",
-   "jours": 36,
+   "jours": 37,
    "ecart_max_c": 1.4,
    "ecart_min_c": 1.5,
-   "ecart_c": 1.44
+   "ecart_c": 1.42
   },
   {
    "id": "eccc",
    "nom": "Environnement Canada",
-   "jours": 37,
+   "jours": 38,
    "ecart_max_c": 1.4,
    "ecart_min_c": 2.0,
-   "ecart_c": 1.68
+   "ecart_c": 1.66
   },
   {
    "id": "mb",
    "nom": "meteoblue",
-   "jours": 37,
+   "jours": 38,
    "ecart_max_c": 1.4,
    "ecart_min_c": 2.0,
-   "ecart_c": 1.72
+   "ecart_c": 1.71
   },
   {
    "id": "met",
    "nom": "MET Norway",
-   "jours": 37,
+   "jours": 38,
    "ecart_max_c": 1.4,
-   "ecart_min_c": 2.1,
-   "ecart_c": 1.73
+   "ecart_min_c": 2.0,
+   "ecart_c": 1.72
   }
  ]
 }
