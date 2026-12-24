@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T10:45:48.084317+00:00",
+  "updated_at": "2026-12-24T11:22:23.146196+00:00",
   "location": {
     "name": "Saint-Prosper · Beauce",
     "lat": 46.214,
@@ -13,7 +13,7 @@
       "name": "Environnement Canada",
       "url": "https://meteo.gc.ca/fr/location/index.html?coords=46.214,-70.486",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48.084317+00:00",
+      "fetched_at": "2026-12-24T11:22:23.146196+00:00",
       "issued_at": "2026-12-24T10:00:00Z",
       "days": [
         {
@@ -198,14 +198,6 @@
       ],
       "hourly": [
         {
-          "time": "2026-12-24T11:00:00Z",
-          "temp": 6,
-          "condition": "Pluie",
-          "wind": 30,
-          "gust": 50,
-          "pop": 100
-        },
-        {
           "time": "2026-12-24T12:00:00Z",
           "temp": 7,
           "condition": "Pluie",
@@ -388,6 +380,14 @@
           "wind": 20,
           "gust": null,
           "pop": 100
+        },
+        {
+          "time": "2026-12-25T11:00:00Z",
+          "temp": 0,
+          "condition": "Neige. Risque de pluie verglaçante ",
+          "wind": 20,
+          "gust": null,
+          "pop": 90
         }
       ],
       "current": {
@@ -395,8 +395,8 @@
           "format": "gif"
         },
         "timestamp": {
-          "en": "2026-12-24T10:00:00Z",
-          "fr": "2026-12-24T10:00:00Z"
+          "en": "2026-12-24T11:00:00Z",
+          "fr": "2026-12-24T11:00:00Z"
         },
         "relativeHumidity": {
           "units": {
@@ -408,8 +408,8 @@
             "fr": 100
           },
           "value": {
-            "en": 97,
-            "fr": 97
+            "en": 98,
+            "fr": 98
           }
         },
         "wind": {
@@ -427,8 +427,8 @@
               "fr": 100
             },
             "value": {
-              "en": 13,
-              "fr": 13
+              "en": 11,
+              "fr": 11
             }
           },
           "direction": {
@@ -437,8 +437,8 @@
               "fr": 100
             },
             "value": {
-              "en": "SSE",
-              "fr": "SSE"
+              "en": "SE",
+              "fr": "SE"
             }
           },
           "bearing": {
@@ -451,8 +451,8 @@
               "fr": 100
             },
             "value": {
-              "en": 153.6,
-              "fr": 153.6
+              "en": 135.7,
+              "fr": 135.7
             }
           }
         },
@@ -474,8 +474,8 @@
             "fr": "à la baisse"
           },
           "value": {
-            "en": 102.0,
-            "fr": 102.0
+            "en": 101.9,
+            "fr": 101.9
           }
         },
         "temperature": {
@@ -492,8 +492,8 @@
             "fr": 100
           },
           "value": {
-            "en": 4.8,
-            "fr": 4.8
+            "en": 5.6,
+            "fr": 5.6
           }
         },
         "dewpoint": {
@@ -506,8 +506,8 @@
             "fr": "C"
           },
           "value": {
-            "en": 4.4,
-            "fr": 4.4
+            "en": 5.3,
+            "fr": 5.3
           }
         },
         "station": {
@@ -537,7 +537,7 @@
       "name": "MET Norway",
       "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=46.214&lon=-70.486",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48.084317+00:00",
+      "fetched_at": "2026-12-24T11:22:23.146196+00:00",
       "issued_at": "2026-12-24T09:21:07Z",
       "days": [
         {
@@ -1273,7 +1273,7 @@
       "name": "meteoblue",
       "url": "https://www.meteoblue.com/fr/meteo/semaine/saint-prosper_canada_8672691",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48.084317+00:00",
+      "fetched_at": "2026-12-24T11:22:23.146196+00:00",
       "issued_at": null,
       "days": [
         {
@@ -3389,7 +3389,7 @@
   ],
   "official_alerts": {
     "status": "ok",
-    "fetched_at": "2026-12-24T10:45:48.084317+00:00",
+    "fetched_at": "2026-12-24T11:22:23.146196+00:00",
     "items": []
   },
   "climate": {
@@ -4480,8 +4480,8 @@
           "mm"
         ]
       },
-      "high_mean": 4.0,
-      "low_mean": -4.0,
+      "high_mean": 4.1,
+      "low_mean": -3.9,
       "high_range": [
         -2,
         9.0
@@ -4493,7 +4493,7 @@
       "confidence": "Faible",
       "confidence_reason": "Accord qualitatif et couverture des sources; précision non encore validée. Fiabilité des cm au sol indéterminée.",
       "model_snow": {
-        "median_cm": 2.7,
+        "median_cm": 2.8,
         "min_cm": 1.2,
         "max_cm": 5.0,
         "hours": 24,
@@ -5216,7 +5216,7 @@
         ]
       },
       "high_mean": -6.9,
-      "low_mean": -9.8,
+      "low_mean": -9.9,
       "high_range": [
         -8.9,
         -6.0
@@ -5393,7 +5393,7 @@
           "mm"
         ]
       },
-      "high_mean": -6.4,
+      "high_mean": -6.5,
       "low_mean": -9.4,
       "high_range": [
         -10.9,
@@ -5710,61 +5710,33 @@
       }
     }
   ],
-  "previous_at": "2026-12-24T04:46:07.583445+00:00",
+  "previous_at": "2026-12-24T10:45:48.084317+00:00",
   "confiance_temperatures": {
     "eccc": {
-      "poids": 0.78,
-      "erreur_c": 1.8,
-      "jours": 41
-    },
-    "met": {
       "poids": 0.76,
-      "erreur_c": 1.8,
-      "jours": 42
-    },
-    "mb": {
-      "poids": 0.79,
       "erreur_c": 1.8,
       "jours": 42
     },
     "mm": {
       "poids": 1.0,
-      "erreur_c": 1.6,
-      "jours": 41
+      "erreur_c": 1.5,
+      "jours": 42
+    },
+    "mb": {
+      "poids": 0.78,
+      "erreur_c": 1.8,
+      "jours": 43
+    },
+    "met": {
+      "poids": 0.78,
+      "erreur_c": 1.8,
+      "jours": 43
     }
   },
   "changes": [
     {
-      "text": "Environnement Canada · 2026-12-25 : Pluie / neige → Verglas / grésil.",
-      "important": true
-    },
-    {
-      "text": "Environnement Canada · 2026-12-27 : Neige → Sans risque hivernal identifié.",
-      "important": true
-    },
-    {
-      "text": "Environnement Canada · 2026-12-28 : Neige → Pluie / neige.",
-      "important": true
-    },
-    {
-      "text": "Environnement Canada · 2026-12-29 : Neige → Sans risque hivernal identifié.",
-      "important": true
-    },
-    {
-      "text": "meteoblue · 2026-12-25 : Neige → Pluie / neige.",
-      "important": true
-    },
-    {
-      "text": "meteoblue · 2026-12-27 : Neige → Sans risque hivernal identifié.",
-      "important": true
-    },
-    {
-      "text": "MétéoMédia · 2026-12-27 : neige [0.0, 2.0] → [0.0, 3.0] cm (prévision tombée).",
-      "important": true
-    },
-    {
-      "text": "MétéoMédia · 2026-12-28 : neige [5.0, 11.0] → [0.0, 0.0] cm (prévision tombée).",
-      "important": true
+      "text": "Aucun changement important dans les données comparables depuis la dernière collecte.",
+      "important": false
     }
   ],
   "saison_estimation": {
@@ -5969,13 +5941,6 @@
         "km": 38,
         "status": "ok",
         "series": [
-          {
-            "time": "2026-12-21T10:00:00Z",
-            "depth_cm": 4.0,
-            "temp": -10.9,
-            "gust": 7.5,
-            "pcpn": 0.0
-          },
           {
             "time": "2026-12-21T11:00:00Z",
             "depth_cm": 3.0,
@@ -6479,17 +6444,24 @@
             "temp": 2.2,
             "gust": 9.7,
             "pcpn": 0.2
+          },
+          {
+            "time": "2026-12-24T11:00:00Z",
+            "depth_cm": 2.0,
+            "temp": 4.7,
+            "gust": 14.2,
+            "pcpn": 0.1
           }
         ],
         "latest": {
-          "time": "2026-12-24T10:00:00Z",
-          "depth_cm": 3.0,
-          "temp": 2.2,
-          "gust": 9.7,
-          "pcpn": 0.2
+          "time": "2026-12-24T11:00:00Z",
+          "depth_cm": 2.0,
+          "temp": 4.7,
+          "gust": 14.2,
+          "pcpn": 0.1
         },
-        "change_24h": -4.0,
-        "temp": 2.2,
+        "change_24h": -5.0,
+        "temp": 4.7,
         "gust_24h": 14.7
       },
       {
@@ -6498,13 +6470,6 @@
         "km": 63,
         "status": "ok",
         "series": [
-          {
-            "time": "2026-12-21T10:00:00Z",
-            "depth_cm": 2.0,
-            "temp": -7.7,
-            "gust": 13.4,
-            "pcpn": 0.0
-          },
           {
             "time": "2026-12-21T11:00:00Z",
             "depth_cm": 2.0,
@@ -6894,7 +6859,7 @@
             "time": "2026-12-23T18:00:00Z",
             "depth_cm": 5.0,
             "temp": 2.5,
-            "gust": 21.1,
+            "gust": 21.9,
             "pcpn": 0.0
           },
           {
@@ -6985,7 +6950,7 @@
             "time": "2026-12-24T07:00:00Z",
             "depth_cm": 0.0,
             "temp": 5.6,
-            "gust": 27.5,
+            "gust": 27.4,
             "pcpn": 1.1
           },
           {
@@ -7008,17 +6973,24 @@
             "temp": 6.6,
             "gust": 31.6,
             "pcpn": 0.2
+          },
+          {
+            "time": "2026-12-24T11:00:00Z",
+            "depth_cm": null,
+            "temp": 7.1,
+            "gust": 29.7,
+            "pcpn": 2.1
           }
         ],
         "latest": {
           "time": "2026-12-24T07:00:00Z",
           "depth_cm": 0.0,
           "temp": 5.6,
-          "gust": 27.5,
+          "gust": 27.4,
           "pcpn": 1.1
         },
         "change_24h": -6.0,
-        "temp": 6.6,
+        "temp": 7.1,
         "gust_24h": 31.6
       },
       {
@@ -7027,13 +6999,6 @@
         "km": 76,
         "status": "ok",
         "series": [
-          {
-            "time": "2026-12-21T10:00:00Z",
-            "depth_cm": 21.0,
-            "temp": -8.0,
-            "gust": 7.4,
-            "pcpn": 0.0
-          },
           {
             "time": "2026-12-21T11:00:00Z",
             "depth_cm": 21.0,
@@ -7109,7 +7074,7 @@
             "depth_cm": 23.0,
             "temp": -3.1,
             "gust": 25.1,
-            "pcpn": 0.6
+            "pcpn": 0.5
           },
           {
             "time": "2026-12-21T22:00:00Z",
@@ -7269,7 +7234,7 @@
             "time": "2026-12-22T20:00:00Z",
             "depth_cm": 25.0,
             "temp": -3.6,
-            "gust": 9.9,
+            "gust": 10.0,
             "pcpn": 0.0
           },
           {
@@ -7537,17 +7502,24 @@
             "temp": 6.6,
             "gust": 28.4,
             "pcpn": 0.0
+          },
+          {
+            "time": "2026-12-24T11:00:00Z",
+            "depth_cm": 13.0,
+            "temp": 6.8,
+            "gust": 40.1,
+            "pcpn": 0.8
           }
         ],
         "latest": {
-          "time": "2026-12-24T10:00:00Z",
+          "time": "2026-12-24T11:00:00Z",
           "depth_cm": 13.0,
-          "temp": 6.6,
-          "gust": 28.4,
-          "pcpn": 0.0
+          "temp": 6.8,
+          "gust": 40.1,
+          "pcpn": 0.8
         },
-        "change_24h": -12.0,
-        "temp": 6.6,
+        "change_24h": -11.0,
+        "temp": 6.8,
         "gust_24h": 44.5
       }
     ],
@@ -7824,8 +7796,8 @@
       "km": 38
     },
     "2026-12-24": {
-      "mm": 0.7,
-      "h": 6,
+      "mm": 0.8,
+      "h": 7,
       "st": "Saint-Camille-de-Lellis",
       "km": 38
     }
@@ -7944,12 +7916,12 @@
       "snow_cm": 0.0,
       "snow_lo": 0.0,
       "snow_hi": 0.0,
-      "n": 6,
-      "rain_mm": 0.08,
+      "n": 4,
+      "rain_mm": 0.01,
       "rain_lo": 0.01,
       "rain_hi": 0.2,
-      "rain_n": 6,
-      "rain_h_mm": 0.08
+      "rain_n": 4,
+      "rain_h_mm": 0.01
     },
     {
       "time": "2026-12-24T10:00:00Z",
@@ -8313,7 +8285,7 @@
     },
     {
       "time": "2026-12-25T16:00:00Z",
-      "snow_cm": 0.3,
+      "snow_cm": 0.33,
       "snow_lo": 0.05,
       "snow_hi": 0.56,
       "n": 9,
@@ -8819,12 +8791,12 @@
       "time": "2026-12-27T10:00:00Z",
       "snow_cm": 0.0,
       "snow_lo": 0.0,
-      "snow_hi": 0.0,
-      "n": 5,
+      "snow_hi": 0.02,
+      "n": 6,
       "rain_mm": 0.0,
       "rain_lo": 0.0,
       "rain_hi": 0.0,
-      "rain_n": 4,
+      "rain_n": 5,
       "rain_h_mm": 0.0
     },
     {
@@ -12153,23 +12125,23 @@
     }
   ],
   "confiance": {
-    "hrrr": {
-      "poids": 0.78,
-      "erreur_cm": 5.5,
-      "episodes": 24,
-      "historique": 22,
-      "cet_hiver": 2,
+    "hrdps": {
+      "poids": 0.23,
+      "erreur_cm": 10.1,
+      "episodes": 1,
+      "historique": 0,
+      "cet_hiver": 1,
       "a_mesurer": 5,
-      "statut": "mesurée"
+      "statut": "en rodage"
     },
-    "ifs": {
-      "poids": 0.78,
-      "erreur_cm": 5.5,
-      "episodes": 24,
-      "historique": 22,
-      "cet_hiver": 2,
+    "rdps": {
+      "poids": 0.26,
+      "erreur_cm": 9.6,
+      "episodes": 1,
+      "historique": 0,
+      "cet_hiver": 1,
       "a_mesurer": 5,
-      "statut": "mesurée"
+      "statut": "en rodage"
     },
     "nbm": {
       "poids": 1.0,
@@ -12180,9 +12152,9 @@
       "a_mesurer": 5,
       "statut": "mesurée"
     },
-    "aifs": {
-      "poids": 0.95,
-      "erreur_cm": 5.0,
+    "ifs": {
+      "poids": 0.77,
+      "erreur_cm": 5.5,
       "episodes": 24,
       "historique": 22,
       "cet_hiver": 2,
@@ -12198,14 +12170,32 @@
       "a_mesurer": 5,
       "statut": "mesurée"
     },
-    "hrdps": {
-      "poids": 0.23,
-      "erreur_cm": 10.1,
-      "episodes": 1,
+    "mm": {
+      "poids": 0.53,
+      "erreur_cm": 6.7,
+      "episodes": 2,
       "historique": 0,
-      "cet_hiver": 1,
+      "cet_hiver": 2,
       "a_mesurer": 5,
       "statut": "en rodage"
+    },
+    "hrrr": {
+      "poids": 0.78,
+      "erreur_cm": 5.5,
+      "episodes": 24,
+      "historique": 22,
+      "cet_hiver": 2,
+      "a_mesurer": 5,
+      "statut": "mesurée"
+    },
+    "aifs": {
+      "poids": 0.95,
+      "erreur_cm": 5.0,
+      "episodes": 24,
+      "historique": 22,
+      "cet_hiver": 2,
+      "a_mesurer": 5,
+      "statut": "mesurée"
     },
     "met": {
       "poids": 0.26,
@@ -12216,41 +12206,23 @@
       "a_mesurer": 5,
       "statut": "à confirmer",
       "base": "ifs"
-    },
-    "mm": {
-      "poids": 0.52,
-      "erreur_cm": 6.7,
-      "episodes": 2,
-      "historique": 0,
-      "cet_hiver": 2,
-      "a_mesurer": 5,
-      "statut": "en rodage"
-    },
-    "rdps": {
-      "poids": 0.26,
-      "erreur_cm": 9.6,
-      "episodes": 1,
-      "historique": 0,
-      "cet_hiver": 1,
-      "a_mesurer": 5,
-      "statut": "en rodage"
     }
   },
   "confiance_pluie": {
-    "hrrr": {
-      "poids": 0.97,
-      "erreur_mm": 3.7,
-      "episodes": 118,
-      "historique": 103,
-      "cet_hiver": 15,
+    "hrdps": {
+      "poids": 0.54,
+      "erreur_mm": 4.9,
+      "episodes": 14,
+      "historique": 0,
+      "cet_hiver": 14,
       "a_mesurer": 15,
-      "statut": "mesurée"
+      "statut": "en rodage"
     },
-    "ifs": {
-      "poids": 0.76,
-      "erreur_mm": 4.2,
-      "episodes": 113,
-      "historique": 97,
+    "rdps": {
+      "poids": 0.48,
+      "erreur_mm": 5.2,
+      "episodes": 16,
+      "historique": 0,
       "cet_hiver": 16,
       "a_mesurer": 15,
       "statut": "mesurée"
@@ -12264,12 +12236,12 @@
       "a_mesurer": 15,
       "statut": "mesurée"
     },
-    "aifs": {
-      "poids": 1.0,
-      "erreur_mm": 3.6,
-      "episodes": 123,
-      "historique": 105,
-      "cet_hiver": 18,
+    "ifs": {
+      "poids": 0.76,
+      "erreur_mm": 4.2,
+      "episodes": 113,
+      "historique": 97,
+      "cet_hiver": 16,
       "a_mesurer": 15,
       "statut": "mesurée"
     },
@@ -12282,14 +12254,32 @@
       "a_mesurer": 15,
       "statut": "mesurée"
     },
-    "hrdps": {
-      "poids": 0.54,
-      "erreur_mm": 4.9,
-      "episodes": 14,
+    "mm": {
+      "poids": 0.82,
+      "erreur_mm": 4.0,
+      "episodes": 0,
       "historique": 0,
-      "cet_hiver": 14,
+      "cet_hiver": 0,
       "a_mesurer": 15,
-      "statut": "en rodage"
+      "statut": "non mesurée"
+    },
+    "hrrr": {
+      "poids": 0.97,
+      "erreur_mm": 3.7,
+      "episodes": 118,
+      "historique": 103,
+      "cet_hiver": 15,
+      "a_mesurer": 15,
+      "statut": "mesurée"
+    },
+    "aifs": {
+      "poids": 1.0,
+      "erreur_mm": 3.6,
+      "episodes": 123,
+      "historique": 105,
+      "cet_hiver": 18,
+      "a_mesurer": 15,
+      "statut": "mesurée"
     },
     "met": {
       "poids": 0.36,
@@ -12300,24 +12290,6 @@
       "a_mesurer": 15,
       "statut": "à confirmer",
       "base": "ifs"
-    },
-    "mm": {
-      "poids": 0.82,
-      "erreur_mm": 4.0,
-      "episodes": 0,
-      "historique": 0,
-      "cet_hiver": 0,
-      "a_mesurer": 15,
-      "statut": "non mesurée"
-    },
-    "rdps": {
-      "poids": 0.48,
-      "erreur_mm": 5.2,
-      "episodes": 16,
-      "historique": 0,
-      "cet_hiver": 16,
-      "a_mesurer": 15,
-      "statut": "mesurée"
     }
   },
   "ensemble": {
@@ -12459,7 +12431,7 @@
       "id": "hrdps",
       "name": "HRDPS 2,5 km · ECCC",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48Z",
+      "fetched_at": "2026-12-24T11:22:23Z",
       "note": "cm estimés à partir des mm d’eau et de la température (rapport 10:1 près de 0 °C, plus léger au froid). Pas de fonte ni de tassement.",
       "issued_at": "2026-12-24T06:00:00Z",
       "layers": [
@@ -12467,12 +12439,6 @@
         "HRDPS.CONTINENTAL_TT"
       ],
       "hours": [
-        {
-          "time": "2026-12-24T09:00:00Z",
-          "precip_mm": 0.08,
-          "temp": 6.7500243,
-          "snow_cm": 0.0
-        },
         {
           "time": "2026-12-24T10:00:00Z",
           "precip_mm": 0.08,
@@ -12761,7 +12727,7 @@
       "id": "rdps",
       "name": "RDPS 10 km · ECCC",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48Z",
+      "fetched_at": "2026-12-24T11:22:23Z",
       "note": "cm estimés à partir des mm d’eau et de la température (rapport 10:1 près de 0 °C, plus léger au froid). Pas de fonte ni de tassement.",
       "issued_at": "2026-12-24T06:00:00Z",
       "layers": [
@@ -12769,12 +12735,6 @@
         "RDPS_10km_AirTemp_2m"
       ],
       "hours": [
-        {
-          "time": "2026-12-24T09:00:00Z",
-          "precip_mm": 0.03,
-          "temp": 7.4569335,
-          "snow_cm": 0.0
-        },
         {
           "time": "2026-12-24T10:00:00Z",
           "precip_mm": 0.15,
@@ -13206,6 +13166,12 @@
           "precip_mm": 0.07,
           "temp": 1.3234802,
           "snow_cm": 0.03
+        },
+        {
+          "time": "2026-12-27T10:00:00Z",
+          "precip_mm": 0.05,
+          "temp": 1.2155701,
+          "snow_cm": 0.02
         }
       ],
       "confiance": {
@@ -13231,7 +13197,7 @@
       "id": "gfs",
       "name": "GFS 0,25° · NOAA",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48Z",
+      "fetched_at": "2026-12-24T11:22:23Z",
       "note": "cm estimés à partir des mm d’eau et de la température (rapport 10:1 près de 0 °C, plus léger au froid). Pas de fonte ni de tassement.",
       "issued_at": null,
       "units": [
@@ -13713,7 +13679,7 @@
       "id": "met",
       "name": "MET Norway",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48Z",
+      "fetched_at": "2026-12-24T11:22:23Z",
       "note": "cm estimés à partir des mm d’eau et de la température (rapport 10:1 près de 0 °C, plus léger au froid). Pas de fonte ni de tassement.",
       "issued_at": "2026-12-24T09:21:07Z",
       "hours": [
@@ -14247,7 +14213,7 @@
       "id": "nbm",
       "name": "NBM 2,5 km · NOAA (synthèse)",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48.084317+00:00",
+      "fetched_at": "2026-12-24T11:22:23.146196+00:00",
       "issued_at": "2026-12-24T09:00:00Z",
       "run": "2026-12-24T09:00:00+00:00",
       "hours": [
@@ -14773,7 +14739,7 @@
       "id": "hrrr",
       "name": "HRRR 3 km · NOAA",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48.084317+00:00",
+      "fetched_at": "2026-12-24T11:22:23.146196+00:00",
       "issued_at": "2026-12-24T06:00:00Z",
       "run": "2026-12-24T06:00:00+00:00",
       "hours": [
@@ -15139,7 +15105,7 @@
       "id": "ifs",
       "name": "ECMWF IFS (européen)",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48.084317+00:00",
+      "fetched_at": "2026-12-24T11:22:23.146196+00:00",
       "issued_at": "2026-12-24T00:00:00Z",
       "run": "2026-12-24T00:00:00+00:00",
       "hours": [
@@ -17306,7 +17272,7 @@
       ],
       "note": "Modèle européen IFS 0,25° (ECMWF, CC BY 4.0). Neige tombée fournie par le modèle (équivalent eau, 10:1), pas une estimation.",
       "confiance": {
-        "poids": 0.78,
+        "poids": 0.77,
         "erreur_cm": 5.5,
         "episodes": 24,
         "historique": 22,
@@ -17328,7 +17294,7 @@
       "id": "aifs",
       "name": "ECMWF AIFS (européen, IA)",
       "status": "ok",
-      "fetched_at": "2026-12-24T10:45:48.084317+00:00",
+      "fetched_at": "2026-12-24T11:22:23.146196+00:00",
       "issued_at": "2026-12-24T00:00:00Z",
       "run": "2026-12-24T00:00:00+00:00",
       "hours": [
@@ -20722,7 +20688,7 @@
         }
       ],
       "confiance": {
-        "poids": 0.52,
+        "poids": 0.53,
         "erreur_cm": 6.7,
         "episodes": 2,
         "historique": 0,
@@ -20810,7 +20776,7 @@
       "snow_cm": 0.0,
       "lo": 0.0,
       "hi": 0.0,
-      "n": 6
+      "n": 4
     },
     {
       "time": "2026-12-24T05:00:00-05:00",
@@ -21024,7 +20990,7 @@
     },
     {
       "time": "2026-12-25T11:00:00-05:00",
-      "snow_cm": 0.3,
+      "snow_cm": 0.33,
       "lo": 0.05,
       "hi": 0.56,
       "n": 9
@@ -21320,8 +21286,8 @@
       "time": "2026-12-27T05:00:00-05:00",
       "snow_cm": 0.0,
       "lo": 0.0,
-      "hi": 0.0,
-      "n": 5
+      "hi": 0.02,
+      "n": 6
     },
     {
       "time": "2026-12-27T06:00:00-05:00",
@@ -23267,7 +23233,7 @@
     {
       "debut": "2026-12-25T04:00:00-05:00",
       "fin": "2026-12-25T13:00:00-05:00",
-      "total_cm": 2.7,
+      "total_cm": 2.8,
       "fourchette_cm": [
         1.2,
         4.5
@@ -23295,7 +23261,7 @@
       "depart": "2026-12-26T03:30:00-05:00",
       "duree_h": 4,
       "fin_tournee": "2026-12-26T07:30:00-05:00",
-      "neige_a_echeance_cm": 2.7,
+      "neige_a_echeance_cm": 2.8,
       "final": null,
       "fin_de_semaine": true,
       "ensemble": {
@@ -23336,7 +23302,7 @@
           "id": "ifs",
           "nom": "ECMWF IFS (européen)",
           "cm": 2.0,
-          "poids": 0.78,
+          "poids": 0.77,
           "statut": "mesurée"
         }
       ],
@@ -23349,15 +23315,15 @@
     },
     {
       "debut": "2026-12-28T07:00:00-05:00",
-      "fin": "2026-12-28T18:00:00-05:00",
-      "total_cm": 10.2,
+      "fin": "2026-12-28T19:00:00-05:00",
+      "total_cm": 12.0,
       "fourchette_cm": [
         0.0,
-        10.2
+        12.0
       ],
       "total_fenetre": [
         "2026-12-28T07:00:00-05:00",
-        "2026-12-28T18:00:00-05:00"
+        "2026-12-28T19:00:00-05:00"
       ],
       "seuil_atteint": "2026-12-28T13:23:00-05:00",
       "seuil_fourchette": [
@@ -23378,7 +23344,7 @@
       "depart": "2026-12-29T02:00:00-05:00",
       "duree_h": 5.5,
       "fin_tournee": "2026-12-29T07:30:00-05:00",
-      "neige_a_echeance_cm": 10.2,
+      "neige_a_echeance_cm": 12.0,
       "final": null,
       "fin_de_semaine": false,
       "ensemble": null,
@@ -23386,7 +23352,7 @@
         {
           "id": "aifs",
           "nom": "ECMWF AIFS (européen, IA)",
-          "cm": 10.2,
+          "cm": 12.0,
           "poids": 0.95,
           "statut": "mesurée"
         },
@@ -23394,7 +23360,7 @@
           "id": "ifs",
           "nom": "ECMWF IFS (européen)",
           "cm": 0.0,
-          "poids": 0.78,
+          "poids": 0.77,
           "statut": "mesurée"
         }
       ],
@@ -23650,7 +23616,7 @@
     "note": "NBM (NOAA) : probabilité de 0,25 mm et plus en 12 h, 7 h -> 19 h et 19 h -> 7 h (heure normale)."
   },
   "routes": {
-    "fetched_at": "2026-12-24T10:45:48.084317+00:00",
+    "fetched_at": "2026-12-24T11:22:23.146196+00:00",
     "rayon_km": 45,
     "source": "https://www.quebec511.info/fr/",
     "note": "Données ouvertes du MTQ (Québec 511, CC BY 4.0). État des routes noté par les patrouilleurs; vidéos des caméras servies par Québec 511.",
@@ -24202,7 +24168,7 @@
       {
         "date": "2026-12-25",
         "gel_m": 0.37,
-        "degel_haut": false
+        "degel_haut": true
       },
       {
         "date": "2026-12-26",
@@ -24252,7 +24218,7 @@
   "motoneige": {
     "status": "ok",
     "run_nbm": "2026-12-24T09:00:00+00:00",
-    "mis_a_jour": "2026-12-24T10:45:48.084317+00:00",
+    "mis_a_jour": "2026-12-24T11:22:23.146196+00:00",
     "endroits": [
       {
         "id": "st-zacharie",
@@ -24264,10 +24230,10 @@
         "terre": "Terre publique du Québec · zone 12-61, utilisation multiple",
         "neige_sol": {
           "hrdps": 11.0,
-          "hrrr": 15.0,
-          "cm": 13.0
+          "hrrr": 14.4,
+          "cm": 12.7
         },
-        "variation_72h_cm": -2.8,
+        "variation_72h_cm": -3.1,
         "jours": [
           {
             "date": "2026-12-24",
@@ -24374,14 +24340,14 @@
         "terre": "Terre publique du Québec · zone 05-39, utilisation multiple modulée",
         "neige_sol": {
           "hrdps": 14.0,
-          "hrrr": 12.5,
-          "cm": 13.2
+          "hrrr": 11.9,
+          "cm": 12.9
         },
-        "variation_72h_cm": -4.7,
+        "variation_72h_cm": -5.0,
         "jours": [
           {
             "date": "2026-12-24",
-            "base_cm": 3,
+            "base_cm": 2,
             "fraiche_48h_cm": 0,
             "surface": "Pas de neige",
             "note": 0,
@@ -24485,10 +24451,10 @@
         "note": "Parc régional : vérifier ses règles pour le hors-piste. Éviter la zone 12-01 au sud (protection stricte).",
         "neige_sol": {
           "hrdps": 4.0,
-          "hrrr": 1.4,
-          "cm": 2.7
+          "hrrr": 1.0,
+          "cm": 2.5
         },
-        "variation_72h_cm": -2.5,
+        "variation_72h_cm": -2.7,
         "jours": [
           {
             "date": "2026-12-24",
@@ -24596,10 +24562,10 @@
         "note": "Chemins forestiers.",
         "neige_sol": {
           "hrdps": 15.0,
-          "hrrr": 19.7,
-          "cm": 17.4
+          "hrrr": 19.1,
+          "cm": 17.1
         },
-        "variation_72h_cm": -4.9,
+        "variation_72h_cm": -5.2,
         "jours": [
           {
             "date": "2026-12-24",
@@ -24708,10 +24674,10 @@
         "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
         "neige_sol": {
           "hrdps": 9.7,
-          "hrrr": 13.0,
-          "cm": 11.3
+          "hrrr": 12.8,
+          "cm": 11.2
         },
-        "variation_72h_cm": -1.1,
+        "variation_72h_cm": -1.2,
         "jours": [
           {
             "date": "2026-12-24",
@@ -24820,10 +24786,10 @@
         "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
         "neige_sol": {
           "hrdps": 19.2,
-          "hrrr": 30.7,
-          "cm": 24.9
+          "hrrr": 29.8,
+          "cm": 24.5
         },
-        "variation_72h_cm": -3.6,
+        "variation_72h_cm": -4.0,
         "jours": [
           {
             "date": "2026-12-24",
@@ -24837,7 +24803,7 @@
           },
           {
             "date": "2026-12-25",
-            "base_cm": 7,
+            "base_cm": 6,
             "fraiche_48h_cm": 4.0,
             "surface": "Croûte / glacée",
             "note": 0,
@@ -24847,7 +24813,7 @@
           },
           {
             "date": "2026-12-26",
-            "base_cm": 7,
+            "base_cm": 6,
             "fraiche_48h_cm": 4.0,
             "surface": "Croûte / glacée",
             "note": 0,
@@ -24857,7 +24823,7 @@
           },
           {
             "date": "2026-12-27",
-            "base_cm": 7,
+            "base_cm": 6,
             "fraiche_48h_cm": 0.1,
             "surface": "Croûte / glacée",
             "note": 0,
@@ -24877,7 +24843,7 @@
           },
           {
             "date": "2026-12-29",
-            "base_cm": 17,
+            "base_cm": 16,
             "fraiche_48h_cm": 16.1,
             "surface": "Poudreuse",
             "note": 2,
@@ -24899,7 +24865,7 @@
         "fin_de_semaine": [
           {
             "date": "2026-12-26",
-            "base_cm": 7,
+            "base_cm": 6,
             "fraiche_48h_cm": 4.0,
             "surface": "Croûte / glacée",
             "note": 0,
@@ -24909,7 +24875,7 @@
           },
           {
             "date": "2026-12-27",
-            "base_cm": 7,
+            "base_cm": 6,
             "fraiche_48h_cm": 0.1,
             "surface": "Croûte / glacée",
             "note": 0,
@@ -25041,7 +25007,7 @@
         "terre": "Terre publique du Québec · ZEC · zone 03-402, protection",
         "neige_sol": {
           "hrdps": 17.7,
-          "hrrr": 17.4,
+          "hrrr": 17.3,
           "cm": 17.5
         },
         "variation_72h_cm": -1.0,
@@ -25153,14 +25119,14 @@
         "lien": "https://gvloisirs.com/services-hiver/",
         "neige_sol": {
           "hrdps": 14.5,
-          "hrrr": 46.2,
-          "cm": 30.4
+          "hrrr": 45.9,
+          "cm": 30.2
         },
-        "variation_72h_cm": -1.6,
+        "variation_72h_cm": -1.8,
         "jours": [
           {
             "date": "2026-12-24",
-            "base_cm": 23,
+            "base_cm": 22,
             "fraiche_48h_cm": 0,
             "surface": "Lourde (redoux)",
             "note": 0,
@@ -25409,10 +25375,10 @@
         "lien": "https://gvloisirs.com/services-hiver/",
         "neige_sol": {
           "hrdps": 9.0,
-          "hrrr": 28.4,
-          "cm": 18.7
+          "hrrr": 28.1,
+          "cm": 18.6
         },
-        "variation_72h_cm": -3.3,
+        "variation_72h_cm": -3.4,
         "jours": [
           {
             "date": "2026-12-24",
@@ -25436,7 +25402,7 @@
           },
           {
             "date": "2026-12-26",
-            "base_cm": 12,
+            "base_cm": 11,
             "fraiche_48h_cm": 9.6,
             "surface": "Neige fraîche",
             "note": 2,
@@ -25488,7 +25454,7 @@
         "fin_de_semaine": [
           {
             "date": "2026-12-26",
-            "base_cm": 12,
+            "base_cm": 11,
             "fraiche_48h_cm": 9.6,
             "surface": "Neige fraîche",
             "note": 2,
@@ -25521,10 +25487,10 @@
         "lien": "https://relaisonatchiway.com/faq-relais-monts-valin/",
         "neige_sol": {
           "hrdps": 3.5,
-          "hrrr": 11.4,
-          "cm": 7.5
+          "hrrr": 11.1,
+          "cm": 7.3
         },
-        "variation_72h_cm": -1.7,
+        "variation_72h_cm": -1.9,
         "jours": [
           {
             "date": "2026-12-24",
@@ -25633,10 +25599,10 @@
         "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
         "neige_sol": {
           "hrdps": 19.5,
-          "hrrr": 19.9,
-          "cm": 19.7
+          "hrrr": 19.2,
+          "cm": 19.4
         },
-        "variation_72h_cm": -4.3,
+        "variation_72h_cm": -4.6,
         "jours": [
           {
             "date": "2026-12-24",
@@ -25745,14 +25711,14 @@
         "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
         "neige_sol": {
           "hrdps": 19.7,
-          "hrrr": 22.5,
-          "cm": 21.1
+          "hrrr": 21.9,
+          "cm": 20.8
         },
-        "variation_72h_cm": -4.2,
+        "variation_72h_cm": -4.5,
         "jours": [
           {
             "date": "2026-12-24",
-            "base_cm": 10,
+            "base_cm": 9,
             "fraiche_48h_cm": 0,
             "surface": "Lourde (redoux)",
             "note": 0,
@@ -25857,10 +25823,10 @@
         "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
         "neige_sol": {
           "hrdps": 17.2,
-          "hrrr": 13.9,
-          "cm": 15.6
+          "hrrr": 13.5,
+          "cm": 15.3
         },
-        "variation_72h_cm": -3.4,
+        "variation_72h_cm": -3.7,
         "jours": [
           {
             "date": "2026-12-24",
@@ -25969,10 +25935,10 @@
         "lien": "https://www.borderridersclub.com/Snowmobile-Trails/",
         "neige_sol": {
           "hrdps": 15.5,
-          "hrrr": 11.1,
-          "cm": 13.3
+          "hrrr": 10.7,
+          "cm": 13.1
         },
-        "variation_72h_cm": -3.6,
+        "variation_72h_cm": -3.8,
         "jours": [
           {
             "date": "2026-12-24",
