@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-27T04:49:22.874828+00:00",
+ "genere": "2026-12-27T08:49:05.036934+00:00",
  "seuil_cm": 5,
  "methode": "Prévision de la veille comparée à la neige mesurée par Climat Québec (station 7027660). Écart moyen = écart sur le total de chaque épisode de neige (une tempête qui chevauche minuit compte une seule fois). La neige de la station est calculée à partir des précipitations et de la température : les précipitations (mm d’eau) sont la mesure la plus sûre.",
  "historique": [
@@ -118,15 +118,15 @@
   {
    "id": "hrrr",
    "nom": "NOAA HRRR (américain 3 km)",
-   "jours": 30,
-   "episodes": 2,
-   "ecart_moyen_cm": 2.6,
-   "biais_cm": 1.1,
-   "ecart_jour_cm": 3.2,
-   "ecart_precip_mm": 5.3,
-   "jours_precip": 17,
-   "total_prevu_cm": 18.9,
-   "total_mesure_cm": 13.2,
+   "jours": 31,
+   "episodes": 3,
+   "ecart_moyen_cm": 2.4,
+   "biais_cm": 1.4,
+   "ecart_jour_cm": 3.0,
+   "ecart_precip_mm": 6.0,
+   "jours_precip": 18,
+   "total_prevu_cm": 22.3,
+   "total_mesure_cm": 14.6,
    "tempetes": {
     "detectees": 1,
     "manquees": 1,
@@ -134,43 +134,21 @@
    },
    "periode": [
     "2026-11-25",
-    "2026-12-24"
-   ]
-  },
-  {
-   "id": "gfs-live",
-   "nom": "NOAA GFS (américain)",
-   "jours": 43,
-   "episodes": 2,
-   "ecart_moyen_cm": 3.9,
-   "biais_cm": 3.5,
-   "ecart_jour_cm": 4.2,
-   "ecart_precip_mm": 7.0,
-   "jours_precip": 20,
-   "total_prevu_cm": 55.6,
-   "total_mesure_cm": 14.0,
-   "tempetes": {
-    "detectees": 1,
-    "manquees": 1,
-    "fausses_alertes": 2
-   },
-   "periode": [
-    "2026-11-11",
-    "2026-12-24"
+    "2026-12-25"
    ]
   },
   {
    "id": "mm",
    "nom": "MétéoMédia",
-   "jours": 44,
-   "episodes": 2,
-   "ecart_moyen_cm": 5.0,
+   "jours": 45,
+   "episodes": 3,
+   "ecart_moyen_cm": 3.7,
    "biais_cm": 0.9,
-   "ecart_jour_cm": 3.0,
+   "ecart_jour_cm": 2.8,
    "ecart_precip_mm": null,
    "jours_precip": 0,
-   "total_prevu_cm": 24.0,
-   "total_mesure_cm": 14.0,
+   "total_prevu_cm": 26.5,
+   "total_mesure_cm": 15.4,
    "tempetes": {
     "detectees": 1,
     "manquees": 1,
@@ -178,43 +156,21 @@
    },
    "periode": [
     "2026-11-11",
-    "2026-12-24"
-   ]
-  },
-  {
-   "id": "aifs-live",
-   "nom": "ECMWF AIFS (européen, IA)",
-   "jours": 43,
-   "episodes": 2,
-   "ecart_moyen_cm": 5.0,
-   "biais_cm": 3.5,
-   "ecart_jour_cm": 2.9,
-   "ecart_precip_mm": 5.4,
-   "jours_precip": 20,
-   "total_prevu_cm": 31.3,
-   "total_mesure_cm": 14.0,
-   "tempetes": {
-    "detectees": 1,
-    "manquees": 1,
-    "fausses_alertes": 0
-   },
-   "periode": [
-    "2026-11-12",
-    "2026-12-24"
+    "2026-12-25"
    ]
   },
   {
    "id": "ifs-live",
    "nom": "ECMWF IFS (européen)",
-   "jours": 43,
-   "episodes": 2,
-   "ecart_moyen_cm": 5.1,
-   "biais_cm": 5.1,
-   "ecart_jour_cm": 3.1,
-   "ecart_precip_mm": 5.6,
-   "jours_precip": 18,
-   "total_prevu_cm": 33.4,
-   "total_mesure_cm": 14.0,
+   "jours": 44,
+   "episodes": 3,
+   "ecart_moyen_cm": 3.7,
+   "biais_cm": 3.7,
+   "ecart_jour_cm": 2.8,
+   "ecart_precip_mm": 6.1,
+   "jours_precip": 19,
+   "total_prevu_cm": 35.9,
+   "total_mesure_cm": 15.4,
    "tempetes": {
     "detectees": 2,
     "manquees": 0,
@@ -222,21 +178,43 @@
    },
    "periode": [
     "2026-11-12",
-    "2026-12-24"
+    "2026-12-25"
+   ]
+  },
+  {
+   "id": "consensus",
+   "nom": "Consensus du plan (médiane)",
+   "jours": 45,
+   "episodes": 3,
+   "ecart_moyen_cm": 4.1,
+   "biais_cm": 2.1,
+   "ecart_jour_cm": 3.5,
+   "ecart_precip_mm": null,
+   "jours_precip": 0,
+   "total_prevu_cm": 26.3,
+   "total_mesure_cm": 15.4,
+   "tempetes": {
+    "detectees": 1,
+    "manquees": 1,
+    "fausses_alertes": 0
+   },
+   "periode": [
+    "2026-11-11",
+    "2026-12-25"
    ]
   },
   {
    "id": "nbm",
    "nom": "NOAA NBM (synthèse américaine)",
-   "jours": 30,
-   "episodes": 2,
-   "ecart_moyen_cm": 5.2,
-   "biais_cm": 2.7,
-   "ecart_jour_cm": 5.6,
-   "ecart_precip_mm": 5.9,
-   "jours_precip": 16,
-   "total_prevu_cm": 19.1,
-   "total_mesure_cm": 13.2,
+   "jours": 31,
+   "episodes": 3,
+   "ecart_moyen_cm": 4.2,
+   "biais_cm": 2.4,
+   "ecart_jour_cm": 4.7,
+   "ecart_precip_mm": 6.5,
+   "jours_precip": 17,
+   "total_prevu_cm": 22.5,
+   "total_mesure_cm": 14.6,
    "tempetes": {
     "detectees": 1,
     "manquees": 1,
@@ -244,43 +222,87 @@
    },
    "periode": [
     "2026-11-25",
-    "2026-12-24"
+    "2026-12-25"
    ]
   },
   {
-   "id": "consensus",
-   "nom": "Consensus du plan (médiane)",
+   "id": "aifs-live",
+   "nom": "ECMWF AIFS (européen, IA)",
    "jours": 44,
-   "episodes": 2,
-   "ecart_moyen_cm": 5.3,
-   "biais_cm": 2.5,
-   "ecart_jour_cm": 3.9,
-   "ecart_precip_mm": null,
-   "jours_precip": 0,
-   "total_prevu_cm": 23.4,
-   "total_mesure_cm": 14.0,
+   "episodes": 3,
+   "ecart_moyen_cm": 4.4,
+   "biais_cm": 3.4,
+   "ecart_jour_cm": 3.0,
+   "ecart_precip_mm": 5.8,
+   "jours_precip": 21,
+   "total_prevu_cm": 35.9,
+   "total_mesure_cm": 15.4,
    "tempetes": {
     "detectees": 1,
     "manquees": 1,
     "fausses_alertes": 0
    },
    "periode": [
+    "2026-11-12",
+    "2026-12-25"
+   ]
+  },
+  {
+   "id": "gfs-live",
+   "nom": "NOAA GFS (américain)",
+   "jours": 44,
+   "episodes": 3,
+   "ecart_moyen_cm": 7.7,
+   "biais_cm": 7.5,
+   "ecart_jour_cm": 5.2,
+   "ecart_precip_mm": 7.4,
+   "jours_precip": 21,
+   "total_prevu_cm": 72.5,
+   "total_mesure_cm": 15.4,
+   "tempetes": {
+    "detectees": 1,
+    "manquees": 1,
+    "fausses_alertes": 3
+   },
+   "periode": [
     "2026-11-11",
-    "2026-12-24"
+    "2026-12-25"
+   ]
+  },
+  {
+   "id": "rdps",
+   "nom": "RDPS (canadien 10 km)",
+   "jours": 42,
+   "episodes": 2,
+   "ecart_moyen_cm": 9.7,
+   "biais_cm": 9.7,
+   "ecart_jour_cm": 3.9,
+   "ecart_precip_mm": 5.8,
+   "jours_precip": 19,
+   "total_prevu_cm": 47.0,
+   "total_mesure_cm": 10.3,
+   "tempetes": {
+    "detectees": 1,
+    "manquees": 0,
+    "fausses_alertes": 1
+   },
+   "periode": [
+    "2026-11-11",
+    "2026-12-25"
    ]
   },
   {
    "id": "met",
    "nom": "MET Norway",
-   "jours": 44,
-   "episodes": 2,
-   "ecart_moyen_cm": 14.4,
-   "biais_cm": 13.6,
-   "ecart_jour_cm": 8.1,
-   "ecart_precip_mm": 7.1,
-   "jours_precip": 16,
-   "total_prevu_cm": 64.8,
-   "total_mesure_cm": 14.0,
+   "jours": 45,
+   "episodes": 3,
+   "ecart_moyen_cm": 10.5,
+   "biais_cm": 10.0,
+   "ecart_jour_cm": 7.5,
+   "ecart_precip_mm": 7.3,
+   "jours_precip": 17,
+   "total_prevu_cm": 69.0,
+   "total_mesure_cm": 15.4,
    "tempetes": {
     "detectees": 1,
     "manquees": 1,
@@ -288,51 +310,29 @@
    },
    "periode": [
     "2026-11-11",
-    "2026-12-24"
-   ]
-  },
-  {
-   "id": "rdps",
-   "nom": "RDPS (canadien 10 km)",
-   "jours": 41,
-   "episodes": 1,
-   "ecart_moyen_cm": 17.9,
-   "biais_cm": 17.9,
-   "ecart_jour_cm": 4.2,
-   "ecart_precip_mm": 5.5,
-   "jours_precip": 18,
-   "total_prevu_cm": 44.1,
-   "total_mesure_cm": 8.9,
-   "tempetes": {
-    "detectees": 1,
-    "manquees": 0,
-    "fausses_alertes": 1
-   },
-   "periode": [
-    "2026-11-11",
-    "2026-12-24"
+    "2026-12-25"
    ]
   },
   {
    "id": "hrdps",
    "nom": "HRDPS (canadien 2,5 km)",
-   "jours": 42,
-   "episodes": 1,
-   "ecart_moyen_cm": 20.4,
-   "biais_cm": 20.4,
+   "jours": 43,
+   "episodes": 2,
+   "ecart_moyen_cm": 13.1,
+   "biais_cm": 13.1,
    "ecart_jour_cm": 5.8,
-   "ecart_precip_mm": 5.0,
-   "jours_precip": 16,
-   "total_prevu_cm": 42.9,
-   "total_mesure_cm": 8.9,
+   "ecart_precip_mm": 5.7,
+   "jours_precip": 17,
+   "total_prevu_cm": 50.1,
+   "total_mesure_cm": 10.3,
    "tempetes": {
     "detectees": 1,
     "manquees": 0,
-    "fausses_alertes": 1
+    "fausses_alertes": 2
    },
    "periode": [
     "2026-11-11",
-    "2026-12-24"
+    "2026-12-25"
    ]
   },
   {
@@ -362,34 +362,34 @@
   {
    "id": "mm",
    "nom": "MétéoMédia",
-   "jours": 44,
+   "jours": 45,
    "ecart_max_c": 1.4,
    "ecart_min_c": 1.5,
-   "ecart_c": 1.45
+   "ecart_c": 1.43
   },
   {
    "id": "eccc",
    "nom": "Environnement Canada",
-   "jours": 44,
+   "jours": 45,
    "ecart_max_c": 1.4,
    "ecart_min_c": 2.2,
-   "ecart_c": 1.8
+   "ecart_c": 1.78
   },
   {
    "id": "mb",
    "nom": "meteoblue",
-   "jours": 45,
+   "jours": 46,
    "ecart_max_c": 1.6,
    "ecart_min_c": 2.0,
-   "ecart_c": 1.83
+   "ecart_c": 1.81
   },
   {
    "id": "met",
    "nom": "MET Norway",
-   "jours": 45,
+   "jours": 46,
    "ecart_max_c": 1.7,
    "ecart_min_c": 2.0,
-   "ecart_c": 1.84
+   "ecart_c": 1.82
   }
  ]
 }
