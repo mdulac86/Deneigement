@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2027-01-01T10:45:03.000719+00:00",
+  "fetched_at": "2027-01-01T16:45:02.906793+00:00",
   "host": "poste du bureau",
   "sources": {
     "mm": {
       "status": "ok",
-      "fetched_at": "2027-01-01T10:45:03.000719+00:00",
+      "fetched_at": "2027-01-01T16:45:02.906793+00:00",
       "result": {
         "issued_at": null,
         "days": [
@@ -15,7 +15,7 @@
             "snow_cm": null,
             "rain_mm": null,
             "ice_mm": null,
-            "condition": "Ensoleillé · Ensoleillé · Passages nuageux",
+            "condition": "Ensoleillé · Passages nuageux",
             "risk": "Sans risque hivernal identifié"
           },
           {
@@ -146,33 +146,16 @@
           },
           {
             "date": "2027-01-11",
-            "high": -3.0,
+            "high": -2.0,
             "low": -3.0,
             "snow_cm": null,
             "rain_mm": null,
             "ice_mm": null,
-            "condition": "Dégagé",
+            "condition": "Dégagé · Ensoleillé",
             "risk": "Sans risque hivernal identifié"
           }
         ],
         "periods": [
-          {
-            "date": "2027-01-01",
-            "label": "Matin",
-            "start_h": 6,
-            "text": "Ensoleillé",
-            "snow_cm": [
-              0.0,
-              0.0
-            ],
-            "rain_mm": [
-              0.0,
-              0.0
-            ],
-            "temp": -12.0,
-            "pop": "10%",
-            "risk": "Sans risque hivernal identifié"
-          },
           {
             "date": "2027-01-01",
             "label": "Après-midi",
@@ -832,39 +815,26 @@
             "temp": -3.0,
             "pop": "10%",
             "risk": "Sans risque hivernal identifié"
+          },
+          {
+            "date": "2027-01-11",
+            "label": "Matin",
+            "start_h": 6,
+            "text": "Ensoleillé",
+            "snow_cm": [
+              0.0,
+              0.0
+            ],
+            "rain_mm": [
+              0.0,
+              0.0
+            ],
+            "temp": -2.0,
+            "pop": "10%",
+            "risk": "Sans risque hivernal identifié"
           }
         ],
         "hours": [
-          {
-            "time": "2027-01-01T11:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -12.0
-          },
-          {
-            "time": "2027-01-01T12:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -12.0
-          },
-          {
-            "time": "2027-01-01T13:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -12.0
-          },
-          {
-            "time": "2027-01-01T14:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -12.0
-          },
-          {
-            "time": "2027-01-01T15:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -12.0
-          },
-          {
-            "time": "2027-01-01T16:00:00Z",
-            "snow_cm": 0.0,
-            "temp": -12.0
-          },
           {
             "time": "2027-01-01T17:00:00Z",
             "snow_cm": 0.0,
@@ -2034,6 +2004,36 @@
             "time": "2027-01-11T10:00:00Z",
             "snow_cm": 0.0,
             "temp": -3.0
+          },
+          {
+            "time": "2027-01-11T11:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -2.0
+          },
+          {
+            "time": "2027-01-11T12:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -2.0
+          },
+          {
+            "time": "2027-01-11T13:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -2.0
+          },
+          {
+            "time": "2027-01-11T14:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -2.0
+          },
+          {
+            "time": "2027-01-11T15:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -2.0
+          },
+          {
+            "time": "2027-01-11T16:00:00Z",
+            "snow_cm": 0.0,
+            "temp": -2.0
           }
         ],
         "note": "Tableau de données structurées publié par MétéoMédia (périodes nuit, matin, après-midi, soir). Quantités en fourchette; heure d’émission non publiée. Découpage horaire des périodes supposé 0-6-12-18 h."
