@@ -2,8 +2,8 @@
   "status": "ok",
   "station": "Saint-Georges",
   "km": 14,
-  "date": "2026-12-29",
-  "gel_m": 0.0,
+  "date": "2026-12-30",
+  "gel_m": 0.21,
   "degel_m": 0.0,
   "saison": [
     {
@@ -300,6 +300,11 @@
       "date": "2026-12-29",
       "gel_m": 0.0,
       "degel_m": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "gel_m": 0.21,
+      "degel_m": 0.0
     }
   ],
   "hiver_passe_max_m": 1.82,
@@ -308,13 +313,8 @@
   "hivers": 11,
   "projection": [
     {
-      "date": "2027-01-01",
-      "gel_m": 0.19,
-      "degel_haut": false
-    },
-    {
       "date": "2027-01-02",
-      "gel_m": 0.27,
+      "gel_m": 0.28,
       "degel_haut": false
     },
     {
@@ -329,7 +329,7 @@
     },
     {
       "date": "2027-01-05",
-      "gel_m": 0.39,
+      "gel_m": 0.4,
       "degel_haut": false
     },
     {
@@ -339,13 +339,13 @@
     },
     {
       "date": "2027-01-07",
-      "gel_m": 0.41,
+      "gel_m": 0.42,
       "degel_haut": false
     },
     {
       "date": "2027-01-08",
-      "gel_m": 0.41,
-      "degel_haut": false
+      "gel_m": 0.42,
+      "degel_haut": true
     },
     {
       "date": "2027-01-09",
@@ -354,11 +354,16 @@
     },
     {
       "date": "2027-01-10",
-      "gel_m": 0.42,
+      "gel_m": 0.43,
+      "degel_haut": false
+    },
+    {
+      "date": "2027-01-11",
+      "gel_m": 0.44,
       "degel_haut": false
     }
   ],
   "source": "https://www.donneesquebec.ca/recherche/fr/dataset/station-meteoroutiere",
   "note": "Profondeur de gel sous la chaussée déneigée (sonde du MTQ, ≈ 2 jours de décalage). Sous un terrain enneigé, le gel est en général moins profond.",
-  "fetched": "2027-01-01"
+  "fetched": "2027-01-02"
 }
